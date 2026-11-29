@@ -200,12 +200,13 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
     </li>
     <li>
       <h3>Open a terminal in that folder</h3>
-      <p>Every command from here on is typed into this terminal window. Press <b>Enter</b> after each one.</p>
+      <p>Every command from here on is typed into this terminal window.</p>
+      <div class="warn"><b>One command per line.</b> Type a command, press <b>Enter</b>, and wait for it to finish before typing the next one. If two commands end up on the same line, the terminal gets confused. For example, typing <code>node -v</code> straight after the folder location gives "cd: too many arguments".</div>
       <div class="grid2" style="margin:8px 0">
-        <div class="note" style="margin:0"><b>Mac</b><br>1. Press <b>Cmd + Space</b>, type <b>Terminal</b>, and press Enter.<br>2. Type <code>cd</code> followed by a space. Don't press Enter yet.<br>3. Drag the <code>bear-with-me-main</code> folder from Finder into the Terminal window. Its location appears after <code>cd</code>.<br>4. Press <b>Enter</b>.</div>
-        <div class="note" style="margin:0"><b>Windows</b><br>1. Open the <code>bear-with-me-main</code> folder in File Explorer. Make sure you can see <code>app</code> and <code>README.md</code>: if there's just one folder inside, open that one.<br>2. Click the <b>address bar</b> at the top, type <code>cmd</code>, and press <b>Enter</b>.</div>
+        <div class="note" style="margin:0"><b>Mac</b><br>1. Open <b>Terminal</b>: press <b>Cmd + Space</b>, type <b>Terminal</b> and press Enter. Or, in Finder, go to <b>Applications → Utilities → Terminal</b>.<br>2. Type <code>cd</code> followed by a space. Don't press Enter yet.<br>3. Drag the <code>bear-with-me-main</code> folder from Finder into the Terminal window. Its location appears after <code>cd</code>.<br>4. Press <b>Enter</b> straight away. Don't type anything else first.</div>
+        <div class="note" style="margin:0"><b>Windows</b><br>1. Open the <code>bear-with-me-main</code> folder in File Explorer. Make sure you can see <code>app</code> and <code>README.md</code>: if there's just one folder inside, open that one.<br>2. <b>Right-click an empty space</b> in the folder and choose <b>Open in Terminal</b>. If you don't see it, click <b>Show more options</b> first.<br>Or click the <b>address bar</b> at the top (not the search box), type <code>cmd</code>, and press <b>Enter</b>.</div>
       </div>
-      <p class="expect"><b>Expect:</b> a terminal window whose last line ends with <code>bear-with-me-main</code>, followed by a blinking cursor.</p>
+      <p class="expect"><b>Expect:</b> the last line ends with the folder name and then the prompt symbol: <code>bear-with-me-main %</code> on a Mac, or <code>bear-with-me-main&gt;</code> on Windows, followed by a blinking cursor. If it still ends in <code>~ %</code> on a Mac, you're not in the folder yet, so redo steps 2–4.</p>
     </li>
     <li>
       <h3>Check that Node.js is installed</h3>
@@ -400,6 +401,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
     <tbody>
       <tr><td><code>npm run dev</code> says the address is already in use</td><td>Another program, or an earlier copy of the app, is using port 3000.</td><td>Stop the other one: find its terminal and press <b>Ctrl + C</b>. Or run on another port: on a Mac, <code>PORT=3001 npm run dev</code>; on Windows, <code>set PORT=3001&amp;&amp; npm run dev</code>. Then use <code>localhost:3001</code> in the address.</td></tr>
       <tr><td>"npm: command not found" or "'npm' is not recognized"</td><td>Node.js isn't installed, or the terminal was opened before installing it.</td><td>Install Node.js (Part 1, Step 1), then close the terminal and open a new one (Step 3).</td></tr>
+      <tr><td>"cd: too many arguments"</td><td>Two commands were typed on one line, for example the folder location followed by <code>node -v</code>.</td><td>Redo Part 1, Step 3, and press <b>Enter</b> right after dragging the folder in. Then type <code>node -v</code> on its own line.</td></tr>
       <tr><td><code>npm test</code> says it can't find <code>package.json</code></td><td>The terminal isn't inside the app's folder.</td><td>Redo Step 3. On Windows, make sure the folder you opened shows <code>app</code> and <code>README.md</code>, not just another <code>bear-with-me-main</code> folder.</td></tr>
       <tr><td>A purple "Taking you to the bear…" page appears, then you land on the live app and it asks for a tester code</td><td>The address is missing <code>/app/</code>. The root page is the booklet's forwarding link, and it always sends you to the live app.</td><td>Use <code>http://localhost:3000/app/?demo</code>.</td></tr>
       <tr><td>A <b>tester code</b> box appears</td><td>You're on the <b>live</b> app (the Vercel address), not your local demo.</td><td>Use the local demo address, or ask Jess for the tester code. Never share it publicly.</td></tr>
