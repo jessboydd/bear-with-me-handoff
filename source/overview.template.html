@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bear With Me · Handoff Overview</title>
+<!-- Fonts match the app. Offline, the page falls back to Arial Narrow / system fonts and still works. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Colors, type and shapes come from the app (app/index.html) and tokens.json. */
+:root{
+  --lavender:#B997F8; --orange:#FF7044; --ink:#231930; --muted:#665D70;
+  --surface:#F8F4FC; --tint:#F0EAF8; --line:#E8E2F0; --white:#FFFFFF;
+  --link:#6B44C2; --stop:#C42B3C; --soon:#F2B705; --info:#2E7D4F;
+  --display:"Roboto Condensed","Arial Narrow",sans-serif;
+  --body:Figtree,Aptos,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--ink);font:17px/1.55 var(--body)}
+a{color:var(--link);font-weight:600}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,6vw,56px);line-height:1}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.05;margin-bottom:6px}
+h3{font-size:20px;line-height:1.15}
+p{margin:0}
+.label{font:700 13px/16px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:14px;line-height:20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--link);overflow-wrap:anywhere}
+
+/* Header */
+.hero{background:var(--lavender);padding:28px 0 32px}
+.hero .wrap{display:flex;gap:20px;align-items:center}
+.hero svg{width:88px;height:88px;flex:none}
+.hero p{font-size:19px;font-weight:600;margin-top:8px;max-width:640px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font:800 13px/18px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--white);border:2px solid var(--ink)}
+nav.jump{position:sticky;top:0;z-index:3;background:var(--surface);border-bottom:2px solid var(--line)}
+nav.jump .wrap{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding-block:12px}
+nav.jump a{font:700 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+nav.jump a:hover{color:var(--link)}
+
+section{padding:40px 0;border-bottom:2px solid var(--line);scroll-margin-top:48px}
+.card{background:var(--white);border-radius:28px;padding:20px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.intro p+p{margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+
+/* Fact / plan tags */
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font:800 12px/18px var(--display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tag.verified{background:var(--info);color:var(--white)}
+.tag.built{background:var(--white);color:var(--ink);border:2px solid var(--ink)}
+.tag.next{background:var(--orange);color:var(--ink)}
+.tag.unknown{background:var(--tint);color:var(--ink);border:2px dashed var(--muted)}
+
+/* Status board */
+.filters{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border-radius:999px;border:2px solid var(--ink);background:var(--white);padding:0 16px;font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.chips button:hover{background:var(--tint)}
+.chips button[aria-pressed=true]:hover{background:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{background:var(--white);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item h3{font-size:18px}
+.item .area{font:700 12px/16px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.item .src{font-size:13px;line-height:18px;color:var(--muted)}
+.count{font-weight:600}
+.empty{padding:16px;background:var(--tint);border-radius:16px}
+
+/* Light explorer */
+.explorer{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start;margin-top:18px}
+.lights{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.light{display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;border-radius:16px;border:2px solid var(--line);background:var(--white);padding:8px 12px;font-weight:600;font-size:15px;line-height:19px}
+.light:hover{border-color:var(--ink)}
+.light[aria-pressed=true]{border-color:var(--ink);background:var(--tint)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.detail{position:sticky;top:64px;background:var(--white);border-radius:28px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px 4px 8px;font:800 13px/18px var(--display);letter-spacing:.06em;text-transform:uppercase;align-self:flex-start}
+.chip svg{width:16px;height:16px}
+.chip.stop{background:var(--stop);color:var(--white)}
+.chip.check{background:var(--orange);color:var(--ink)}
+.chip.soon{background:var(--soon);color:var(--ink)}
+.chip.info{background:var(--info);color:var(--white)}
+.chip.unsure{background:var(--tint);color:var(--ink)}
+.detail dl{margin:0;display:grid;gap:10px}
+.detail dt{font:700 13px/16px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.detail dd{margin:2px 0 0}
+
+/* Timeline */
+details{background:var(--white);border-radius:20px;padding:4px 18px;margin-bottom:10px}
+summary{min-height:52px;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .d{font:800 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--link);min-width:64px}
+summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);flex:none}
+details[open] summary::after{transform:rotate(-135deg)}
+details ul{margin:0 0 14px;padding-left:22px}
+details li{margin:4px 0}
+
+/* Checklist */
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.progress i{display:block;height:100%;width:0;background:var(--info);transition:width .2s}
+.checklist{display:flex;flex-direction:column;gap:8px}
+.checklist label{display:flex;gap:12px;align-items:flex-start;background:var(--white);border-radius:16px;padding:12px 14px;cursor:pointer}
+.checklist input{width:22px;height:22px;accent-color:var(--ink);flex:none;margin-top:2px}
+.checklist label:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.btn{min-height:48px;border-radius:16px;border:2px solid var(--ink);background:var(--white);padding:0 18px;font:800 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+
+.limits li{margin:6px 0}
+.files{background:var(--tint);border-radius:20px;padding:16px 18px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+footer{padding:28px 0 40px}
+img.map{width:100%;height:auto;border-radius:20px;display:block;background:var(--white)}
+
+@media (max-width:760px){
+  .grid2,.grid3,.board,.explorer{grid-template-columns:1fr}
+  .hero .wrap{flex-direction:column;align-items:flex-start}
+  .hero svg{width:64px;height:64px}
+  .detail{position:static}
+}
+@media (max-width:340px){.lights{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress i{transition:none}}
+@media print{nav.jump,.chips,.btn{display:none}section{break-inside:avoid-page}details{display:block}details>*{display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg>
+    <div>
+      <div class="label" style="color:var(--ink)">Project handoff overview</div>
+      <h1>Bear With Me: The Ready Kit</h1>
+      <p>Everything a teammate needs to pick up the kit and its Ask the Bear app: what it's for, what works, what doesn't yet, and what to do next.</p>
+      <div class="meta">
+        <span class="pill">For: a teammate taking over</span>
+        <span class="pill">Status as of Nov 29, 2026</span>
+        <span class="pill">App: main @ 0c12663</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections"><div class="wrap">
+  <a href="#purpose">Purpose</a><a href="#status">Status</a><a href="#lights">Lights</a><a href="#history">History</a><a href="#limits">Limits</a><a href="#next">Next steps</a><a href="#files">Files</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="purpose" class="intro">
+  <div class="grid2">
+    <div>
+      <div class="label">Purpose and audience</div>
+      <h2>Help beginners feel ready for car surprises</h2>
+      <p>The Ready Kit is a colorful, beginner-friendly car-care kit, designed mainly for women who feel unsure when something unfamiliar happens with their car. It combines an organizer, practical tools, a pocket booklet, and a QR code that opens <b>Ask the Bear</b>, an AI helper on the phone.</p>
+      <p>The semester focus is two situations: <b>checking tire pressure</b> and <b>understanding dashboard warning lights</b>.</p>
+      <p class="muted small">Out of scope: diagnosing what's mechanically wrong, telling anyone their car is safe to drive, being a full roadside emergency kit.</p>
+    </div>
+    <div class="card">
+      <div class="label">How to read this page</div>
+      <div class="key">
+        <span class="tag verified">Verified</span>
+        <span class="tag built">Built</span>
+        <span class="tag next">Planned / next</span>
+        <span class="tag unknown">Unknown</span>
+      </div>
+      <p class="small"><b>Verified</b>: checked on Nov 29, 2026 (see <a href="test-report.md">test-report.md</a>), or checked earlier and written up in the project's records, which are named on each card.<br><b>Built</b>: exists in the repo but wasn't re-checked for this handoff.<br><b>Planned / next</b>: not done yet.<br><b>Unknown</b>: not recorded in either repo. Ask Jess.</p>
+      <p class="small" style="margin-top:12px">The map: <a href="infographic.svg">infographic.svg</a> (<a href="infographic.png">PNG</a>)</p>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="label">Interaction 1 · Filter the status board</div>
+  <h2>What exists right now</h2>
+  <p class="muted">Use the filters to narrow by status or by part of the project.</p>
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Filter by status" id="statusFilter">
+      <button type="button" data-v="all" aria-pressed="true">All</button>
+      <button type="button" data-v="verified" aria-pressed="false">Verified</button>
+      <button type="button" data-v="built" aria-pressed="false">Built</button>
+      <button type="button" data-v="next" aria-pressed="false">Planned / next</button>
+      <button type="button" data-v="unknown" aria-pressed="false">Unknown</button>
+    </div>
+    <div class="chips" role="group" aria-label="Filter by area" id="areaFilter">
+      <button type="button" data-v="all" aria-pressed="true">Everything</button>
+      <button type="button" data-v="App" aria-pressed="false">App</button>
+      <button type="button" data-v="Kit" aria-pressed="false">Physical kit</button>
+      <button type="button" data-v="Testing" aria-pressed="false">Testing</button>
+    </div>
+  </div>
+  <p class="count" id="count" role="status" aria-live="polite"></p>
+  <div class="board" id="board"></div>
+</section>
+
+<section id="lights">
+  <div class="label">Interaction 2 · Explore the dashboard lights</div>
+  <h2>What the app does for each light</h2>
+  <p class="muted">These are the booklet's 15 lights plus the triangle !, loaded straight from <code>app/lights.js</code>. Pick one to see the urgency label the app shows and the facts the bear treats as verified. The facts were checked against a 2017 Toyota RAV4 owner's manual on Oct 30, 2026.</p>
+  <div class="explorer">
+    <div class="lights" id="lightList" role="group" aria-label="Dashboard lights"></div>
+    <div class="detail" id="lightDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="label">Interaction 3 · Expand the build history</div>
+  <h2>How it got here</h2>
+  <p class="muted" style="margin-bottom:14px">From the Git history of both repos. Full list: <a href="changelog.md">changelog.md</a>.</p>
+  <div id="timeline"></div>
+</section>
+
+<section id="limits">
+  <div class="label">Limitations</div>
+  <h2>What not to assume</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>About the app</h3>
+      <ul class="limits">
+        <li>The bear can be wrong. It identifies lights and suggests next steps; <b>it does not diagnose</b> and never says the car is safe.</li>
+        <li>Light facts come from <b>one car's manual</b> (2017 RAV4), kept generic. Other cars differ.</li>
+        <li>For the Nov 29 checks, <b>no live AI was called</b>: they used demo mode, scripted replies and a stubbed AI. How good the real bear's answers are was last measured on Nov 22 (build record).</li>
+        <li>Nov 22: 20 of 70 live replies ran a little over the word limit (minor, open).</li>
+        <li>The Claude artifact version is <b>behind</b> the live app.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>About the kit and testing</h3>
+      <ul class="limits">
+        <li>The booklet is a <b>home-printed proof</b>. Front and back didn't line up, so the sides were printed separately and glued.</li>
+        <li>The organizer's build status and fit with the 4 × 5 in booklet aren't recorded.</li>
+        <li>Usability sessions: the test kit is final and participants were recruited, but <b>no results are in either repo</b>.</li>
+        <li>Not tested here: real phones, the owner's manual upload, the installed app and offline use.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="label">Interaction 4 · Handoff checklist</div>
+  <h2>Your first week</h2>
+  <p class="muted">Planned next steps, in order. Your ticks stay in this browser only and aren't shared or submitted.</p>
+  <p class="count" id="checkCount" role="status" aria-live="polite"></p>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <div class="checklist" id="checklist"></div>
+  <p style="margin-top:14px"><button type="button" class="btn" id="resetChecks">Clear my ticks</button></p>
+</section>
+
+<section id="files">
+  <div class="label">Where things live</div>
+  <h2>The two repos</h2>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-bottom:8px">bear-with-me (the app)</h3>
+<pre class="files">app/        the phone app (index.html, app.js)
+  safety.js   urgency rules + emergency check
+  lights.js   16 lights, verified facts
+  manual.js   owner's manual reader
+api/        server piece for Vercel
+  chat.js     the bear's rules, key, tester code
+  _ask.js     retry when a reply is cut off
+tests/      npm test · tests/app-flow.cjs
+tools/      scenario tests, Claude version build
+docs/verification/  RAV4 manual review
+qr/         booklet QR codes</pre>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Founder-Documentary-Project-V2</h3>
+<pre class="files">01-project/  brief, journal, AI-use log
+02-research/ sources, interviews
+03-design/   design system (tokens.json),
+             logos, booklet proofs, mockups
+04-testing/  test plan, final test kit
+05-documentary/ build record, session logs
+website/     early QR guide + chat prototype</pre>
+      <p class="small muted" style="margin-top:10px">Run it locally: <code>npm run dev</code>, then open <code>http://localhost:3000/app/?demo</code>. Free checks: <code>npm test</code>. Never put the API key in the repo: it's public.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap small muted">
+  A companion to the real project, not a replacement for it. Built Nov 29, 2026 from the two repos, the test report and the build record. Everything is labeled by how it was checked. Questions go to Jess.
+</footer>
+
+<script>
+(function(){
+  // ---------- Data ----------
+  var LIGHTS = __LIGHTS__;
+
+  var STATUS = [
+    {area:"App", s:"verified", t:"Photo, type or pick-a-light chat with five urgency labels", d:"Stop safely now, Stop & check, Check soon, FYI, Not sure yet.", src:"23/23 browser checks + demo walkthrough, Nov 29"},
+    {area:"App", s:"verified", t:"Emergency check and 911 line", d:"Smoke, fuel smell, crash or injury shows the stop banner and a 911 line before the bear replies. It ignores “I don’t smell gas” and past events.", src:"tests/app-flow.cjs, Nov 29"},
+    {area:"App", s:"verified", t:"Labels only drop with a reported change", d:"A light's label comes down only when the driver reports something new and the bear agrees.", src:"18/18 unit tests + browser checks, Nov 29"},
+    {area:"App", s:"verified", t:"My car's numbers and the Call button", d:"Saved on the phone only. A roadside number adds a Call button to the home screen and the banners.", src:"Demo walkthrough screenshots 02–03, Nov 29"},
+    {area:"App", s:"verified", t:"Cut-off replies fixed", d:"Before the fix: half a sentence, or “Sorry, I lost my train of thought.” After: one retry, then a safe message.", src:"Retrospective before/after with a stubbed AI, Nov 29"},
+    {area:"App", s:"built", t:"Live app on Vercel with a tester code", d:"bear-with-me-xi.vercel.app/app/. The build record reports 0 of 70 replies cut off in the Nov 22 live runs.", src:"README + build record, Nov 22 (not re-run here)"},
+    {area:"App", s:"built", t:"Owner's manual upload", d:"The phone reads the PDF and sends only the useful pages' text. The driver confirms each fact before it's saved.", src:"Added Nov 9 (fd81450)"},
+    {area:"App", s:"built", t:"Installable phone app, works offline", d:"Add to home screen. The light lookup works without AI.", src:"Added Oct 31 (c233e38)"},
+    {area:"App", s:"next", t:"Rebuild the Claude artifact version", d:"It's behind the live app. Rebuild it with tools/build-claude-version.py.", src:"Build record, Nov 22"},
+    {area:"App", s:"next", t:"Trim over-long replies", d:"20 of 70 live replies ran a little over the word limit.", src:"Build record, Nov 22"},
+    {area:"Kit", s:"verified", t:"QR code opens the live app", d:"On p. 18 and the back cover. Scanned from the print file at 300 dpi.", src:"Build record, Nov 1"},
+    {area:"Kit", s:"built", t:"20-page pocket booklet, 4 × 5 in", d:"Lights pp. 4–11, My car's numbers p. 2. Print proof v3, home-printed with the sides glued together.", src:"03-design/guidebook/, build record Nov 1–8"},
+    {area:"Kit", s:"built", t:"Design system", d:"Lavender, orange and ink colors; Roboto Condensed and Figtree fonts; status colors used only for urgency.", src:"03-design/branding/design-system/"},
+    {area:"Kit", s:"unknown", t:"Physical organizer", d:"Layouts are designed (zip-around clamshell). Whether it's built, and whether its pocket fits the 4 × 5 booklet, isn't recorded.", src:"Build record Oct 13, Oct 24"},
+    {area:"Kit", s:"next", t:"Choose the final logo", d:"Kit Bear, Wheel Bear and the B-Ears monogram are all concepts. The plan is to show them to 5+ people.", src:"logo-and-mascot.md"},
+    {area:"Kit", s:"next", t:"Print-shop proof with bleed", d:"Fixes the front and back misalignment from home printing.", src:"Build record, Nov 8"},
+    {area:"Testing", s:"built", t:"Final usability test kit", d:"16 pages: facilitator guide, scenario cards, answer key and score sheets, with sources.", src:"04-testing/test-kit/, Nov 1–9"},
+    {area:"Testing", s:"unknown", t:"Usability session results", d:"Participants were recruited and will sign consent forms. No results are in either repo yet.", src:"Build record, Nov 1"},
+    {area:"Testing", s:"verified", t:"Four self-tests found and fixed", d:"Red oil light, low tire pressure, high beams, blurry photo. All four findings were fixed and rerun live.", src:"Build record, Nov 22"},
+    {area:"Testing", s:"next", t:"Redo the four self-tests by hand on the live app", d:"Planned in the Nov 22 build record.", src:"Build record, Nov 22"}
+  ];
+  var TAGTEXT = {verified:"Verified", built:"Built", next:"Planned / next", unknown:"Unknown"};
+
+  var HISTORY = [
+    {d:"Oct 13", t:"Brand, concepts, first prototype", i:["Design system draft and three bear logo concepts","Concept screens for the organizer, booklet and app","First Ask the Bear chat prototype, inside Claude"]},
+    {d:"Oct 24–25", t:"Booklet and the standalone app", i:["Pocket booklet planned, then grown to 20 pages for readability","Standalone app with demo mode and the private server piece","The booklet's lights and My car's numbers added to the app; Call button"]},
+    {d:"Oct 30–31", t:"Checked against a real manual; installable", i:["Lights matched to the 2017 RAV4 owner's manual","Installable phone app; the bear keeps seeing the photo on follow-ups","Tester code asked for on open, and the first message is never lost"]},
+    {d:"Nov 1–9", t:"QR to the live app, manual upload, test kit", i:["Booklet QR opens the live app directly","Owner's manual upload fills in My car's numbers","Final 16-page usability test kit, with sources"]},
+    {d:"Nov 22", t:"Self-tests, safety fixes, live retests", i:["New Stop & check level; Stop safely now replaces Stop soon","The app's own emergency check, with a 911 line","Fixed replies getting cut off; scenario tests on both versions"]},
+    {d:"Nov 29", t:"This handoff", i:["Test report, screenshots, before/after evidence","Infographic, this overview, guide, video, changelog"]}
+  ];
+
+  var CHECKS = [
+    "Clone both repos and run npm test (expect 18/18).",
+    "Run the app in demo mode and follow the guide's tire-light workflow.",
+    "Read test-report.md and the Nov 22 build record entry.",
+    "Ask Jess for the tester code; never put the API key in a file.",
+    "Redo the four Nov 22 self-tests by hand on the live app.",
+    "Rebuild and republish the Claude version of Ask the Bear.",
+    "Collect the usability session results into 04-testing/.",
+    "Confirm the organizer's status and that the booklet fits its pocket."
+  ];
+
+  // ---------- Helpers ----------
+  function el(tag, attrs, html){var n=document.createElement(tag);for(var k in attrs||{})n.setAttribute(k,attrs[k]);if(html!=null)n.innerHTML=html;return n}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  // ---------- Status board ----------
+  var board=document.getElementById("board"), count=document.getElementById("count");
+  var f={s:"all", a:"all"};
+  function renderBoard(){
+    board.innerHTML="";
+    var shown=STATUS.filter(function(x){return (f.s==="all"||x.s===f.s)&&(f.a==="all"||x.area===f.a)});
+    shown.forEach(function(x){
+      board.appendChild(el("article",{class:"item"},
+        '<div class="top"><div><div class="area">'+esc(x.area==="Kit"?"Physical kit":x.area)+'</div><h3>'+esc(x.t)+'</h3></div><span class="tag '+x.s+'">'+TAGTEXT[x.s]+'</span></div>'+
+        '<p class="small">'+esc(x.d)+'</p><p class="src">Source: '+esc(x.src)+'</p>'));
+    });
+    if(!shown.length) board.appendChild(el("p",{class:"empty"},"Nothing matches both filters."));
+    count.textContent="Showing "+shown.length+" of "+STATUS.length+" items";
+  }
+  function wire(groupId,key){
+    var g=document.getElementById(groupId);
+    g.addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b) return;
+      f[key]=b.dataset.v;
+      Array.prototype.forEach.call(g.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",String(x===b))});
+      renderBoard();
+    });
+  }
+  wire("statusFilter","s"); wire("areaFilter","a"); renderBoard();
+
+  // ---------- Light explorer ----------
+  var LEVEL={
+    stop:{c:"stop",n:"Stop safely now",m:"Stop driving: pull over when it's safe and get help.",icon:'<svg viewBox="0 0 28 28"><polygon points="8.2,1 19.8,1 27,8.2 27,19.8 19.8,27 8.2,27 1,19.8 1,8.2" fill="#fff"/></svg>'},
+    check:{c:"check",n:"Stop & check",m:"Stop somewhere safe and look before deciding whether to drive on.",icon:'<svg viewBox="0 0 28 28"><polygon points="8.2,1 19.8,1 27,8.2 27,19.8 19.8,27 8.2,27 1,19.8 1,8.2" fill="#231930"/></svg>'},
+    soon:{c:"soon",n:"Check soon",m:"A known problem to get looked at in the next few days.",icon:'<svg viewBox="0 0 28 28"><polygon points="14,2 27,26 1,26" fill="#231930"/></svg>'},
+    info:{c:"info",n:"FYI",m:"Nothing is wrong with the car.",icon:'<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff"/></svg>'},
+    unsure:{c:"unsure",n:"Not sure yet",m:"Not enough information yet; the bear asks rather than guesses.",icon:'<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="none" stroke="#231930" stroke-width="3" stroke-dasharray="4 4"/></svg>'}
+  };
+  var GROUP={stop:["Red: stop","#C42B3C"],soon:["Amber: check soon","#F2B705"],info:["Green / blue: FYI","#2E7D4F"]};
+  var list=document.getElementById("lightList"), detail=document.getElementById("lightDetail");
+  LIGHTS.forEach(function(l){
+    var g=GROUP[l.group]||["",'#665D70'];
+    var b=el("button",{type:"button",class:"light","aria-pressed":"false","data-id":l.id},'<span class="dot" style="background:'+g[1]+'"></span><span>'+esc(l.name)+'</span>');
+    list.appendChild(b);
+  });
+  function showLight(id){
+    var l=LIGHTS.filter(function(x){return x.id===id})[0]; if(!l) return;
+    Array.prototype.forEach.call(list.children,function(b){b.setAttribute("aria-pressed",String(b.dataset.id===id))});
+    var lv=LEVEL[l.level]||LEVEL.unsure, g=GROUP[l.group]||["Not in a color group"];
+    var note = (l.group==="soon" && l.level!=="soon") ? '<p class="small" style="background:var(--tint);border-radius:12px;padding:8px 10px">The booklet lists this light under amber, but the app treats it as <b>'+lv.n+'</b>. The app takes the stricter advice where cars differ.</p>' : "";
+    detail.innerHTML='<div class="label">Booklet group: '+esc(g[0])+'</div><h3>'+esc(l.name)+'</h3>'+
+      '<span class="chip '+lv.c+'">'+lv.icon+lv.n+'</span><p class="small">'+lv.m+'</p>'+note+
+      '<dl><div><dt>What it looks like</dt><dd>'+esc(l.looks)+'</dd></div><div><dt>Facts the bear treats as verified</dt><dd>'+esc(l.facts)+'</dd></div></dl>'+
+      '<p class="small muted">Source: <code>app/lights.js</code> @ 0c12663. Fact, not a plan.</p>';
+  }
+  list.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    showLight(b.dataset.id);
+    // On a phone the details sit below the list, so bring them into view.
+    if(window.matchMedia("(max-width:760px)").matches) detail.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+  });
+  showLight("tpms");
+
+  // ---------- Timeline ----------
+  var tl=document.getElementById("timeline");
+  HISTORY.forEach(function(h,i){
+    var d=el("details",i===HISTORY.length-2?{open:""}:{});
+    d.innerHTML='<summary><span class="d">'+esc(h.d)+'</span><span>'+esc(h.t)+'</span></summary><ul>'+h.i.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>';
+    tl.appendChild(d);
+  });
+
+  // ---------- Checklist ----------
+  var KEY="bwm-handoff-checklist-v1", saved={}, canStore=true;
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){canStore=false}
+  var cl=document.getElementById("checklist"), cc=document.getElementById("checkCount"), bar=document.getElementById("bar");
+  CHECKS.forEach(function(c,i){
+    var lab=el("label",{},'<input type="checkbox" data-i="'+i+'"'+(saved[i]?" checked":"")+'><span>'+esc(c)+'</span>');
+    cl.appendChild(lab);
+  });
+  function upd(save){
+    var boxes=cl.querySelectorAll("input"), n=0, data={};
+    Array.prototype.forEach.call(boxes,function(b){if(b.checked){n++;data[b.dataset.i]=true}});
+    cc.textContent=n+" of "+boxes.length+" done";
+    bar.style.width=(n/boxes.length*100)+"%";
+    if(save&&canStore){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){canStore=false}}
+  }
+  cl.addEventListener("change",function(){upd(true)});
+  document.getElementById("resetChecks").addEventListener("click",function(){
+    Array.prototype.forEach.call(cl.querySelectorAll("input"),function(b){b.checked=false});
+    if(canStore){try{localStorage.removeItem(KEY)}catch(e){}}
+    upd(false);
+  });
+  upd(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "cutoff-before": {
+    "status": 200,
+    "json": {
+      "text": "Okay, let's take this one step at a time. When it's safe, pull over somewhere off the road. Then check all four tires with your",
+      "urgency": "",
+      "topic": "",
+      "suggestions": []
+    },
+    "calls": [
+      {
+        "max_tokens": 700
+      }
+    ]
+  },
+  "cutoff-after": {
+    "status": 200,
+    "json": {
+      "text": "Okay, let's take this one step at a time. When it's safe, pull over somewhere off the road. Then check all four tires with your gauge and compare them with the sticker inside the driver's door.",
+      "urgency": "check",
+      "topic": "Tire light came on",
+      "light": "tpms",
+      "lower": "",
+      "suggestions": [
+        "How do I use the gauge?",
+        "Where's my tire number?"
+      ]
+    },
+    "calls": [
+      {
+        "max_tokens": 2000
+      },
+      {
+        "max_tokens": 2000
+      }
+    ]
+  },
+  "empty-before": {
+    "status": 200,
+    "json": {
+      "text": "Sorry, I lost my train of thought. Could you say that again?",
+      "urgency": "",
+      "topic": "",
+      "suggestions": []
+    },
+    "calls": [
+      {
+        "max_tokens": 700
+      }
+    ]
+  },
+  "empty-after": {
+    "status": 200,
+    "json": {
+      "text": "I couldn't finish that answer. If anything feels unsafe, pull over when it's safe. Then try asking again.",
+      "urgency": "",
+      "topic": "",
+      "light": "",
+      "lower": "",
+      "suggestions": []
+    },
+    "calls": [
+      {
+        "max_tokens": 2000
+      },
+      {
+        "max_tokens": 2000
+      }
+    ]
+  }
+}

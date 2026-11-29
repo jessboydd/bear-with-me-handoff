@@ -1,0 +1,42 @@
+# Bear With Me: Project Handoff
+
+Handoff materials for **Bear With Me: The Ready Kit** and its **Ask the Bear** app. They're written for a teammate taking over the project. This repo is the "Beyond the Build" final assignment: four parts (Visualize, Document, Showcase, Prove), 150 points.
+
+The project itself lives in two other repos:
+
+- [`jessboydd/bear-with-me`](https://github.com/jessboydd/bear-with-me): the Ask the Bear app (code, tests, QR codes)
+- [`jessboydd/Founder-Documentary-Project-V2`](https://github.com/jessboydd/Founder-Documentary-Project-V2): the kit (brief, research, design system, booklet, test kit, build record)
+
+Everything here describes the app at `bear-with-me` main @ `0c12663` (Nov 22, 2026), checked on Nov 29, 2026.
+
+## Start here
+
+| Part | Deliverable | File | Status |
+|---|---|---|---|
+| 1 · Visualize | Infographic | [`infographic.svg`](infographic.svg) · [`infographic.png`](infographic.png) | Draft. Jess to fact-check |
+| 1 · Visualize | Interactive HTML overview | [`overview.html`](overview.html): download it and open it in a browser | Draft. Jess to fact-check |
+| 2 · Document | Getting-started guide | *to come* | Not started. Screenshots are ready in `screenshots/` |
+| 3 · Showcase | 30–90 second video | *to come* | Not started |
+| 4 · Prove | Test report | [`test-report.md`](test-report.md) | Draft |
+| 4 · Prove | Changelog + update prompt | *to come* | Not started |
+| All | Tool log, reflection | *to come* | Not started |
+
+## Folders
+
+```
+screenshots/        Real app screenshots, demo mode, tire-light walkthrough (01–08)
+evidence/
+  app-flow/         Screenshots from bear-with-me's tests/app-flow.cjs (23/23 checks passed)
+  before-after/     Reply cut-off fix: before vs. after, plus the raw server replies
+source/             Scripts and source files that made the screenshots, evidence and overview
+```
+
+## Rebuilding
+
+These need Node 18+ and Playwright. Clone `bear-with-me` next to this repo and run `npm run dev` there first.
+
+- Walkthrough screenshots: `node source/walk.cjs screenshots`
+- Before/after evidence: see the header comment in `source/before-after.mjs`
+- Overview, after editing `source/overview.template.html`: `node source/build-overview.mjs ../bear-with-me`
+
+All screenshots use dummy data (a 2017 Toyota RAV4, roadside number 555-0100). There are no API keys or personal data in this repo.

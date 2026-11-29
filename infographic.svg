@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" role="img" aria-labelledby="t d">
+<title id="t">Bear With Me: how the Ready Kit and Ask the Bear fit together</title>
+<desc id="d">A system map for a teammate taking over the project. The Ready Kit has an organizer, a 20-page pocket booklet and a QR code that opens Ask the Bear. In the app, a driver snaps a photo, types, or picks a dashboard light. The app's own safety rules set the urgency label and emergency banner; the server piece on Vercel adds the bear's rules and calls Claude. Five urgency labels. A status strip separates what is verified from what is not.</desc>
+<defs>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap');
+.disp{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;text-transform:uppercase}
+.body{font-family:Figtree,Aptos,"Segoe UI",Arial,sans-serif}
+.lbl{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;fill:#665D70}
+.h{font-size:24px;fill:#231930}
+.t{font-size:17px;fill:#231930}
+.m{font-size:15px;fill:#665D70}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;fill:#6B44C2}
+</style>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#231930"/></marker>
+<g id="bear"><circle cx="32" cy="32" r="16" fill="#B997F8"/><circle cx="88" cy="32" r="16" fill="#B997F8"/><circle cx="32" cy="32" r="7" fill="#FF7044"/><circle cx="88" cy="32" r="7" fill="#FF7044"/><rect x="14" y="32" width="92" height="76" rx="30" fill="#B997F8"/><circle cx="44" cy="60" r="5" fill="#231930"/><circle cx="76" cy="60" r="5" fill="#231930"/><ellipse cx="60" cy="69" rx="6" ry="4" fill="#231930"/><path d="M30 80 Q60 96 90 80" fill="none" stroke="#231930" stroke-width="5" stroke-linecap="round"/><rect x="86" y="79" width="9" height="17" rx="4.5" fill="#FF7044" stroke="#231930" stroke-width="2.5"/></g>
+</defs>
+
+<rect width="1600" height="1200" fill="#F8F4FC"/>
+
+<!-- Header -->
+<rect width="1600" height="150" fill="#B997F8"/>
+<g transform="translate(44 15) scale(0.5)"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></g>
+<text x="190" y="78" class="disp" font-size="52" fill="#231930">Bear With Me: The Ready Kit</text>
+<text x="190" y="116" class="body" font-size="22" font-weight="600" fill="#231930">How the kit and the Ask the Bear app fit together · a map for the teammate taking over</text>
+<text x="1552" y="60" class="lbl" fill="#231930" text-anchor="end" style="fill:#231930">Status as of Nov 29, 2026</text>
+<text x="1552" y="86" class="code" text-anchor="end" style="fill:#231930">bear-with-me main @ 0c12663</text>
+
+<!-- Section 1: the kit -->
+<text x="48" y="200" class="lbl">1 · The physical kit</text>
+<g class="body">
+  <rect x="48" y="216" width="360" height="150" rx="28" fill="#FFFFFF"/>
+  <text x="76" y="256" class="disp h">Organizer</text>
+  <text x="76" y="286" class="t">Holds car papers, a tire gauge,</text>
+  <text x="76" y="308" class="t">a flashlight and the booklet.</text>
+  <text x="76" y="342" class="m">Layouts designed (zip-around clamshell)</text>
+
+  <rect x="432" y="216" width="360" height="150" rx="28" fill="#FFFFFF"/>
+  <text x="460" y="256" class="disp h">Pocket booklet</text>
+  <text x="460" y="286" class="t">20 pages, 4 × 5 in. 15 dashboard</text>
+  <text x="460" y="308" class="t">lights + triangle ! (pp. 4–11),</text>
+  <text x="460" y="330" class="t">My car's numbers (p. 2). Works offline.</text>
+  <text x="460" y="354" class="m">Print proof v3 · home-printed</text>
+
+  <rect x="816" y="216" width="300" height="150" rx="28" fill="#231930"/>
+  <text x="844" y="256" class="disp h" style="fill:#F8F4FC">QR code</text>
+  <text x="844" y="286" class="t" style="fill:#F8F4FC">On p. 18 and the back cover.</text>
+  <text x="844" y="308" class="t" style="fill:#F8F4FC">Opens the live app directly</text>
+  <text x="844" y="330" class="t" style="fill:#F8F4FC">(since Nov 1, 2026).</text>
+  <text x="844" y="354" class="code" style="fill:#B997F8">qr/qr-live-app.svg</text>
+</g>
+<path d="M1116 291H1180V420" fill="none" stroke="#231930" stroke-width="3" marker-end="url(#arr)"/>
+<text x="1168" y="396" class="body m" text-anchor="end">scan</text>
+
+<!-- Booklet <-> app consistency -->
+<rect x="1220" y="216" width="332" height="150" rx="28" fill="#F0EAF8"/>
+<text x="1248" y="256" class="disp h">One system</text>
+<text x="1248" y="286" class="body t">The app uses the booklet's lights,</text>
+<text x="1248" y="308" class="body t">banner wording and My car's</text>
+<text x="1248" y="330" class="body t">numbers. If they differ, the app</text>
+<text x="1248" y="352" class="body t">is the more cautious one.</text>
+
+<!-- Section 2: the app (main focus) -->
+<text x="48" y="420" class="lbl">2 · Ask the Bear: the app (main focus)</text>
+<rect x="48" y="436" width="1504" height="420" rx="28" fill="#FFFFFF"/>
+
+<!-- Driver inputs -->
+<g class="body">
+  <text x="80" y="482" class="disp h">The driver</text>
+  <text x="80" y="508" class="m">parked, never while driving</text>
+  <g>
+    <rect x="80" y="526" width="250" height="52" rx="16" fill="#B997F8" stroke="#231930" stroke-width="2"/>
+    <text x="205" y="559" class="disp" font-size="19" fill="#231930" text-anchor="middle">Snap / upload photo</text>
+    <rect x="80" y="592" width="250" height="52" rx="16" fill="#FFFFFF" stroke="#231930" stroke-width="2"/>
+    <text x="205" y="625" class="disp" font-size="19" fill="#231930" text-anchor="middle">Type what's happening</text>
+    <rect x="80" y="658" width="250" height="52" rx="16" fill="#FFFFFF" stroke="#231930" stroke-width="2"/>
+    <text x="205" y="691" class="disp" font-size="19" fill="#231930" text-anchor="middle">Pick a light from the list</text>
+    <rect x="80" y="724" width="250" height="52" rx="16" fill="#FFFFFF" stroke="#231930" stroke-width="2"/>
+    <text x="205" y="757" class="disp" font-size="19" fill="#231930" text-anchor="middle">My car's numbers</text>
+  </g>
+  <text x="80" y="808" class="m">Phone and insurance numbers</text>
+  <text x="80" y="828" class="m">never leave the phone.</text>
+</g>
+<path d="M340 650H400" fill="none" stroke="#231930" stroke-width="3" marker-end="url(#arr)"/>
+
+<!-- App on phone -->
+<g class="body">
+  <rect x="410" y="468" width="440" height="360" rx="24" fill="#F0EAF8"/>
+  <text x="438" y="510" class="disp h">The app, on the phone</text>
+  <text x="438" y="534" class="code">app/index.html · app/app.js</text>
+
+  <rect x="438" y="552" width="384" height="104" rx="16" fill="#FFFFFF"/>
+  <text x="458" y="582" class="t" font-weight="700">Safety rules the app enforces itself</text>
+  <text x="458" y="606" class="m">Urgency floors + emergency check on the</text>
+  <text x="458" y="626" class="m">driver's words (911 line for smoke, fuel smell…)</text>
+  <text x="458" y="646" class="code">app/safety.js</text>
+
+  <rect x="438" y="668" width="384" height="70" rx="16" fill="#FFFFFF"/>
+  <text x="458" y="698" class="t" font-weight="700">Light facts, works without AI</text>
+  <text x="458" y="722" class="code">app/lights.js · RAV4 manual check Oct 30</text>
+
+  <rect x="438" y="750" width="384" height="62" rx="16" fill="#FFFFFF"/>
+  <text x="458" y="778" class="t" font-weight="700">Owner's manual reader (live only)</text>
+  <text x="458" y="800" class="code">app/manual.js · pdf.js on the phone</text>
+</g>
+<path d="M850 600H930" fill="none" stroke="#231930" stroke-width="3" marker-end="url(#arr)"/>
+<text x="858" y="588" class="body m">message</text>
+<path d="M930 690H860" fill="none" stroke="#231930" stroke-width="3" marker-end="url(#arr)"/>
+<text x="868" y="714" class="body m">reply +</text>
+<text x="868" y="734" class="body m">urgency</text>
+
+<!-- Server -->
+<g class="body">
+  <rect x="940" y="468" width="330" height="268" rx="24" fill="#231930"/>
+  <text x="966" y="510" class="disp h" style="fill:#F8F4FC">Server piece</text>
+  <text x="966" y="534" class="code" style="fill:#B997F8">api/chat.js on Vercel</text>
+  <text x="966" y="568" class="t" style="fill:#F8F4FC">• Keeps the API key secret</text>
+  <text x="966" y="594" class="t" style="fill:#F8F4FC">• Checks the tester code</text>
+  <text x="966" y="620" class="t" style="fill:#F8F4FC">• Limits message and photo size</text>
+  <text x="966" y="646" class="t" style="fill:#F8F4FC">• Writes the bear's rules</text>
+  <text x="966" y="672" class="t" style="fill:#F8F4FC">• Retries a cut-off reply once</text>
+  <text x="966" y="712" class="code" style="fill:#B997F8">api/_ask.js · api/manual.js</text>
+</g>
+<path d="M1270 600H1330" fill="none" stroke="#231930" stroke-width="3" marker-end="url(#arr)"/>
+<g class="body">
+  <rect x="1340" y="540" width="190" height="120" rx="24" fill="#FF7044"/>
+  <text x="1435" y="586" class="disp h" text-anchor="middle">Claude</text>
+  <text x="1435" y="612" class="m" text-anchor="middle" style="fill:#231930">Anthropic API</text>
+  <text x="1435" y="636" class="code" text-anchor="middle" style="fill:#231930">claude-sonnet-5-5</text>
+</g>
+
+<!-- Demo mode note -->
+<rect x="940" y="752" width="590" height="78" rx="16" fill="#F8F4FC" stroke="#231930" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="962" y="784" class="body t" font-weight="700">Demo mode: no server, no AI, sample answers</text>
+<text x="962" y="808" class="body m">GitHub Pages, opened as a file, or any address + ?demo</text>
+
+<!-- Section 3: urgency labels -->
+<text x="48" y="906" class="lbl">3 · The five urgency labels (a light's label only drops when the driver reports a change and the bear agrees)</text>
+<g class="body">
+  <rect x="48" y="922" width="290" height="96" rx="20" fill="#C42B3C"/>
+  <polygon points="78,946 90,946 98,954 98,966 90,974 78,974 70,966 70,954" fill="#FFFFFF"/>
+  <text x="112" y="968" class="disp" font-size="22" fill="#FFFFFF">Stop safely now</text>
+  <text x="70" y="1002" font-size="15" fill="#FFFFFF">Stop driving. e.g. red oil light</text>
+
+  <rect x="352" y="922" width="290" height="96" rx="20" fill="#FF7044"/>
+  <polygon points="374,954 382,946 394,946 402,954 402,966 394,974 382,974 374,966" fill="#231930"/>
+  <text x="416" y="968" class="disp" font-size="22" fill="#231930">Stop &amp; check</text>
+  <text x="374" y="1002" font-size="15" fill="#231930">Stop safely, look, then decide. Tire light</text>
+
+  <rect x="656" y="922" width="290" height="96" rx="20" fill="#F2B705"/>
+  <polygon points="688,946 702,974 674,974" fill="#231930"/>
+  <text x="716" y="968" class="disp" font-size="22" fill="#231930">Check soon</text>
+  <text x="678" y="1002" font-size="15" fill="#231930">Get it looked at. Steady check engine</text>
+
+  <rect x="960" y="922" width="290" height="96" rx="20" fill="#2E7D4F"/>
+  <circle cx="988" cy="960" r="14" fill="#FFFFFF"/>
+  <text x="1016" y="968" class="disp" font-size="22" fill="#FFFFFF">FYI</text>
+  <text x="976" y="1002" font-size="15" fill="#FFFFFF">Nothing wrong. High beams on</text>
+
+  <rect x="1264" y="922" width="288" height="96" rx="20" fill="#F0EAF8"/>
+  <circle cx="1292" cy="960" r="12" fill="none" stroke="#231930" stroke-width="3" stroke-dasharray="4 4"/>
+  <text x="1318" y="968" class="disp" font-size="22" fill="#231930">Not sure yet</text>
+  <text x="1280" y="1002" font-size="15" fill="#231930">Not enough info. Shows light list</text>
+</g>
+
+<!-- Section 4: status strip -->
+<text x="48" y="1062" class="lbl">4 · Verified vs. not yet verified</text>
+<g class="body">
+  <rect x="48" y="1076" width="740" height="100" rx="20" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="3"/>
+  <text x="72" y="1108" class="t" font-weight="700" style="fill:#2E7D4F">✓ Checked on Nov 29, 2026 (local, no live AI)</text>
+  <text x="72" y="1134" class="t">18/18 unit tests · 23/23 browser safety checks</text>
+  <text x="72" y="1158" class="t">Reply cut-off fix: before fails, after passes (retrospective)</text>
+
+  <rect x="812" y="1076" width="740" height="100" rx="20" fill="#FFFFFF" stroke="#C42B3C" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="836" y="1108" class="t" font-weight="700" style="fill:#C42B3C">? Not verified here</text>
+  <text x="836" y="1134" class="t">Live AI answer quality · real phones · manual upload</text>
+  <text x="836" y="1158" class="t">Usability sessions with participants · finished organizer</text>
+</g>
+</svg>
