@@ -1,6 +1,7 @@
 """Draws numbered callouts on the guide's real screenshots.
 
-    python3 source/annotate.py screenshots guide/images
+    python3 source/annotate.py screenshots guide/images              (phone shots: scale 3, 780 wide)
+    python3 source/annotate.py screenshots/nodejs guide/images 2 1400  (desktop shots)
 
 Reads screenshots/NN-name.png and screenshots/boxes.json (CSS px, from
 guide-capture.cjs) and writes guide/images/NN-name.png at 780 px wide.
@@ -13,8 +14,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
-SCALE = 3            # iPhone 13 device pixel ratio used by the capture
-WIDTH = 780          # output width
+SCALE = int(sys.argv[3]) if len(sys.argv) > 3 else 3     # device pixel ratio used by the capture
+WIDTH = int(sys.argv[4]) if len(sys.argv) > 4 else 780   # output width
 ORANGE, INK, WHITE = (255, 112, 68), (35, 25, 48), (255, 255, 255)
 
 def font(size):

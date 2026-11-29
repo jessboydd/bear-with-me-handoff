@@ -14,6 +14,9 @@ const ALT = {
   "06-tire-bear-reply": "The bear asks what the gauge readings say, with suggestion buttons and the reply box",
   "07-after-reporting-readings": "The driver's message saying all four tires read 34 PSI, and the bear's demo reply",
   "08-label-after-readings": "The label at the top still reads Stop and check",
+  "node-1-home": "The nodejs.org home page with the green Get Node.js button marked 1",
+  "node-2-download-windows": "The Node.js download page on Windows: the LTS version marked 1, the box of commands to skip marked 2, and the Windows Installer (.msi) button marked 3",
+  "node-2-download-mac": "The Node.js download page on a Mac, with the macOS Installer (.pkg) button marked 3",
   "09-trouble-no-demo": "Home screen showing the red error: That didn't go through. Check your signal and try again."
 };
 let html = fs.readFileSync(path.join(__dirname, "guide.template.html"), "utf8");

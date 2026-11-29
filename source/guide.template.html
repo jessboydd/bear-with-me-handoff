@@ -53,7 +53,9 @@ ol.setup>li::before{content:counter(s);position:absolute;left:16px;top:14px;widt
 .step{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start;background:var(--white);border-radius:28px;padding:20px;margin-bottom:18px;break-inside:avoid}
 .step figure{margin:0}
 .step img{width:100%;height:auto;border-radius:18px;border:2px solid var(--line);display:block}
-.step figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
+.step figcaption,figure.wide figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
+figure.wide{margin:10px 0 14px;break-inside:avoid}
+figure.wide img{width:100%;height:auto;border-radius:12px;border:2px solid var(--line);display:block}
 .stepnum{font:800 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:6px}
 .step ol.do{margin:10px 0;padding-left:22px}
 .step ol.do li{margin:4px 0}
@@ -101,7 +103,8 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   details::details-content{content-visibility:visible;display:block}
   h2,h3,.label{break-after:avoid}
   #setup,#next,#trouble,#validate{break-before:page}
-  ol.setup>li,.step,tr,details{break-inside:avoid}
+  .step,tr,details,figure.wide{break-inside:avoid}
+  ol.setup>li{break-inside:auto}
   a{text-decoration:none}
 }
 </style>
@@ -166,11 +169,24 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
     <li>
       <h3>Install Node.js (once)</h3>
       <ol class="do" style="margin:6px 0;padding-left:22px">
-        <li>Go to <b>nodejs.org</b> and click <b>Get Node.js®</b>.</li>
-        <li>On the download page, leave the version it has already picked. It's marked with a small <b>LTS</b> tag, for "long-term support", the stable version. Scroll down to the <b>Installer</b> button and click it. On Windows the file ends in <code>.msi</code>; on a Mac it ends in <code>.pkg</code>.</li>
-        <li>Open the downloaded file and click through the installer, keeping the default choices.</li>
+        <li>Go to <b>nodejs.org</b> and click the green <b>Get Node.js®</b> button <span class="callouts" style="display:inline"><span class="n" style="display:inline-block;vertical-align:middle">1</span></span>. Don't worry about the code on the right of the page.</li>
       </ol>
-      <p class="expect"><b>Expect:</b> the installer finishes with no errors. You'll check that it worked in Step 4. Any version <b>18 or newer</b> works, so if you can't find the LTS tag, the version the page offers first is fine.</p>
+      <figure class="wide">{{img:node-1-home}}<figcaption>nodejs.org home page, Nov 29, 2026</figcaption></figure>
+      <ol class="do" start="2" style="margin:6px 0;padding-left:22px">
+        <li>On the <b>Download Node.js®</b> page:
+          <ul class="callouts" style="margin:8px 0">
+            <li><span class="n">1</span><span><b>Leave the version as it is.</b> It's already set to the stable one, marked with a small blue <b>LTS</b> tag ("long-term support").</span></li>
+            <li><span class="n">2</span><span><b>Skip this box of commands.</b> It's another way to install, for people who use a terminal a lot. You don't need it.</span></li>
+            <li><span class="n">3</span><span>Under <b>"Or get a prebuilt Node.js®"</b>, click <b>Windows Installer (.msi)</b>, or on a Mac, <b>macOS Installer (.pkg)</b>. The site detects your computer and shows the right one.</span></li>
+          </ul>
+        </li>
+      </ol>
+      <figure class="wide">{{img:node-2-download-windows}}<figcaption>Download page as seen on Windows, Nov 29, 2026</figcaption></figure>
+      <figure class="wide">{{img:node-2-download-mac}}<figcaption>The same page on a Mac: button 3 reads <b>macOS Installer (.pkg)</b></figcaption></figure>
+      <ol class="do" start="3" style="margin:6px 0;padding-left:22px">
+        <li>Open the downloaded file (it's in your <b>Downloads</b> folder) and click through the installer, keeping the default choices.</li>
+      </ol>
+      <p class="expect"><b>Expect:</b> the installer finishes with no errors. You'll check that it worked in Step 4. Any version <b>18 or newer</b> works. The site's look and version numbers change over time, so if your screen differs slightly, choose the version marked LTS and the <b>Installer</b> button.</p>
     </li>
     <li>
       <h3>Download the code as a ZIP</h3>
