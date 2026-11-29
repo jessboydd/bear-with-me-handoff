@@ -18,7 +18,7 @@ Everything here describes the app at `bear-with-me` main @ `0c12663` (Nov 22, 20
 | 2 · Document | Getting-started guide | *to come* | Not started. Screenshots are ready in `screenshots/` |
 | 3 · Showcase | 30–90 second video | *to come* | Not started |
 | 4 · Prove | Test report | [`test-report.md`](test-report.md) | Draft |
-| 4 · Prove | Changelog + update prompt | *to come* | Not started |
+| 4 · Prove | Changelog + update prompt | [`changelog.md`](changelog.md) · [`changelog-update-prompt.md`](changelog-update-prompt.md) | Draft. Every entry cites a commit or PR |
 | All | Tool log, reflection | *to come* | Not started |
 
 ## Folders
