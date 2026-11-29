@@ -28,24 +28,40 @@ code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px}
 code{background:var(--tint);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
 pre{background:var(--ink);color:var(--surface);border-radius:14px;padding:12px 16px;overflow-x:auto;margin:8px 0 10px;white-space:pre}
 pre code{background:none;padding:0;color:inherit}
-.hero{background:var(--lavender);padding:28px 0 30px}
-.hero .wrap{display:flex;gap:20px;align-items:center}
-.hero svg{width:84px;height:84px;flex:none}
-.hero p{font-size:19px;font-weight:600;margin:10px 0 0}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pill{border-radius:999px;padding:4px 12px;font:800 13px/18px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--white);border:2px solid var(--ink)}
-section{padding:36px 0;border-bottom:2px solid var(--line)}
+.checker{height:16px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surface) 0 50%) 0 0/16px 16px}
+.checker.lav{background:repeating-conic-gradient(var(--lavender) 0 25%,var(--surface) 0 50%) 0 0/16px 16px}
+/* Cover: loud outside, like the booklet's orange front cover */
+.cover{background:var(--orange);color:var(--ink);overflow:hidden}
+.cover .in{max-width:900px;margin:0 auto;padding:36px 16px 40px;display:grid;grid-template-columns:1.25fr .75fr;gap:12px;align-items:end}
+.cover .kicker{font:800 14px/18px var(--display);letter-spacing:.14em;text-transform:uppercase}
+.cover h1{font-size:clamp(54px,11vw,104px);line-height:.88;letter-spacing:-.02em;margin:14px 0 10px}
+.cover .sub{font:800 clamp(20px,3vw,26px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px}
+.cover .lead{font-size:18px;font-weight:600;max-width:460px;margin:0 0 16px}
+.cover .tag{font-weight:700;font-size:16px;margin:0}
+.cover-bear{width:100%;max-width:300px;height:auto;justify-self:end}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{border-radius:999px;padding:4px 12px;font:800 13px/18px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--surface)}
+/* Section openers: lavender, bear peeking, labeled edge tab */
+.opener{position:relative;background:var(--lavender);border-radius:28px;overflow:hidden;margin:0 0 20px}
+.opener .op-in{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:22px 64px 22px 24px}
+.opener .label{color:var(--ink)}
+.opener h2{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1}
+.opener .bear{width:78px;height:78px;flex:none;margin-bottom:-26px}
+.edgetab{position:absolute;right:0;top:20px;writing-mode:vertical-rl;transform:rotate(180deg);font:800 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:14px 9px;border-radius:0 12px 12px 0}
+.edgetab.plum{background:var(--ink);color:var(--surface)}
+.edgetab.orange{background:var(--orange);color:var(--ink)}
+section{padding:36px 0}
 .card{background:var(--white);border-radius:24px;padding:18px 20px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .note{background:var(--tint);border-radius:16px;padding:12px 16px;font-size:15.5px;line-height:1.5;margin:10px 0}
-.warn{background:#FFE7DC;border:3px solid var(--orange);border-radius:16px;padding:12px 16px;font-size:15.5px;line-height:1.5;margin:10px 0}
+.warn{background:var(--white);border:3px solid var(--ink);border-radius:16px;padding:12px 16px;font-size:15.5px;line-height:1.5;margin:10px 0}
 .toc ol{margin:0;padding-left:22px}
 .toc li{margin:4px 0}
 
 /* Setup steps */
 ol.setup{list-style:none;counter-reset:s;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
 ol.setup>li{counter-increment:s;background:var(--white);border-radius:20px;padding:16px 18px 10px 70px;position:relative;break-inside:avoid}
-ol.setup>li::before{content:counter(s);position:absolute;left:16px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--white);font:800 20px/40px var(--display);text-align:center}
+ol.setup>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:44px;height:44px;border-radius:50%;background:var(--orange);color:var(--ink);font:800 24px/44px var(--display);text-align:center}
 .expect{font-size:15.5px;line-height:1.5;border-left:4px solid var(--info);padding:4px 0 4px 12px;margin:8px 0}
 .expect b{color:var(--info)}
 
@@ -56,7 +72,9 @@ ol.setup>li::before{content:counter(s);position:absolute;left:16px;top:14px;widt
 .step figcaption,figure.wide figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
 figure.wide{margin:10px 0 14px;break-inside:avoid}
 figure.wide img{width:100%;height:auto;border-radius:12px;border:2px solid var(--line);display:block}
-.stepnum{font:800 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:6px}
+.stepnum{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:var(--ink);font:800 24px/1 var(--display);vertical-align:middle;margin:0 10px 6px 0}
+.stepnum+h3{display:inline;vertical-align:middle}
+.stepnum .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .step ol.do{margin:10px 0;padding-left:22px}
 .step ol.do li{margin:4px 0}
 .callouts{list-style:none;padding:0;margin:10px 0;display:flex;flex-direction:column;gap:6px;font-size:15.5px;line-height:1.45}
@@ -82,18 +100,34 @@ details p{margin:0 0 12px}
 .checks{list-style:none;padding:0;margin:8px 0}
 .checks li{padding-left:30px;position:relative;margin:6px 0}
 .checks li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border:2px solid var(--ink);border-radius:4px}
-footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
+footer{font-size:14px;color:var(--muted)}
+footer .end{background:var(--ink);color:var(--surface);padding:22px 0 26px}
+footer .end .wrap{display:flex;gap:16px;align-items:center}
+footer .end b{font:800 22px/1 var(--display);text-transform:uppercase}
+footer .end svg{width:56px;height:56px;flex:none}
+footer .end .bear circle[fill="#231930"],footer .end .bear ellipse[fill="#231930"]{fill:#B997F8}
+footer .fine{padding:14px 16px 30px}
 
 @media (max-width:760px){
   .step{grid-template-columns:1fr}
   .step figure{max-width:320px}
   .grid2,.sign{grid-template-columns:1fr}
-  .hero .wrap{flex-direction:column;align-items:flex-start}
+  .cover .in{grid-template-columns:1fr}
+  .cover-bear{max-width:180px;justify-self:start}
+  .opener .op-in{padding-right:56px}
+  .opener .bear{width:60px;height:60px}
 }
 @media print{
   @page{size:letter;margin:.5in}
   body{background:white;font-size:11pt}
-  .hero{background:var(--lavender);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page:first{margin:0}
+  .cover{height:11in;display:flex;flex-direction:column;justify-content:space-between;break-after:page}
+  .cover .in{flex:1;align-content:center;padding:0 .75in;grid-template-columns:1.3fr .7fr;max-width:none}
+  .cover h1{font-size:92px}
+  .cover-bear{max-width:2.6in;justify-self:end}
+  .card{background:var(--tint)}
+  .opener{break-after:avoid}
+  footer .fine{padding:10px 0}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   section{padding:16px 0;break-inside:auto}
   .step{grid-template-columns:2.3in 1fr;gap:16px;padding:12px;border:1px solid var(--line)}
@@ -102,7 +136,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   details>*{display:block}
   details::details-content{content-visibility:visible;display:block}
   h2,h3,.label{break-after:avoid}
-  #setup,#next,#trouble,#validate{break-before:page}
+  #next,#trouble,#validate{break-before:page}
   .step,tr,details,figure.wide{break-inside:avoid}
   ol.setup>li{break-inside:auto}
   a{text-decoration:none}
@@ -111,20 +145,24 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg>
+<header class="cover">
+  <div class="checker"></div>
+  <div class="in">
     <div>
-      <div class="label" style="color:var(--ink)">Getting-started guide · Bear With Me: The Ready Kit</div>
-      <h1>Ask the Bear: from zero to your first answer</h1>
-      <p>Run the app on your own computer, then walk through what a driver sees when the low tire pressure light comes on.</p>
+      <div class="kicker">Bear With Me · The Ready Kit</div>
+      <h1>Ask the Bear</h1>
+      <p class="sub">Getting-started guide</p>
+      <p class="lead">Run the app on your own computer, then walk through what a driver sees when the low tire pressure light comes on.</p>
+      <p class="tag">Life happens. Let's figure it out.</p>
       <div class="meta">
         <span class="pill">For: a teammate taking over</span>
         <span class="pill">About 20 minutes</span>
         <span class="pill">App: main @ 0c12663</span>
       </div>
     </div>
+    <svg class="cover-bear" viewBox="0 0 300 260" aria-hidden="true"><g transform="translate(10 20)"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></g><g transform="rotate(-18 262 190)"><ellipse cx="262" cy="190" rx="30" ry="36" fill="#231930"/><ellipse cx="262" cy="200" rx="13" ry="11" fill="#F8F4FC"/><circle cx="247" cy="178" r="5.5" fill="#F8F4FC"/><circle cx="262" cy="172" r="5.5" fill="#F8F4FC"/><circle cx="277" cy="178" r="5.5" fill="#F8F4FC"/></g></svg>
   </div>
+  <div class="checker"></div>
 </header>
 
 <main class="wrap">
@@ -151,8 +189,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
 </section>
 
 <section id="setup">
-  <div class="label">Part 1</div>
-  <h2>Set up and run the app</h2>
+  <div class="opener"><div class="checker lav"></div><div class="op-in"><div><div class="label">Part 1</div><h2>Set up and run the app</h2></div><svg class="bear" viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg></div><span class="edgetab plum" aria-hidden="true">Set up</span></div>
   <p>You won't need an API key, an account, or any money. Everything here uses <b>demo mode</b>, which shows the real screens with sample answers instead of AI.</p>
 
   <div class="note"><b>Only want to look at the app?</b> You can skip this part. The repo's README lists an online demo at <a href="https://jessboydd.github.io/bear-with-me/app/">jessboydd.github.io/bear-with-me/app/</a>, which opens in any browser, including on a phone. Then go straight to <a href="#workflow">Part 2</a>. If that address doesn't open, use the setup below. To maintain the app or run its checks, you do need the setup.</div>
@@ -239,15 +276,14 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
 </section>
 
 <section id="workflow">
-  <div class="label">Part 2 · The main workflow</div>
-  <h2>A driver's low tire pressure light comes on</h2>
+  <div class="opener"><div class="checker lav"></div><div class="op-in"><div><div class="label">Part 2 · The main workflow</div><h2>A driver's low tire pressure light comes on</h2></div><svg class="bear" viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg></div><span class="edgetab orange" aria-hidden="true">Ask the Bear</span></div>
   <p>This follows a first-time driver from setting up their car's details to getting the next step for a dashboard light. It covers the two situations the kit is built around: <b>tire pressure</b> and <b>dashboard lights</b>.</p>
   <div class="note">The screenshots are from the real app running in demo mode on Nov 29, 2026, in a phone-sized browser. The numbered orange rings were added afterwards to point things out; nothing else was changed. All the data is <b>made up</b>: a 2017 Toyota RAV4, 35 PSI, and the roadside number 555-0100.</div>
 
   <div class="step">
     <figure>{{img:01-home}}<figcaption>Screenshot 1 · Home screen, demo mode</figcaption></figure>
     <div>
-      <div class="stepnum">Step 1</div>
+      <div class="stepnum"><span class="sr">Step </span>1</div>
       <h3>Get to know the home screen</h3>
       <ol class="do"><li>Look over the home screen. Don't tap anything yet.</li></ol>
       <ul class="callouts">
@@ -263,7 +299,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   <div class="step">
     <figure>{{img:02-car-numbers-filled}}<figcaption>Screenshot 2 · My car's numbers, filled in with dummy data</figcaption></figure>
     <div>
-      <div class="stepnum">Step 2</div>
+      <div class="stepnum"><span class="sr">Step </span>2</div>
       <h3>Fill in My car's numbers</h3>
       <ol class="do">
         <li>Tap <b>My car's numbers</b>.</li>
@@ -279,7 +315,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   <div class="step">
     <figure>{{img:03-home-with-call-button}}<figcaption>Screenshot 3 · Home screen after saving a roadside number</figcaption></figure>
     <div>
-      <div class="stepnum">Step 3</div>
+      <div class="stepnum"><span class="sr">Step </span>3</div>
       <h3>Go back home and check the Call button</h3>
       <ol class="do"><li>Tap the <b>back arrow</b> (top left).</li></ol>
       <ul class="callouts">
@@ -292,7 +328,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   <div class="step">
     <figure>{{img:04-light-list}}<figcaption>Screenshot 4 · The dashboard light list, opened</figcaption></figure>
     <div>
-      <div class="stepnum">Step 4</div>
+      <div class="stepnum"><span class="sr">Step </span>4</div>
       <h3>Find the low tire pressure light</h3>
       <ol class="do">
         <li>Scroll to the bottom and tap <b>Look up a dashboard light</b>.</li>
@@ -305,7 +341,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   <div class="step">
     <figure>{{img:05-tire-stop-and-check}}<figcaption>Screenshot 5 · The chat opens with the Stop &amp; check banner</figcaption></figure>
     <div>
-      <div class="stepnum">Step 5</div>
+      <div class="stepnum"><span class="sr">Step </span>5</div>
       <h3>Read the label and the banner</h3>
       <ol class="do"><li>Read the screen from the top down.</li></ol>
       <ul class="callouts">
@@ -320,7 +356,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   <div class="step">
     <figure>{{img:06-tire-bear-reply}}<figcaption>Screenshot 6 · The bear's first message (a demo sample)</figcaption></figure>
     <div>
-      <div class="stepnum">Step 6</div>
+      <div class="stepnum"><span class="sr">Step </span>6</div>
       <h3>Read the bear's question</h3>
       <ol class="do"><li>Scroll down below the banner.</li></ol>
       <ul class="callouts">
@@ -335,7 +371,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   <div class="step">
     <figure>{{img:07-after-reporting-readings}}<figcaption>Screenshot 7 · After reporting the gauge readings</figcaption></figure>
     <div>
-      <div class="stepnum">Step 7</div>
+      <div class="stepnum"><span class="sr">Step </span>7</div>
       <h3>Report what the gauge says</h3>
       <ol class="do">
         <li>In the reply box, type: <code>I checked with my gauge. All four tires read 34 PSI.</code></li>
@@ -352,7 +388,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   <div class="step">
     <figure>{{img:08-label-after-readings}}<figcaption>Screenshot 8 · The label after the readings, in demo mode</figcaption></figure>
     <div>
-      <div class="stepnum">Step 8</div>
+      <div class="stepnum"><span class="sr">Step </span>8</div>
       <h3>Check the label: it hasn't dropped</h3>
       <ol class="do"><li>Scroll back to the top.</li></ol>
       <ul class="callouts">
@@ -366,8 +402,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
 </section>
 
 <section id="next">
-  <div class="label">Part 3</div>
-  <h2>Try a few more situations</h2>
+  <div class="opener"><div class="checker lav"></div><div class="op-in"><div><div class="label">Part 3</div><h2>Try a few more situations</h2></div><svg class="bear" viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg></div><span class="edgetab plum" aria-hidden="true">Try more</span></div>
   <p>These use the same demo setup. Type each one into <b>Tell me what's happening</b> on the home screen, or pick the light from the list.</p>
   <div class="tscroll"><table>
     <thead><tr><th>Try this</th><th>What you should see</th></tr></thead>
@@ -383,8 +418,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
 </section>
 
 <section id="trouble">
-  <div class="label">Part 4</div>
-  <h2>Troubleshooting and FAQ</h2>
+  <div class="opener"><div class="checker lav"></div><div class="op-in"><div><div class="label">Part 4</div><h2>Troubleshooting and FAQ</h2></div><svg class="bear" viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg></div><span class="edgetab orange" aria-hidden="true">Help</span></div>
 
   <div class="step" style="grid-template-columns:240px 1fr">
     <figure>{{img:09-trouble-no-demo}}<figcaption>Screenshot 9 · The app opened without <code>?demo</code> and without a key</figcaption></figure>
@@ -430,8 +464,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
 </section>
 
 <section id="validate">
-  <div class="label">Validation</div>
-  <h2>Checked by a person</h2>
+  <div class="opener"><div class="checker lav"></div><div class="op-in"><div><div class="label">Validation</div><h2>Checked by a person</h2></div><svg class="bear" viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg></div><span class="edgetab plum" aria-hidden="true">Check</span></div>
   <p>This guide was drafted from an automated run of the real app on Nov 29, 2026, which took the screenshots. Before handing it on, a person must follow every step on their own computer and tick each box.</p>
   <ul class="checks">
     <li>Part 1, steps 1–8: setup worked as written, including the ZIP download, opening the terminal and the <code>npm test</code> result.</li>
@@ -443,6 +476,10 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
 </section>
 </main>
 
-<footer class="wrap">Bear With Me · Ask the Bear getting-started guide · Screenshots from <code>bear-with-me</code> main @ 0c12663 in demo mode, Nov 29, 2026, with dummy data. The bear can get things wrong; a mechanic and your owner's manual have the final word.</footer>
+<footer>
+  <div class="checker lav"></div>
+  <div class="end"><div class="wrap"><svg class="bear" viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg><div><b>Bear With Me</b><br>Life happens. Let's figure it out.</div></div></div>
+  <div class="wrap fine">Bear With Me · Ask the Bear getting-started guide · Screenshots from <code>bear-with-me</code> main @ 0c12663 in demo mode, Nov 29, 2026, with dummy data. The bear can get things wrong; a mechanic and your owner's manual have the final word.</div>
+</footer>
 </body>
 </html>
