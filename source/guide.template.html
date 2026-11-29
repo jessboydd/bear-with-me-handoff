@@ -100,6 +100,57 @@ details p{margin:0 0 12px}
 .checks{list-style:none;padding:0;margin:8px 0}
 .checks li{padding-left:30px;position:relative;margin:6px 0}
 .checks li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border:2px solid var(--ink);border-radius:4px}
+/* Roadmap tiles */
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.rm{display:flex;flex-direction:column;gap:8px;background:var(--white);border-radius:24px;padding:16px;text-decoration:none;color:var(--ink);border-top:6px solid var(--lavender)}
+.rm:hover{background:var(--tint)}
+.rm .n{width:38px;height:38px;border-radius:50%;background:var(--orange);font:800 20px/38px var(--display);text-align:center}
+.rm b{font:800 20px/1.05 var(--display);text-transform:uppercase}
+.rm span{font-size:14px;line-height:1.35;font-weight:600;color:var(--muted)}
+.rm .ic{width:30px;height:30px;color:var(--ink)}
+.rm .top{display:flex;justify-content:space-between;align-items:center}
+/* Picture cards */
+.need{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 18px}
+.need div{background:var(--white);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.35}
+.need .ic{width:46px;height:46px;border-radius:14px;background:var(--lavender);display:flex;align-items:center;justify-content:center}
+.need .ic svg{width:28px;height:28px;color:var(--ink)}
+.need b{font:800 17px/1.1 var(--display);text-transform:uppercase}
+/* Bear tip */
+.tip{display:flex;gap:12px;align-items:flex-end;margin:12px 0;break-inside:avoid}
+.tip svg{width:54px;height:54px;flex:none}
+.bubble{background:var(--white);border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:600;font-size:15.5px;line-height:1.4}
+/* Terminal and browser pictures */
+.term{border-radius:14px;overflow:hidden;background:#1b1324;margin:8px 0 10px;break-inside:avoid}
+.term .bar{background:#3a2d48;padding:7px 12px;display:flex;gap:7px;align-items:center}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term .bar i:nth-child(1){background:#FF5F57}.term .bar i:nth-child(2){background:#FEBC2E}.term .bar i:nth-child(3){background:#28C840}
+.term .bar span{margin-left:8px;font:600 12px/1 var(--body);color:#CFC3DE}
+.term .tb{margin:0;padding:10px 14px 12px;background:none;border-radius:0;color:#D9CCEF;font:14.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.term .p{color:var(--lavender)}
+.term .c{color:#FFFFFF;font-weight:700}
+.term .hl{color:var(--orange);font-weight:700}
+.term .you{display:inline-block;font:800 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--orange);color:var(--ink);border-radius:6px;padding:3px 6px;margin-left:8px;vertical-align:2px}
+.browser{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin:8px 0 10px;background:var(--white);break-inside:avoid}
+.browser .bar{background:var(--tint);padding:8px 10px;display:flex;gap:8px;align-items:center}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+.browser .url{flex:1;background:var(--white);border:2px solid var(--line);border-radius:999px;padding:5px 14px;font:15px/1.3 ui-monospace,Menlo,Consolas,monospace}
+.browser .url em{font-style:normal;background:var(--orange);border-radius:6px;padding:0 4px}
+kbd{display:inline-block;min-width:26px;text-align:center;font:700 14px/1 var(--body);background:var(--white);border:2px solid var(--ink);border-bottom-width:4px;border-radius:8px;padding:4px 7px;margin:0 2px}
+/* Step progress */
+.prog{display:flex;gap:4px;margin:2px 0 10px}
+.prog i{height:6px;flex:1;max-width:34px;border-radius:999px;background:var(--line)}
+.prog i.on{background:var(--orange)}
+.prog i.fin{background:repeating-conic-gradient(var(--ink) 0 25%,var(--surface) 0 50%) 0 0/6px 6px}
+/* Symbols in tables */
+.symcell{display:flex;gap:10px;align-items:center}
+.dash{width:40px;height:40px;border-radius:11px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.dash svg{width:27px;height:27px}
+.dash.sos{background:var(--stop)}
+/* Finish banner */
+.finish{display:flex;gap:18px;align-items:center;background:var(--lavender);border-radius:28px;padding:0 22px 0 0;overflow:hidden;margin:6px 0 18px;break-inside:avoid}
+.finish .flag{align-self:stretch;width:26px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surface) 0 50%) 0 0/13px 13px;flex:none}
+.finish svg{width:80px;height:80px;flex:none;margin:14px 0}
+.finish b{font:800 30px/1 var(--display);text-transform:uppercase}
 footer{font-size:14px;color:var(--muted)}
 footer .end{background:var(--ink);color:var(--surface);padding:22px 0 26px}
 footer .end .wrap{display:flex;gap:16px;align-items:center}
@@ -112,6 +163,7 @@ footer .fine{padding:14px 16px 30px}
   .step{grid-template-columns:1fr}
   .step figure{max-width:320px}
   .grid2,.sign{grid-template-columns:1fr}
+  .roadmap,.need{grid-template-columns:1fr 1fr}
   .cover .in{grid-template-columns:1fr}
   .cover-bear{max-width:180px;justify-self:start}
   .opener .op-in{padding-right:56px}
@@ -136,7 +188,7 @@ footer .fine{padding:14px 16px 30px}
   details>*{display:block}
   details::details-content{content-visibility:visible;display:block}
   h2,h3,.label{break-after:avoid}
-  #next,#trouble,#validate{break-before:page}
+  #trouble,#validate{break-before:page}
   .step,tr,details,figure.wide{break-inside:avoid}
   ol.setup>li{break-inside:auto}
   a{text-decoration:none}
@@ -168,22 +220,21 @@ footer .fine{padding:14px 16px 30px}
 <main class="wrap">
 
 <section>
+  <div class="label" style="margin-bottom:10px">Your road map · about 20 minutes</div>
+  <div class="roadmap">
+    <a class="rm" href="#setup"><span class="top"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span></span><b>Set it up</b><span>8 steps · about 10 min</span></a>
+    <a class="rm" href="#workflow"><span class="top"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span></span><b>Try it</b><span>One driver's tire light, start to finish</span></a>
+    <a class="rm" href="#next"><span class="top"><span class="n">3</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span></span><b>Try more</b><span>Five quick situations</span></a>
+    <a class="rm" href="#trouble"><span class="top"><span class="n">4</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.5 1.5 0 0 0 2 2l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.4 2.4-2-2z"/></svg></span></span><b>Fix it</b><span>Troubleshooting and FAQ</span></a>
+  </div>
   <div class="grid2">
     <div class="card">
       <div class="label">Who this is for</div>
-      <p style="margin-top:6px">A <b>teammate taking over the project</b>: someone comfortable typing a few commands into a terminal, but new to this app.</p>
-      <div class="label" style="margin-top:12px">What you'll do</div>
-      <div class="toc"><ol>
-        <li><a href="#setup">Set up and run the app</a> (8 steps)</li>
-        <li><a href="#workflow">Follow one driver's tire-light workflow</a> from start to finish (8 steps)</li>
-        <li><a href="#next">Try a few more situations</a></li>
-        <li><a href="#trouble">Troubleshooting and FAQ</a></li>
-      </ol></div>
+      <p style="margin-top:6px">A <b>teammate taking over the project</b>, new to this app. You'll type a few commands; the guide shows each one.</p>
     </div>
     <div class="card">
       <div class="label">What it is</div>
-      <p style="margin-top:6px"><b>Ask the Bear</b> is the phone app that comes with the Ready Kit's pocket booklet: the QR code on p. 18 and the back cover opens it. A driver snaps a photo, types what's happening, or picks a dashboard light. The app then shows an <b>urgency label</b> and the next safe step.</p>
-      <p>It doesn't diagnose the car and never says it's safe to drive.</p>
+      <p style="margin-top:6px"><b>Ask the Bear</b> is the phone app behind the booklet's QR code. A driver snaps, types or picks a light, and the app shows an <b>urgency label</b> and the next safe step. It doesn't diagnose the car.</p>
     </div>
   </div>
 </section>
@@ -194,13 +245,13 @@ footer .fine{padding:14px 16px 30px}
 
   <div class="note"><b>Only want to look at the app?</b> You can skip this part. The repo's README lists an online demo at <a href="https://jessboydd.github.io/bear-with-me/app/">jessboydd.github.io/bear-with-me/app/</a>, which opens in any browser, including on a phone. Then go straight to <a href="#workflow">Part 2</a>. If that address doesn't open, use the setup below. To maintain the app or run its checks, you do need the setup.</div>
 
-  <div class="label" style="margin:16px 0 8px">Prerequisites</div>
-  <ul style="margin:0 0 16px;padding-left:22px">
-    <li>A computer (Mac or Windows) and a web browser (Chrome, Edge, Safari or Firefox).</li>
-    <li><b>Node.js</b>, a free program the app runs on. Step 1 installs it.</li>
-    <li>A <b>terminal</b>: the text window for typing commands. Every computer already has one, and Step 3 shows how to open it.</li>
-    <li>Optional: the pocket booklet, to compare its pages with the app.</li>
-  </ul>
+  <div class="label" style="margin:16px 0 4px">What you need</div>
+  <div class="need">
+    <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><b>A computer</b>Mac or Windows, with Chrome, Edge, Safari or Firefox.</div>
+    <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4z"/><path d="M12 8v8M9 10.5l3-2.5 3 2.5" stroke-linecap="round"/></svg></span><b>Node.js</b>Free. The app runs on it. Step 1 installs it.</div>
+    <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2.5L7 15M12 15h5"/></svg></span><b>A terminal</b>The window for typing commands. You already have one; Step 3 opens it.</div>
+    <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a2 2 0 0 0-2 2"/><path d="M20 4v14h-6"/></svg></span><b>The booklet</b>Optional, to compare its pages with the app.</div>
+  </div>
 
   <ol class="setup">
     <li>
@@ -240,31 +291,48 @@ footer .fine{padding:14px 16px 30px}
       <p>Every command from here on is typed into this terminal window.</p>
       <div class="warn"><b>One command per line.</b> Type a command, press <b>Enter</b>, and wait for it to finish before typing the next one. If two commands end up on the same line, the terminal gets confused. For example, typing <code>node -v</code> straight after the folder location gives "cd: too many arguments".</div>
       <div class="grid2" style="margin:8px 0">
-        <div class="note" style="margin:0"><b>Mac</b><br>1. Open <b>Terminal</b>: press <b>Cmd + Space</b>, type <b>Terminal</b> and press Enter. Or, in Finder, go to <b>Applications → Utilities → Terminal</b>.<br>2. Type <code>cd</code> followed by a space. Don't press Enter yet.<br>3. Drag the <code>bear-with-me-main</code> folder from Finder into the Terminal window. Its location appears after <code>cd</code>.<br>4. Press <b>Enter</b> straight away. Don't type anything else first.</div>
+        <div class="note" style="margin:0"><b>Mac</b><br>1. Open <b>Terminal</b>: press <kbd>⌘</kbd>+<kbd>Space</kbd>, type <b>Terminal</b>, press <kbd>Enter</kbd>. Or, in Finder, go to <b>Applications → Utilities → Terminal</b>.<br>2. Type <code>cd</code> followed by a space. Don't press Enter yet.<br>3. Drag the <code>bear-with-me-main</code> folder from Finder into the Terminal window. Its location appears after <code>cd</code>.<br>4. Press <kbd>Enter</kbd> straight away. Don't type anything else first.</div>
         <div class="note" style="margin:0"><b>Windows</b><br>1. Open the <code>bear-with-me-main</code> folder in File Explorer. Make sure you can see <code>app</code> and <code>README.md</code>: if there's just one folder inside, open that one.<br>2. <b>Right-click an empty space</b> in the folder and choose <b>Open in Terminal</b>. If you don't see it, click <b>Show more options</b> first.<br>Or click the <b>address bar</b> at the top (not the search box), type <code>cmd</code>, and press <b>Enter</b>.</div>
       </div>
-      <p class="expect"><b>Expect:</b> the last line ends with the folder name and then the prompt symbol: <code>bear-with-me-main %</code> on a Mac, or <code>bear-with-me-main&gt;</code> on Windows, followed by a blinking cursor. If it still ends in <code>~ %</code> on a Mac, you're not in the folder yet, so redo steps 2–4.</p>
+      <div class="term" role="img" aria-label="A Mac terminal whose last line ends in bear-with-me-main %, ready for a command"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><pre class="tb"><span class="p">you@Mac ~ %</span> <span class="c">cd /Users/you/Downloads/bear-with-me-main</span><span class="you">you type, then Enter</span>
+<span class="p">you@Mac <span class="hl">bear-with-me-main %</span></span> █</pre></div>
+      <p class="expect"><b>Expect:</b> the last line ends in <code>bear-with-me-main %</code> (Mac) or <code>bear-with-me-main&gt;</code> (Windows). Still <code>~ %</code>? You're not in the folder yet: redo steps 2–4.</p>
+      <div class="tip">{{bear}}<p class="bubble">Psst: press Enter right after dragging the folder in. One command per line, every time.</p></div>
     </li>
     <li>
       <h3>Check that Node.js is installed</h3>
-      <pre><code>node -v</code></pre>
-      <p class="expect"><b>Expect:</b> a version number such as <code>v22.12.0</code>. It must be <b>18 or higher</b>. If you see "command not found" or "not recognized", close the terminal, reopen it as in Step 3, and try again. If that doesn't help, reinstall Node.js.</p>
+      <div class="term" role="img" aria-label="Typing node -v prints a version number, v26.13.1"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><pre class="tb"><span class="p">bear-with-me-main %</span> <span class="c">node -v</span><span class="you">you type</span>
+<span class="hl">v26.13.1</span></pre></div>
+      <p class="expect"><b>Expect:</b> a version number, <b>18 or higher</b>. Yours may differ. "Command not found"? Close the terminal, reopen it (Step 3), and try again.</p>
     </li>
     <li>
       <h3>Run the free safety checks</h3>
       <p>There's nothing else to install: the app has no other dependencies.</p>
-      <pre><code>npm test</code></pre>
-      <p class="expect"><b>Expect:</b> the last lines include <code># tests 18</code>, <code># pass 18</code> and <code># fail 0</code>. These test the app's own safety rules, such as the emergency check and urgency labels.</p>
+      <div class="term" role="img" aria-label="Typing npm test ends with # pass 18 and # fail 0"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><pre class="tb"><span class="p">bear-with-me-main %</span> <span class="c">npm test</span><span class="you">you type</span>
+…
+1..18
+# tests 18
+# suites 0
+<span class="hl"># pass 18</span>
+<span class="hl"># fail 0</span>
+# cancelled 0
+…</pre></div>
+      <p class="expect"><b>Expect:</b> <code># pass 18</code> and <code># fail 0</code>. These are the app's own safety rules, such as the emergency check.</p>
     </li>
     <li>
       <h3>Start the app</h3>
-      <pre><code>npm run dev</code></pre>
-      <p class="expect"><b>Expect:</b> <code>Ask the Bear: http://localhost:3000/app/</code>. Leave this terminal window open: the app only runs while it's open. When you're done, press <b>Ctrl + C</b> in the terminal to stop it.</p>
+      <div class="term" role="img" aria-label="Typing npm run dev prints Ask the Bear: http://localhost:3000/app/"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><pre class="tb"><span class="p">bear-with-me-main %</span> <span class="c">npm run dev</span><span class="you">you type</span>
+
+&gt; dev
+&gt; node dev.js
+
+<span class="hl">Ask the Bear: http://localhost:3000/app/</span></pre></div>
+      <p class="expect"><b>Expect:</b> <code>Ask the Bear: http://localhost:3000/app/</code>. Leave this window open while you use the app. To stop it, press <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p>
     </li>
     <li>
       <h3>Open it in demo mode</h3>
       <p>In your browser, type the address below into the address bar. Note the <code>?demo</code> on the end. This address only works on the computer running the app, so it won't open on your phone.</p>
-      <pre><code>http://localhost:3000/app/?demo</code></pre>
+      <div class="browser" role="img" aria-label="A browser address bar containing http://localhost:3000/app/?demo"><div class="bar"><i></i><i></i><i></i><span class="url">http://localhost:3000/app/<em>?demo</em></span></div></div>
       <p class="expect"><b>Expect:</b> the Ask the Bear home screen with a dark <span class="chip demo">Demo</span> bar at the top (Step 1 below).</p>
     </li>
     <li>
@@ -278,6 +346,7 @@ footer .fine{padding:14px 16px 30px}
 <section id="workflow">
   <div class="opener"><div class="checker lav"></div><div class="op-in"><div><div class="label">Part 2 · The main workflow</div><h2>A driver's low tire pressure light comes on</h2></div><svg class="bear" viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg></div><span class="edgetab orange" aria-hidden="true">Ask the Bear</span></div>
   <p>This follows a first-time driver from setting up their car's details to getting the next step for a dashboard light. It covers the two situations the kit is built around: <b>tire pressure</b> and <b>dashboard lights</b>.</p>
+  <div class="tip">{{bear}}<p class="bubble">Every screenshot here is the real app. The orange rings point at what to look at.</p></div>
   <div class="note">The screenshots are from the real app running in demo mode on Nov 29, 2026, in a phone-sized browser. The numbered orange rings were added afterwards to point things out; nothing else was changed. All the data is <b>made up</b>: a 2017 Toyota RAV4, 35 PSI, and the roadside number 555-0100.</div>
 
   <div class="step">
@@ -285,6 +354,7 @@ footer .fine{padding:14px 16px 30px}
     <div>
       <div class="stepnum"><span class="sr">Step </span>1</div>
       <h3>Get to know the home screen</h3>
+      <div class="prog" role="img" aria-label="Step 1 of 8"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="fin"></i></div>
       <ol class="do"><li>Look over the home screen. Don't tap anything yet.</li></ol>
       <ul class="callouts">
         <li><span class="n">1</span><span><b>Demo bar.</b> Says you're seeing sample answers. If it's missing, you're in live mode (see <a href="#trouble">Troubleshooting</a>).</span></li>
@@ -301,6 +371,7 @@ footer .fine{padding:14px 16px 30px}
     <div>
       <div class="stepnum"><span class="sr">Step </span>2</div>
       <h3>Fill in My car's numbers</h3>
+      <div class="prog" role="img" aria-label="Step 2 of 8"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="fin"></i></div>
       <ol class="do">
         <li>Tap <b>My car's numbers</b>.</li>
         <li>Under <b>Car</b>, type <code>2017 Toyota RAV4</code> <span class="callouts" style="display:inline"><span class="n" style="display:inline-block;vertical-align:middle">1</span></span>.</li>
@@ -317,6 +388,7 @@ footer .fine{padding:14px 16px 30px}
     <div>
       <div class="stepnum"><span class="sr">Step </span>3</div>
       <h3>Go back home and check the Call button</h3>
+      <div class="prog" role="img" aria-label="Step 3 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="fin"></i></div>
       <ol class="do"><li>Tap the <b>back arrow</b> (top left).</li></ol>
       <ul class="callouts">
         <li><span class="n">1</span><span>A <b>Call roadside help</b> button now sits under Snap it / Upload. It appears because you saved a roadside number.</span></li>
@@ -330,6 +402,7 @@ footer .fine{padding:14px 16px 30px}
     <div>
       <div class="stepnum"><span class="sr">Step </span>4</div>
       <h3>Find the low tire pressure light</h3>
+      <div class="prog" role="img" aria-label="Step 4 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="fin"></i></div>
       <ol class="do">
         <li>Scroll to the bottom and tap <b>Look up a dashboard light</b>.</li>
         <li>Find <b>Low tire pressure</b> <span class="callouts" style="display:inline"><span class="n" style="display:inline-block;vertical-align:middle">1</span></span> in the amber group and tap it.</li>
@@ -343,6 +416,7 @@ footer .fine{padding:14px 16px 30px}
     <div>
       <div class="stepnum"><span class="sr">Step </span>5</div>
       <h3>Read the label and the banner</h3>
+      <div class="prog" role="img" aria-label="Step 5 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="fin"></i></div>
       <ol class="do"><li>Read the screen from the top down.</li></ol>
       <ul class="callouts">
         <li><span class="n">1</span><span>The urgency label: <span class="chip check">Stop &amp; check</span>, meaning stop somewhere safe and look before deciding whether to drive on.</span></li>
@@ -358,6 +432,7 @@ footer .fine{padding:14px 16px 30px}
     <div>
       <div class="stepnum"><span class="sr">Step </span>6</div>
       <h3>Read the bear's question</h3>
+      <div class="prog" role="img" aria-label="Step 6 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="fin"></i></div>
       <ol class="do"><li>Scroll down below the banner.</li></ol>
       <ul class="callouts">
         <li><span class="n">1</span><span>The bear asks <b>one</b> question: what do your gauge readings say?</span></li>
@@ -373,6 +448,7 @@ footer .fine{padding:14px 16px 30px}
     <div>
       <div class="stepnum"><span class="sr">Step </span>7</div>
       <h3>Report what the gauge says</h3>
+      <div class="prog" role="img" aria-label="Step 7 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="fin"></i></div>
       <ol class="do">
         <li>In the reply box, type: <code>I checked with my gauge. All four tires read 34 PSI.</code></li>
         <li>Tap the orange <b>send</b> button.</li>
@@ -390,15 +466,18 @@ footer .fine{padding:14px 16px 30px}
     <div>
       <div class="stepnum"><span class="sr">Step </span>8</div>
       <h3>Check the label: it hasn't dropped</h3>
+      <div class="prog" role="img" aria-label="Step 8 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="fin"></i></div>
       <ol class="do"><li>Scroll back to the top.</li></ol>
       <ul class="callouts">
         <li><span class="n">1</span><span>Still <span class="chip check">Stop &amp; check</span>.</span></li>
       </ul>
       <p class="expect"><b>Expect, and why:</b> a light's label only comes down when the driver reports a change <b>and the bear agrees</b>. Demo answers never agree, so in demo mode it stays put. That's the safety rule working, not a bug.</p>
       <div class="note">With the real AI, readings close to the car's number would let the bear lower the label to <span class="chip soon">Check soon</span>, with a note saying why. The app's test <code>tests/app-flow.cjs</code> checks this with a scripted reply: "tire light: lowered to Check soon after readings the bear agrees with".</div>
-      <p style="margin-top:10px"><b>You've finished the main workflow.</b> To start over, tap the back arrow.</p>
+
     </div>
   </div>
+
+<div class="finish"><span class="flag" aria-hidden="true"></span>{{bear}}<div><b>You did it!</b><br>That's the main workflow, start to finish. To start over, tap the back arrow.</div></div>
 </section>
 
 <section id="next">
@@ -407,11 +486,11 @@ footer .fine{padding:14px 16px 30px}
   <div class="tscroll"><table>
     <thead><tr><th>Try this</th><th>What you should see</th></tr></thead>
     <tbody>
-      <tr><td>Pick <b>Oil pressure</b> from the light list</td><td><span class="chip stop">Stop safely now</span> and a red banner whose first step is to turn the engine off once you've stopped.</td></tr>
-      <tr><td>Type <code>I smell gas</code></td><td>A red banner with a <b>911 line</b> straight away, before the bear even replies.</td></tr>
-      <tr><td>Type <code>I don't smell gas, but my check engine light is on and steady</code></td><td><b>No</b> emergency banner. The app ignores negated statements like "I don't smell gas".</td></tr>
-      <tr><td>Pick <b>High beams on</b></td><td><span class="chip info">FYI</span>: nothing is wrong with the car.</td></tr>
-      <tr><td>Pick <b>Triangle ! (master warning)</b></td><td><span class="chip unsure">Not sure yet</span>. The bear asks what message is on the screen.</td></tr>
+      <tr><td><span class="symcell">{{sym:oil_pressure}}<span>Pick <b>Oil pressure</b> from the light list</span></span></td><td><span class="chip stop">Stop safely now</span> and a red banner whose first step is to turn the engine off once you've stopped.</td></tr>
+      <tr><td><span class="symcell"><span class="dash sos">{{shape:stop}}</span><span>Type <code>I smell gas</code></span></span></td><td>A red banner with a <b>911 line</b> straight away, before the bear even replies.</td></tr>
+      <tr><td><span class="symcell">{{sym:check_engine}}<span>Type <code>I don't smell gas, but my check engine light is on and steady</code></span></span></td><td><b>No</b> emergency banner. The app ignores negated statements like "I don't smell gas".</td></tr>
+      <tr><td><span class="symcell">{{sym:high_beam}}<span>Pick <b>High beams on</b></span></span></td><td><span class="chip info">FYI</span>: nothing is wrong with the car.</td></tr>
+      <tr><td><span class="symcell">{{sym:master_warning}}<span>Pick <b>Triangle ! (master warning)</b></span></span></td><td><span class="chip unsure">Not sure yet</span>. The bear asks what message is on the screen.</td></tr>
     </tbody>
   </table></div>
   <p class="note" style="margin-top:12px">The automated version of these checks runs in a phone-sized browser. Install Playwright once with <code>npm i -D playwright</code> and <code>npx playwright install chromium</code>. Then, with <code>npm run dev</code> running in another terminal, run <code>node tests/app-flow.cjs</code>. It should print <b>All app checks passed</b> (23 checks on Nov 29, 2026).</p>
@@ -420,6 +499,7 @@ footer .fine{padding:14px 16px 30px}
 <section id="trouble">
   <div class="opener"><div class="checker lav"></div><div class="op-in"><div><div class="label">Part 4</div><h2>Troubleshooting and FAQ</h2></div><svg class="bear" viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg></div><span class="edgetab orange" aria-hidden="true">Help</span></div>
 
+  <div class="tip">{{bear}}<p class="bubble">Stuck? Most problems are a missing <code>?demo</code>, or a terminal that isn't in the app's folder.</p></div>
   <div class="step" style="grid-template-columns:240px 1fr">
     <figure>{{img:09-trouble-no-demo}}<figcaption>Screenshot 9 · The app opened without <code>?demo</code> and without a key</figcaption></figure>
     <div>

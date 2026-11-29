@@ -24,7 +24,16 @@ html = html.replace(/\{\{img:([\w-]+)\}\}/g, (_, name) => {
   const b64 = fs.readFileSync(path.join(IMG, name + ".png")).toString("base64");
   return `<img src="data:image/png;base64,${b64}" alt="${ALT[name] || name}" loading="lazy">`;
 });
-if (/\{\{img:/.test(html)) throw new Error("unfilled image placeholder");
+// The app's own drawings (source/assets.json, from extract-assets.mjs).
+const A = JSON.parse(fs.readFileSync(path.join(__dirname, "assets.json"), "utf8"));
+const lights = Object.fromEntries(A.lights.map(l => [l.id, l]));
+html = html.split("{{bear}}").join(A.bear.replace("<svg ", '<svg class="bear" '));
+html = html.replace(/\{\{sym:(\w+)\}\}/g, (_, id) => {
+  const l = lights[id]; if (!l) throw new Error("unknown light " + id);
+  return `<span class="dash" style="color:${l.glow}" title="${l.name}">${l.symbol}</span>`;
+});
+html = html.replace(/\{\{shape:(\w+)\}\}/g, (_, k) => A.shapes[k].replace('fill="currentColor"', 'fill="#FFFFFF"'));
+if (/\{\{\w+[:}]/.test(html)) throw new Error("unfilled placeholder " + html.match(/\{\{[^}]+\}\}/)[0]);
 fs.writeFileSync(path.join(ROOT, "guide.html"), html);
 console.log("guide.html", (fs.statSync(path.join(ROOT, "guide.html")).size / 1e6).toFixed(1), "MB");
 
