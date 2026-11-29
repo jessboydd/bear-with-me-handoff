@@ -228,6 +228,7 @@ img.map{width:100%;height:auto;border-radius:20px;display:block;background:var(-
         <li>For the Nov 29 checks, <b>no live AI was called</b>: they used demo mode, scripted replies and a stubbed AI. How good the real bear's answers are was last measured on Nov 22 (build record).</li>
         <li>Nov 22: 20 of 70 live replies ran a little over the word limit (minor, open).</li>
         <li>The Claude artifact version is <b>behind</b> the live app.</li>
+        <li>With no API key set, the error says "Check your signal", which is misleading (found Nov 29).</li>
       </ul>
     </div>
     <div class="card">
@@ -305,6 +306,8 @@ website/     early QR guide + chat prototype</pre>
     {area:"App", s:"built", t:"Installable phone app, works offline", d:"Add to home screen. The light lookup works without AI.", src:"Added Oct 31 (c233e38)"},
     {area:"App", s:"next", t:"Rebuild the Claude artifact version", d:"It's behind the live app. Rebuild it with tools/build-claude-version.py.", src:"Build record, Nov 22"},
     {area:"App", s:"next", t:"Trim over-long replies", d:"20 of 70 live replies ran a little over the word limit.", src:"Build record, Nov 22"},
+    {area:"App", s:"next", t:"Fix a misleading error message", d:"With no API key set, sending a message says “Check your signal”. The real cause is that the server isn't set up.", src:"Found Nov 29 while writing the guide; Jess saw it on her Mac"},
+    {area:"Testing", s:"verified", t:"Getting-started guide followed on a real computer", d:"Jess followed the setup and checks on a Mac: Node v26.13.1, 18/18 tests, and the troubleshooting error. Two steps were fixed as a result.", src:"guide.pdf, Nov 29"},
     {area:"Kit", s:"verified", t:"QR code opens the live app", d:"On p. 18 and the back cover. Scanned from the print file at 300 dpi.", src:"Build record, Nov 1"},
     {area:"Kit", s:"built", t:"20-page pocket booklet, 4 × 5 in", d:"Lights pp. 4–11, My car's numbers p. 2. Print proof v3, home-printed with the sides glued together.", src:"03-design/guidebook/, build record Nov 1–8"},
     {area:"Kit", s:"built", t:"Design system", d:"Lavender, orange and ink colors; Roboto Condensed and Figtree fonts; status colors used only for urgency.", src:"03-design/branding/design-system/"},
@@ -324,7 +327,7 @@ website/     early QR guide + chat prototype</pre>
     {d:"Oct 30–31", t:"Checked against a real manual; installable", i:["Lights matched to the 2017 RAV4 owner's manual","Installable phone app; the bear keeps seeing the photo on follow-ups","Tester code asked for on open, and the first message is never lost"]},
     {d:"Nov 1–9", t:"QR to the live app, manual upload, test kit", i:["Booklet QR opens the live app directly","Owner's manual upload fills in My car's numbers","Final 16-page usability test kit, with sources"]},
     {d:"Nov 22", t:"Self-tests, safety fixes, live retests", i:["New Stop & check level; Stop safely now replaces Stop soon","The app's own emergency check, with a 911 line","Fixed replies getting cut off; scenario tests on both versions"]},
-    {d:"Nov 29", t:"This handoff", i:["Test report, screenshots, before/after evidence","Infographic, this overview, guide, video, changelog"]}
+    {d:"Nov 29", t:"This handoff", i:["Test report, screenshots, before/after evidence","Infographic, this overview and the changelog","Getting-started guide, followed by Jess on a Mac and corrected (Node.js download page, one command per line)","Still to come: the showcase video, tool log and reflection"]}
   ];
 
   var CHECKS = [

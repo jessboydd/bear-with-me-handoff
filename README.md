@@ -13,8 +13,8 @@ Everything here describes the app at `bear-with-me` main @ `0c12663` (Nov 22, 20
 
 | Part | Deliverable | File | Status |
 |---|---|---|---|
-| 1 · Visualize | Infographic | [`infographic.svg`](infographic.svg) · [`infographic.png`](infographic.png) | Draft. Jess to fact-check |
-| 1 · Visualize | Interactive HTML overview | [`overview.html`](overview.html): download it and open it in a browser | Draft. Jess to fact-check |
+| 1 · Visualize | Infographic | [`infographic.svg`](infographic.svg) · [`infographic.png`](infographic.png) · how it was made and the sources for each label: [`infographic-process.md`](infographic-process.md) | Draft. Jess to fact-check the ⚠ rows |
+| 1 · Visualize | Interactive HTML overview | [`overview.html`](overview.html): download it and open it in a browser · text version for comparison: [`overview-text.md`](overview-text.md) | Draft. Jess to approve |
 | 2 · Document | Getting-started guide | [`guide.pdf`](guide.pdf) · [`guide.html`](guide.html) (self-contained) | Done. Jess followed it on a Mac on Nov 29, 2026; her fixes to Step 1 (Node.js page) and Step 3 (one command per line) are in. Signed validation page to add |
 | 3 · Showcase | 30–90 second video | *to come* | Not started |
 | 4 · Prove | Test report | [`test-report.md`](test-report.md) | Draft |
