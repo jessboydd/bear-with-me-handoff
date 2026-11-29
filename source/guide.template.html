@@ -133,7 +133,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
       <p style="margin-top:6px">A <b>teammate taking over the project</b>: someone comfortable typing a few commands into a terminal, but new to this app.</p>
       <div class="label" style="margin-top:12px">What you'll do</div>
       <div class="toc"><ol>
-        <li><a href="#setup">Set up and run the app</a> (5 steps)</li>
+        <li><a href="#setup">Set up and run the app</a> (8 steps)</li>
         <li><a href="#workflow">Follow one driver's tire-light workflow</a> from start to finish (8 steps)</li>
         <li><a href="#next">Try a few more situations</a></li>
         <li><a href="#trouble">Troubleshooting and FAQ</a></li>
@@ -152,35 +152,63 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   <h2>Set up and run the app</h2>
   <p>You won't need an API key, an account, or any money. Everything here uses <b>demo mode</b>, which shows the real screens with sample answers instead of AI.</p>
 
+  <div class="note"><b>Only want to look at the app?</b> You can skip this part. The repo's README lists an online demo at <a href="https://jessboydd.github.io/bear-with-me/app/">jessboydd.github.io/bear-with-me/app/</a>, which opens in any browser, including on a phone. Then go straight to <a href="#workflow">Part 2</a>. If that address doesn't open, use the setup below. To maintain the app or run its checks, you do need the setup.</div>
+
   <div class="label" style="margin:16px 0 8px">Prerequisites</div>
   <ul style="margin:0 0 16px;padding-left:22px">
-    <li><b>Node.js 18 or newer</b>, from nodejs.org. Check it with <code>node -v</code>.</li>
-    <li><b>Git</b>, to download the code.</li>
-    <li>A web browser (Chrome, Edge, Safari or Firefox).</li>
+    <li>A computer (Mac or Windows) and a web browser (Chrome, Edge, Safari or Firefox).</li>
+    <li><b>Node.js</b>, a free program the app runs on. Step 1 installs it.</li>
+    <li>A <b>terminal</b>: the text window for typing commands. Every computer already has one, and Step 3 shows how to open it.</li>
     <li>Optional: the pocket booklet, to compare its pages with the app.</li>
   </ul>
 
   <ol class="setup">
     <li>
-      <h3>Download the code</h3>
-      <pre><code>git clone https://github.com/jessboydd/bear-with-me</code></pre>
-      <pre><code>cd bear-with-me</code></pre>
-      <p class="expect"><b>Expect:</b> a <code>bear-with-me</code> folder containing <code>app/</code>, <code>api/</code>, <code>tests/</code> and a <code>README.md</code>.</p>
+      <h3>Install Node.js (once)</h3>
+      <ol class="do" style="margin:6px 0;padding-left:22px">
+        <li>Go to <b>nodejs.org</b> and download the <b>LTS</b> version for your computer.</li>
+        <li>Open the downloaded file and click through the installer, keeping the default choices.</li>
+      </ol>
+      <p class="expect"><b>Expect:</b> the installer finishes with no errors. You'll check that it worked in Step 4.</p>
+    </li>
+    <li>
+      <h3>Download the code as a ZIP</h3>
+      <ol class="do" style="margin:6px 0;padding-left:22px">
+        <li>Go to <a href="https://github.com/jessboydd/bear-with-me">github.com/jessboydd/bear-with-me</a>.</li>
+        <li>Click the green <b>Code</b> button near the top right, then <b>Download ZIP</b>.</li>
+        <li>Open your <b>Downloads</b> folder and double-click <code>bear-with-me-main.zip</code> to unzip it. On Windows, right-click it and choose <b>Extract All</b>.</li>
+      </ol>
+      <p class="expect"><b>Expect:</b> a folder called <code>bear-with-me-main</code> containing <code>app</code>, <code>api</code>, <code>tests</code> and <code>README.md</code>.</p>
+      <p class="small" style="font-size:14.5px;color:var(--muted)">Already use Git? You can run <code>git clone https://github.com/jessboydd/bear-with-me</code> instead. The folder is then called <code>bear-with-me</code>.</p>
+    </li>
+    <li>
+      <h3>Open a terminal in that folder</h3>
+      <p>Every command from here on is typed into this terminal window. Press <b>Enter</b> after each one.</p>
+      <div class="grid2" style="margin:8px 0">
+        <div class="note" style="margin:0"><b>Mac</b><br>1. Press <b>Cmd + Space</b>, type <b>Terminal</b>, and press Enter.<br>2. Type <code>cd</code> followed by a space. Don't press Enter yet.<br>3. Drag the <code>bear-with-me-main</code> folder from Finder into the Terminal window. Its location appears after <code>cd</code>.<br>4. Press <b>Enter</b>.</div>
+        <div class="note" style="margin:0"><b>Windows</b><br>1. Open the <code>bear-with-me-main</code> folder in File Explorer. Make sure you can see <code>app</code> and <code>README.md</code>: if there's just one folder inside, open that one.<br>2. Click the <b>address bar</b> at the top, type <code>cmd</code>, and press <b>Enter</b>.</div>
+      </div>
+      <p class="expect"><b>Expect:</b> a terminal window whose last line ends with <code>bear-with-me-main</code>, followed by a blinking cursor.</p>
+    </li>
+    <li>
+      <h3>Check that Node.js is installed</h3>
+      <pre><code>node -v</code></pre>
+      <p class="expect"><b>Expect:</b> a version number such as <code>v22.12.0</code>. It must be <b>18 or higher</b>. If you see "command not found" or "not recognized", close the terminal, reopen it as in Step 3, and try again. If that doesn't help, reinstall Node.js.</p>
     </li>
     <li>
       <h3>Run the free safety checks</h3>
-      <p>There's nothing to install first: the app has no dependencies.</p>
+      <p>There's nothing else to install: the app has no other dependencies.</p>
       <pre><code>npm test</code></pre>
       <p class="expect"><b>Expect:</b> the last lines include <code># tests 18</code>, <code># pass 18</code> and <code># fail 0</code>. These test the app's own safety rules, such as the emergency check and urgency labels.</p>
     </li>
     <li>
       <h3>Start the app</h3>
       <pre><code>npm run dev</code></pre>
-      <p class="expect"><b>Expect:</b> <code>Ask the Bear: http://localhost:3000/app/</code>. Leave this terminal window open; closing it stops the app.</p>
+      <p class="expect"><b>Expect:</b> <code>Ask the Bear: http://localhost:3000/app/</code>. Leave this terminal window open: the app only runs while it's open. When you're done, press <b>Ctrl + C</b> in the terminal to stop it.</p>
     </li>
     <li>
       <h3>Open it in demo mode</h3>
-      <p>In your browser, go to the address below. Note the <code>?demo</code> on the end.</p>
+      <p>In your browser, type the address below into the address bar. Note the <code>?demo</code> on the end. This address only works on the computer running the app, so it won't open on your phone.</p>
       <pre><code>http://localhost:3000/app/?demo</code></pre>
       <p class="expect"><b>Expect:</b> the Ask the Bear home screen with a dark <span class="chip demo">Demo</span> bar at the top (Step 1 below).</p>
     </li>
@@ -353,7 +381,9 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   <div class="tscroll"><table>
     <thead><tr><th>Problem</th><th>Likely cause</th><th>What to do</th></tr></thead>
     <tbody>
-      <tr><td><code>npm run dev</code> says the address is already in use</td><td>Another program, or an earlier copy of the app, is using port 3000.</td><td>Stop the other one, or run on another port: <code>PORT=3001 npm run dev</code> (macOS/Linux), then use <code>localhost:3001</code>.</td></tr>
+      <tr><td><code>npm run dev</code> says the address is already in use</td><td>Another program, or an earlier copy of the app, is using port 3000.</td><td>Stop the other one: find its terminal and press <b>Ctrl + C</b>. Or run on another port: on a Mac, <code>PORT=3001 npm run dev</code>; on Windows, <code>set PORT=3001&amp;&amp; npm run dev</code>. Then use <code>localhost:3001</code> in the address.</td></tr>
+      <tr><td>"npm: command not found" or "'npm' is not recognized"</td><td>Node.js isn't installed, or the terminal was opened before installing it.</td><td>Install Node.js (Part 1, Step 1), then close the terminal and open a new one (Step 3).</td></tr>
+      <tr><td><code>npm test</code> says it can't find <code>package.json</code></td><td>The terminal isn't inside the app's folder.</td><td>Redo Step 3. On Windows, make sure the folder you opened shows <code>app</code> and <code>README.md</code>, not just another <code>bear-with-me-main</code> folder.</td></tr>
       <tr><td>A purple "Taking you to the bear…" page appears, then you land on the live app and it asks for a tester code</td><td>The address is missing <code>/app/</code>. The root page is the booklet's forwarding link, and it always sends you to the live app.</td><td>Use <code>http://localhost:3000/app/?demo</code>.</td></tr>
       <tr><td>A <b>tester code</b> box appears</td><td>You're on the <b>live</b> app (the Vercel address), not your local demo.</td><td>Use the local demo address, or ask Jess for the tester code. Never share it publicly.</td></tr>
       <tr><td>Changes to the code don't show up</td><td>The browser cached the old files.</td><td>Hard-reload (<b>Ctrl+Shift+R</b>, or <b>Cmd+Shift+R</b> on a Mac). After changing app files, also bump <code>VERSION</code> in <code>app/sw.js</code> so installed phones get the update.</td></tr>
@@ -385,7 +415,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
   <h2>Checked by a person</h2>
   <p>This guide was drafted from an automated run of the real app on Nov 29, 2026, which took the screenshots. Before handing it on, a person must follow every step on their own computer and tick each box.</p>
   <ul class="checks">
-    <li>Part 1, steps 1–5: setup worked as written, including the <code>npm test</code> result.</li>
+    <li>Part 1, steps 1–8: setup worked as written, including the ZIP download, opening the terminal and the <code>npm test</code> result.</li>
     <li>Part 2, steps 1–8: every screen matched its screenshot and its "Expect" line.</li>
     <li>Part 3: each situation showed what the table says.</li>
     <li>Troubleshooting: opening the app without <code>?demo</code> showed the error in Screenshot 9.</li>
