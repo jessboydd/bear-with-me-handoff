@@ -15,7 +15,7 @@ Everything here describes the app at `bear-with-me` main @ `0c12663` (Nov 22, 20
 |---|---|---|---|
 | 1 · Visualize | Infographic | [`infographic.svg`](infographic.svg) · [`infographic.png`](infographic.png) | Draft. Jess to fact-check |
 | 1 · Visualize | Interactive HTML overview | [`overview.html`](overview.html): download it and open it in a browser | Draft. Jess to fact-check |
-| 2 · Document | Getting-started guide | *to come* | Not started. Screenshots are ready in `screenshots/` |
+| 2 · Document | Getting-started guide | [`guide.pdf`](guide.pdf) · [`guide.html`](guide.html) (self-contained) | Draft. **Jess to follow every step and sign the validation page** |
 | 3 · Showcase | 30–90 second video | *to come* | Not started |
 | 4 · Prove | Test report | [`test-report.md`](test-report.md) | Draft |
 | 4 · Prove | Changelog + update prompt | [`changelog.md`](changelog.md) · [`changelog-update-prompt.md`](changelog-update-prompt.md) | Draft. Every entry cites a commit or PR |
@@ -24,7 +24,8 @@ Everything here describes the app at `bear-with-me` main @ `0c12663` (Nov 22, 20
 ## Folders
 
 ```
-screenshots/        Real app screenshots, demo mode, tire-light walkthrough (01–08)
+screenshots/        Real app screenshots, demo mode: tire-light walkthrough (01–08), troubleshooting (09)
+guide/images/       The same screenshots with numbered callouts, as used in the guide
 evidence/
   app-flow/         Screenshots from bear-with-me's tests/app-flow.cjs (23/23 checks passed)
   before-after/     Reply cut-off fix: before vs. after, plus the raw server replies
@@ -35,7 +36,8 @@ source/             Scripts and source files that made the screenshots, evidence
 
 These need Node 18+ and Playwright. Clone `bear-with-me` next to this repo and run `npm run dev` there first.
 
-- Walkthrough screenshots: `node source/walk.cjs screenshots`
+- Walkthrough screenshots and callout positions: `node source/guide-capture.cjs screenshots`, then `python3 source/annotate.py screenshots guide/images`
+- Guide, after editing `source/guide.template.html`: `node source/build-guide.cjs` (writes `guide.html` and `guide.pdf`)
 - Before/after evidence: see the header comment in `source/before-after.mjs`
 - Overview, after editing `source/overview.template.html`: `node source/build-overview.mjs ../bear-with-me`
 

@@ -18,6 +18,7 @@ Last updated: Nov 29, 2026, covering app history up to `0c12663` and kit history
 - Kit: the Nov 22 build log PDF and the Oct 30 verification record were added to the session records (`aacf2a6`, kit#12, merged Nov 28; the commit itself is dated Nov 29).
 
 ### Known issues (found while writing the handoff)
+- With no API key set (for example, a local copy opened without `?demo`), sending a message shows "That didn't go through. Check your signal and try again." The real cause is that the server isn't set up. *Found while writing the guide; see `guide.pdf`, screenshot 9.*
 - The live app and real AI weren't re-checked on Nov 29. All Nov 29 checks ran locally with demo mode, scripted replies or a stubbed AI. See `test-report.md`.
 
 ---

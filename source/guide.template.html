@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the Bear: Getting Started</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --lavender:#B997F8; --orange:#FF7044; --ink:#231930; --muted:#665D70;
+  --surface:#F8F4FC; --tint:#F0EAF8; --line:#E8E2F0; --white:#FFFFFF;
+  --link:#6B44C2; --stop:#C42B3C; --soon:#F2B705; --info:#2E7D4F;
+  --display:"Roboto Condensed","Arial Narrow",sans-serif;
+  --body:Figtree,Aptos,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:var(--link);font-weight:600}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6vw,52px);line-height:1}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.05;margin:0 0 10px}
+h3{font-size:21px;line-height:1.15}
+p{margin:0 0 10px}
+.label{font:700 13px/16px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px}
+code{background:var(--tint);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+pre{background:var(--ink);color:var(--surface);border-radius:14px;padding:12px 16px;overflow-x:auto;margin:8px 0 10px;white-space:pre}
+pre code{background:none;padding:0;color:inherit}
+.hero{background:var(--lavender);padding:28px 0 30px}
+.hero .wrap{display:flex;gap:20px;align-items:center}
+.hero svg{width:84px;height:84px;flex:none}
+.hero p{font-size:19px;font-weight:600;margin:10px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{border-radius:999px;padding:4px 12px;font:800 13px/18px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--white);border:2px solid var(--ink)}
+section{padding:36px 0;border-bottom:2px solid var(--line)}
+.card{background:var(--white);border-radius:24px;padding:18px 20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:var(--tint);border-radius:16px;padding:12px 16px;font-size:15.5px;line-height:1.5;margin:10px 0}
+.warn{background:#FFE7DC;border:3px solid var(--orange);border-radius:16px;padding:12px 16px;font-size:15.5px;line-height:1.5;margin:10px 0}
+.toc ol{margin:0;padding-left:22px}
+.toc li{margin:4px 0}
+
+/* Setup steps */
+ol.setup{list-style:none;counter-reset:s;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+ol.setup>li{counter-increment:s;background:var(--white);border-radius:20px;padding:16px 18px 10px 70px;position:relative;break-inside:avoid}
+ol.setup>li::before{content:counter(s);position:absolute;left:16px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--white);font:800 20px/40px var(--display);text-align:center}
+.expect{font-size:15.5px;line-height:1.5;border-left:4px solid var(--info);padding:4px 0 4px 12px;margin:8px 0}
+.expect b{color:var(--info)}
+
+/* Workflow steps */
+.step{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start;background:var(--white);border-radius:28px;padding:20px;margin-bottom:18px;break-inside:avoid}
+.step figure{margin:0}
+.step img{width:100%;height:auto;border-radius:18px;border:2px solid var(--line);display:block}
+.step figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
+.stepnum{font:800 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:6px}
+.step ol.do{margin:10px 0;padding-left:22px}
+.step ol.do li{margin:4px 0}
+.callouts{list-style:none;padding:0;margin:10px 0;display:flex;flex-direction:column;gap:6px;font-size:15.5px;line-height:1.45}
+.callouts li{display:flex;gap:10px;align-items:flex-start}
+.callouts .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--white);font:800 14px/26px var(--display);text-align:center;border:2px solid var(--orange)}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font:800 12.5px/20px var(--display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.chip.check{background:var(--orange);color:var(--ink)}
+.chip.stop{background:var(--stop);color:var(--white)}
+.chip.soon{background:var(--soon);color:var(--ink)}
+.chip.info{background:var(--info);color:var(--white)}
+.chip.unsure{background:var(--tint);color:var(--ink)}
+.chip.demo{background:var(--ink);color:var(--surface)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45;background:var(--white);border-radius:16px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:var(--white);font:700 13px/16px var(--display);letter-spacing:.08em;text-transform:uppercase}
+.tscroll{overflow-x:auto}
+details{background:var(--white);border-radius:16px;padding:2px 16px;margin-bottom:8px}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+details p{margin:0 0 12px}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:12px}
+.sign div{border-bottom:2px solid var(--ink);padding:18px 0 4px;font-size:14px;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:8px 0}
+.checks li{padding-left:30px;position:relative;margin:6px 0}
+.checks li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border:2px solid var(--ink);border-radius:4px}
+footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
+
+@media (max-width:760px){
+  .step{grid-template-columns:1fr}
+  .step figure{max-width:320px}
+  .grid2,.sign{grid-template-columns:1fr}
+  .hero .wrap{flex-direction:column;align-items:flex-start}
+}
+@media print{
+  @page{size:letter;margin:.5in}
+  body{background:white;font-size:11pt}
+  .hero{background:var(--lavender);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{padding:16px 0;break-inside:auto}
+  .step{grid-template-columns:2.3in 1fr;gap:16px;padding:12px;border:1px solid var(--line)}
+  pre{white-space:pre-wrap}
+  details{display:block}
+  details>*{display:block}
+  details::details-content{content-visibility:visible;display:block}
+  h2,h3,.label{break-after:avoid}
+  #setup,#next,#trouble,#validate{break-before:page}
+  ol.setup>li,.step,tr,details{break-inside:avoid}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg>
+    <div>
+      <div class="label" style="color:var(--ink)">Getting-started guide · Bear With Me: The Ready Kit</div>
+      <h1>Ask the Bear: from zero to your first answer</h1>
+      <p>Run the app on your own computer, then walk through what a driver sees when the low tire pressure light comes on.</p>
+      <div class="meta">
+        <span class="pill">For: a teammate taking over</span>
+        <span class="pill">About 20 minutes</span>
+        <span class="pill">App: main @ 0c12663</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <div class="grid2">
+    <div class="card">
+      <div class="label">Who this is for</div>
+      <p style="margin-top:6px">A <b>teammate taking over the project</b>: someone comfortable typing a few commands into a terminal, but new to this app.</p>
+      <div class="label" style="margin-top:12px">What you'll do</div>
+      <div class="toc"><ol>
+        <li><a href="#setup">Set up and run the app</a> (5 steps)</li>
+        <li><a href="#workflow">Follow one driver's tire-light workflow</a> from start to finish (8 steps)</li>
+        <li><a href="#next">Try a few more situations</a></li>
+        <li><a href="#trouble">Troubleshooting and FAQ</a></li>
+      </ol></div>
+    </div>
+    <div class="card">
+      <div class="label">What it is</div>
+      <p style="margin-top:6px"><b>Ask the Bear</b> is the phone app that comes with the Ready Kit's pocket booklet: the QR code on p. 18 and the back cover opens it. A driver snaps a photo, types what's happening, or picks a dashboard light. The app then shows an <b>urgency label</b> and the next safe step.</p>
+      <p>It doesn't diagnose the car and never says it's safe to drive.</p>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="label">Part 1</div>
+  <h2>Set up and run the app</h2>
+  <p>You won't need an API key, an account, or any money. Everything here uses <b>demo mode</b>, which shows the real screens with sample answers instead of AI.</p>
+
+  <div class="label" style="margin:16px 0 8px">Prerequisites</div>
+  <ul style="margin:0 0 16px;padding-left:22px">
+    <li><b>Node.js 18 or newer</b>, from nodejs.org. Check it with <code>node -v</code>.</li>
+    <li><b>Git</b>, to download the code.</li>
+    <li>A web browser (Chrome, Edge, Safari or Firefox).</li>
+    <li>Optional: the pocket booklet, to compare its pages with the app.</li>
+  </ul>
+
+  <ol class="setup">
+    <li>
+      <h3>Download the code</h3>
+      <pre><code>git clone https://github.com/jessboydd/bear-with-me</code></pre>
+      <pre><code>cd bear-with-me</code></pre>
+      <p class="expect"><b>Expect:</b> a <code>bear-with-me</code> folder containing <code>app/</code>, <code>api/</code>, <code>tests/</code> and a <code>README.md</code>.</p>
+    </li>
+    <li>
+      <h3>Run the free safety checks</h3>
+      <p>There's nothing to install first: the app has no dependencies.</p>
+      <pre><code>npm test</code></pre>
+      <p class="expect"><b>Expect:</b> the last lines include <code># tests 18</code>, <code># pass 18</code> and <code># fail 0</code>. These test the app's own safety rules, such as the emergency check and urgency labels.</p>
+    </li>
+    <li>
+      <h3>Start the app</h3>
+      <pre><code>npm run dev</code></pre>
+      <p class="expect"><b>Expect:</b> <code>Ask the Bear: http://localhost:3000/app/</code>. Leave this terminal window open; closing it stops the app.</p>
+    </li>
+    <li>
+      <h3>Open it in demo mode</h3>
+      <p>In your browser, go to the address below. Note the <code>?demo</code> on the end.</p>
+      <pre><code>http://localhost:3000/app/?demo</code></pre>
+      <p class="expect"><b>Expect:</b> the Ask the Bear home screen with a dark <span class="chip demo">Demo</span> bar at the top (Step 1 below).</p>
+    </li>
+    <li>
+      <h3>Make the window phone-sized (optional, recommended)</h3>
+      <p>The app is designed for phones. In Chrome or Edge, press <b>F12</b>, then click the phone-and-tablet icon (<b>Toggle device toolbar</b>) and pick <b>iPhone 13</b> or similar. Reload the page.</p>
+      <p class="expect"><b>Expect:</b> the app fills a narrow phone-shaped screen, just like the screenshots in this guide.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="workflow">
+  <div class="label">Part 2 · The main workflow</div>
+  <h2>A driver's low tire pressure light comes on</h2>
+  <p>This follows a first-time driver from setting up their car's details to getting the next step for a dashboard light. It covers the two situations the kit is built around: <b>tire pressure</b> and <b>dashboard lights</b>.</p>
+  <div class="note">The screenshots are from the real app running in demo mode on Nov 29, 2026, in a phone-sized browser. The numbered orange rings were added afterwards to point things out; nothing else was changed. All the data is <b>made up</b>: a 2017 Toyota RAV4, 35 PSI, and the roadside number 555-0100.</div>
+
+  <div class="step">
+    <figure>{{img:01-home}}<figcaption>Screenshot 1 · Home screen, demo mode</figcaption></figure>
+    <div>
+      <div class="stepnum">Step 1</div>
+      <h3>Get to know the home screen</h3>
+      <ol class="do"><li>Look over the home screen. Don't tap anything yet.</li></ol>
+      <ul class="callouts">
+        <li><span class="n">1</span><span><b>Demo bar.</b> Says you're seeing sample answers. If it's missing, you're in live mode (see <a href="#trouble">Troubleshooting</a>).</span></li>
+        <li><span class="n">2</span><span><b>Snap it / Upload</b> a photo of a dashboard light. Only when parked.</span></li>
+        <li><span class="n">3</span><span><b>Tell me what's happening</b>: type in your own words.</span></li>
+        <li><span class="n">4</span><span><b>My car's numbers</b>: the booklet's page 2, in the app.</span></li>
+      </ul>
+      <p class="expect"><b>Expect:</b> the headline "Something going on with your car?" and topic buttons such as "A light came on".</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <figure>{{img:02-car-numbers-filled}}<figcaption>Screenshot 2 · My car's numbers, filled in with dummy data</figcaption></figure>
+    <div>
+      <div class="stepnum">Step 2</div>
+      <h3>Fill in My car's numbers</h3>
+      <ol class="do">
+        <li>Tap <b>My car's numbers</b>.</li>
+        <li>Under <b>Car</b>, type <code>2017 Toyota RAV4</code> <span class="callouts" style="display:inline"><span class="n" style="display:inline-block;vertical-align:middle">1</span></span>.</li>
+        <li>Under <b>Tire pressure</b> <span class="callouts" style="display:inline"><span class="n" style="display:inline-block;vertical-align:middle">2</span></span>, type <code>35</code> for Front and <code>35</code> for Rear, then tap <b>Inflator kit</b>.</li>
+        <li>Scroll down. Under <b>Roadside help</b>, type <code>555-0100</code> and tap <b>Insurance</b>.</li>
+      </ol>
+      <p class="expect"><b>Expect:</b> no Save button is needed; everything saves as you type. It stays <b>on this phone only</b>. The bear is told the car, tire and oil numbers, but never phone numbers or insurance details.</p>
+      <div class="note">For a real car, the tire numbers come from the <b>sticker inside the driver's door</b> or the owner's manual, never from the number on the tire itself.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <figure>{{img:03-home-with-call-button}}<figcaption>Screenshot 3 · Home screen after saving a roadside number</figcaption></figure>
+    <div>
+      <div class="stepnum">Step 3</div>
+      <h3>Go back home and check the Call button</h3>
+      <ol class="do"><li>Tap the <b>back arrow</b> (top left).</li></ol>
+      <ul class="callouts">
+        <li><span class="n">1</span><span>A <b>Call roadside help</b> button now sits under Snap it / Upload. It appears because you saved a roadside number.</span></li>
+      </ul>
+      <p class="expect"><b>Expect:</b> further down, the My car's numbers card now reads "2017 Toyota RAV4 · Tires 35 / 35 PSI".</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <figure>{{img:04-light-list}}<figcaption>Screenshot 4 · The dashboard light list, opened</figcaption></figure>
+    <div>
+      <div class="stepnum">Step 4</div>
+      <h3>Find the low tire pressure light</h3>
+      <ol class="do">
+        <li>Scroll to the bottom and tap <b>Look up a dashboard light</b>.</li>
+        <li>Find <b>Low tire pressure</b> <span class="callouts" style="display:inline"><span class="n" style="display:inline-block;vertical-align:middle">1</span></span> in the amber group and tap it.</li>
+      </ol>
+      <p class="expect"><b>Expect:</b> 16 lights, the booklet's 15 plus the triangle !, grouped like the booklet. Low tire pressure carries a <span class="chip check">Stop &amp; check</span> tag even though it's amber, because the app takes the stricter advice. The list works without AI and without signal.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <figure>{{img:05-tire-stop-and-check}}<figcaption>Screenshot 5 · The chat opens with the Stop &amp; check banner</figcaption></figure>
+    <div>
+      <div class="stepnum">Step 5</div>
+      <h3>Read the label and the banner</h3>
+      <ol class="do"><li>Read the screen from the top down.</li></ol>
+      <ul class="callouts">
+        <li><span class="n">1</span><span>The urgency label: <span class="chip check">Stop &amp; check</span>, meaning stop somewhere safe and look before deciding whether to drive on.</span></li>
+        <li><span class="n">2</span><span>The booklet's three steps: avoid hard braking, check all four tires with the gauge (booklet p. 14), and compare with the <b>door sticker</b>.</span></li>
+        <li><span class="n">3</span><span>A <b>Call roadside help</b> button, which uses the number from Step 2.</span></li>
+      </ul>
+      <p class="expect"><b>Expect:</b> the title "Low tire pressure". The bold line warns not to drive on a flat or damaged tire. There's no mention of a spare, by design.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <figure>{{img:06-tire-bear-reply}}<figcaption>Screenshot 6 · The bear's first message (a demo sample)</figcaption></figure>
+    <div>
+      <div class="stepnum">Step 6</div>
+      <h3>Read the bear's question</h3>
+      <ol class="do"><li>Scroll down below the banner.</li></ol>
+      <ul class="callouts">
+        <li><span class="n">1</span><span>The bear asks <b>one</b> question: what do your gauge readings say?</span></li>
+        <li><span class="n">2</span><span><b>Suggestion buttons</b> you can tap instead of typing.</span></li>
+        <li><span class="n">3</span><span>The <b>reply box</b> and send button. The camera icon attaches a photo.</span></li>
+      </ul>
+      <p class="expect"><b>Expect:</b> the label at the top stays <span class="chip check">Stop &amp; check</span>.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <figure>{{img:07-after-reporting-readings}}<figcaption>Screenshot 7 · After reporting the gauge readings</figcaption></figure>
+    <div>
+      <div class="stepnum">Step 7</div>
+      <h3>Report what the gauge says</h3>
+      <ol class="do">
+        <li>In the reply box, type: <code>I checked with my gauge. All four tires read 34 PSI.</code></li>
+        <li>Tap the orange <b>send</b> button.</li>
+      </ol>
+      <ul class="callouts">
+        <li><span class="n">1</span><span>Your message, in a dark bubble on the right.</span></li>
+        <li><span class="n">2</span><span>The bear's reply, on the left.</span></li>
+      </ul>
+      <p class="expect"><b>Expect:</b> a short "thinking" pause, then a reply. In demo mode it's a canned sample ("A tire can look normal and still be low…") and doesn't react to your numbers.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <figure>{{img:08-label-after-readings}}<figcaption>Screenshot 8 · The label after the readings, in demo mode</figcaption></figure>
+    <div>
+      <div class="stepnum">Step 8</div>
+      <h3>Check the label: it hasn't dropped</h3>
+      <ol class="do"><li>Scroll back to the top.</li></ol>
+      <ul class="callouts">
+        <li><span class="n">1</span><span>Still <span class="chip check">Stop &amp; check</span>.</span></li>
+      </ul>
+      <p class="expect"><b>Expect, and why:</b> a light's label only comes down when the driver reports a change <b>and the bear agrees</b>. Demo answers never agree, so in demo mode it stays put. That's the safety rule working, not a bug.</p>
+      <div class="note">With the real AI, readings close to the car's number would let the bear lower the label to <span class="chip soon">Check soon</span>, with a note saying why. The app's test <code>tests/app-flow.cjs</code> checks this with a scripted reply: "tire light: lowered to Check soon after readings the bear agrees with".</div>
+      <p style="margin-top:10px"><b>You've finished the main workflow.</b> To start over, tap the back arrow.</p>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="label">Part 3</div>
+  <h2>Try a few more situations</h2>
+  <p>These use the same demo setup. Type each one into <b>Tell me what's happening</b> on the home screen, or pick the light from the list.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Try this</th><th>What you should see</th></tr></thead>
+    <tbody>
+      <tr><td>Pick <b>Oil pressure</b> from the light list</td><td><span class="chip stop">Stop safely now</span> and a red banner whose first step is to turn the engine off once you've stopped.</td></tr>
+      <tr><td>Type <code>I smell gas</code></td><td>A red banner with a <b>911 line</b> straight away, before the bear even replies.</td></tr>
+      <tr><td>Type <code>I don't smell gas, but my check engine light is on and steady</code></td><td><b>No</b> emergency banner. The app ignores negated statements like "I don't smell gas".</td></tr>
+      <tr><td>Pick <b>High beams on</b></td><td><span class="chip info">FYI</span>: nothing is wrong with the car.</td></tr>
+      <tr><td>Pick <b>Triangle ! (master warning)</b></td><td><span class="chip unsure">Not sure yet</span>. The bear asks what message is on the screen.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">The automated version of these checks runs in a phone-sized browser. Install Playwright once with <code>npm i -D playwright</code> and <code>npx playwright install chromium</code>. Then, with <code>npm run dev</code> running in another terminal, run <code>node tests/app-flow.cjs</code>. It should print <b>All app checks passed</b> (23 checks on Nov 29, 2026).</p>
+</section>
+
+<section id="trouble">
+  <div class="label">Part 4</div>
+  <h2>Troubleshooting and FAQ</h2>
+
+  <div class="step" style="grid-template-columns:240px 1fr">
+    <figure>{{img:09-trouble-no-demo}}<figcaption>Screenshot 9 · The app opened without <code>?demo</code> and without a key</figcaption></figure>
+    <div>
+      <h3>"That didn't go through. Check your signal and try again."</h3>
+      <p>Your signal is fine; the message is misleading. <span class="callouts" style="display:inline"><span class="n" style="display:inline-block;vertical-align:middle">1</span></span> You opened <code>localhost:3000/app/</code> <b>without <code>?demo</code></b>, so the app tried the real AI. The local server has no API key, answers "server not set up", and the app shows its general error.</p>
+      <p><b>Fix:</b> add <code>?demo</code> to the end of the address and reload.</p>
+      <div class="warn">Known issue, found while writing this guide: the app should say the server isn't set up, not blame the signal. It's worth fixing in <code>app/app.js</code>, in the error handling after sending a message.</div>
+    </div>
+  </div>
+
+  <div class="tscroll"><table>
+    <thead><tr><th>Problem</th><th>Likely cause</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><code>npm run dev</code> says the address is already in use</td><td>Another program, or an earlier copy of the app, is using port 3000.</td><td>Stop the other one, or run on another port: <code>PORT=3001 npm run dev</code> (macOS/Linux), then use <code>localhost:3001</code>.</td></tr>
+      <tr><td>A purple "Taking you to the bear…" page appears, then you land on the live app and it asks for a tester code</td><td>The address is missing <code>/app/</code>. The root page is the booklet's forwarding link, and it always sends you to the live app.</td><td>Use <code>http://localhost:3000/app/?demo</code>.</td></tr>
+      <tr><td>A <b>tester code</b> box appears</td><td>You're on the <b>live</b> app (the Vercel address), not your local demo.</td><td>Use the local demo address, or ask Jess for the tester code. Never share it publicly.</td></tr>
+      <tr><td>Changes to the code don't show up</td><td>The browser cached the old files.</td><td>Hard-reload (<b>Ctrl+Shift+R</b>, or <b>Cmd+Shift+R</b> on a Mac). After changing app files, also bump <code>VERSION</code> in <code>app/sw.js</code> so installed phones get the update.</td></tr>
+      <tr><td>The fonts look plain or narrow</td><td>No internet, so the Google Fonts couldn't load.</td><td>That's expected offline. The app falls back to system fonts and still works.</td></tr>
+      <tr><td><code>node tests/app-flow.cjs</code> fails with "Cannot find module 'playwright'"</td><td>Playwright isn't installed.</td><td>Run <code>npm i -D playwright</code> and <code>npx playwright install chromium</code>.</td></tr>
+      <tr><td><code>tests/app-flow.cjs</code> can't connect</td><td>The app isn't running.</td><td>Start <code>npm run dev</code> in a second terminal first.</td></tr>
+      <tr><td>Owner's manual upload says it only works in the live app</td><td>Demo mode doesn't call the AI.</td><td>Expected. Test it on the live app with the tester code.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div style="margin-top:16px">
+    <details><summary>How do I run it with the real AI?</summary>
+      <p>Follow <b>Going live</b> in the repo's <code>README.md</code>. The server needs <code>ANTHROPIC_API_KEY</code> and, ideally, <code>BEAR_ACCESS_CODE</code> set as environment variables, on Vercel or in your terminal. <b>Never put the key in a file in the repo, or in a chat:</b> the repo is public. <code>tests/README.md</code> shows how to type it privately.</p></details>
+    <details><summary>Does the app work with no signal?</summary>
+      <p>Partly. Once it's installed or has been opened before, the light list, the stop banners and My car's numbers work offline. Only the chat needs a signal. The printed booklet is the full no-signal backup.</p></details>
+    <details><summary>Where is my data stored?</summary>
+      <p>My car's numbers stay in the phone's browser storage. The bear is sent the car, tire and oil numbers with each message; phone numbers and insurance details never leave the phone. Photos are shrunk on the phone before sending.</p></details>
+    <details><summary>Why is the app stricter than the booklet sometimes?</summary>
+      <p>Where cars differ, the app takes the stricter advice. For example, ABS and low tire pressure are amber in the booklet, but the app says <span class="chip stop">Stop safely now</span> and <span class="chip check">Stop &amp; check</span>. This was decided during the Oct 30 RAV4 manual review and the Nov 22 safety review. The printed booklet was left unchanged.</p></details>
+    <details><summary>What does each urgency label mean?</summary>
+      <p><span class="chip stop">Stop safely now</span> stop driving and get help · <span class="chip check">Stop &amp; check</span> stop somewhere safe and look before deciding · <span class="chip soon">Check soon</span> get it looked at in the next few days · <span class="chip info">FYI</span> nothing's wrong · <span class="chip unsure">Not sure yet</span> not enough information, so the bear asks rather than guesses.</p></details>
+    <details><summary>Where do I go next?</summary>
+      <p>Read <code>overview.html</code> and <code>test-report.md</code> in this handoff, then the Nov 22 entry of the build record in the kit repo.</p></details>
+  </div>
+</section>
+
+<section id="validate">
+  <div class="label">Validation</div>
+  <h2>Checked by a person</h2>
+  <p>This guide was drafted from an automated run of the real app on Nov 29, 2026, which took the screenshots. Before handing it on, a person must follow every step on their own computer and tick each box.</p>
+  <ul class="checks">
+    <li>Part 1, steps 1–5: setup worked as written, including the <code>npm test</code> result.</li>
+    <li>Part 2, steps 1–8: every screen matched its screenshot and its "Expect" line.</li>
+    <li>Part 3: each situation showed what the table says.</li>
+    <li>Troubleshooting: opening the app without <code>?demo</code> showed the error in Screenshot 9.</li>
+  </ul>
+  <div class="sign"><div>Validated by</div><div>Date</div><div>Computer / browser</div><div>Changes made after validating</div></div>
+</section>
+</main>
+
+<footer class="wrap">Bear With Me · Ask the Bear getting-started guide · Screenshots from <code>bear-with-me</code> main @ 0c12663 in demo mode, Nov 29, 2026, with dummy data. The bear can get things wrong; a mechanic and your owner's manual have the final word.</footer>
+</body>
+</html>

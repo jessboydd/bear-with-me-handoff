@@ -1,0 +1,38 @@
+// Builds guide.html (self-contained: screenshots embedded) and guide.pdf from
+// source/guide.template.html and the annotated screenshots in guide/images/.
+//   node source/build-guide.cjs        (needs Playwright for the PDF)
+const fs = require("fs");
+const path = require("path");
+const ROOT = path.resolve(__dirname, "..");
+const IMG = path.join(ROOT, "guide", "images");
+const ALT = {
+  "01-home": "Ask the Bear home screen in demo mode, with the demo bar, Snap it and Upload buttons, the text box and the My car's numbers card marked 1 to 4",
+  "02-car-numbers-filled": "My car's numbers screen with 2017 Toyota RAV4 and 35 PSI front and rear entered",
+  "03-home-with-call-button": "Home screen with a red Call roadside help button under Snap it and Upload",
+  "04-light-list": "Dashboard light list with the Low tire pressure tile, tagged Stop and check, marked",
+  "05-tire-stop-and-check": "Low tire pressure chat with the Stop and check label, three check steps and a Call roadside help button",
+  "06-tire-bear-reply": "The bear asks what the gauge readings say, with suggestion buttons and the reply box",
+  "07-after-reporting-readings": "The driver's message saying all four tires read 34 PSI, and the bear's demo reply",
+  "08-label-after-readings": "The label at the top still reads Stop and check",
+  "09-trouble-no-demo": "Home screen showing the red error: That didn't go through. Check your signal and try again."
+};
+let html = fs.readFileSync(path.join(__dirname, "guide.template.html"), "utf8");
+html = html.replace(/\{\{img:([\w-]+)\}\}/g, (_, name) => {
+  const b64 = fs.readFileSync(path.join(IMG, name + ".png")).toString("base64");
+  return `<img src="data:image/png;base64,${b64}" alt="${ALT[name] || name}" loading="lazy">`;
+});
+if (/\{\{img:/.test(html)) throw new Error("unfilled image placeholder");
+fs.writeFileSync(path.join(ROOT, "guide.html"), html);
+console.log("guide.html", (fs.statSync(path.join(ROOT, "guide.html")).size / 1e6).toFixed(1), "MB");
+
+(async () => {
+  const { chromium } = require("playwright");
+  const b = await chromium.launch();
+  const p = await b.newPage();
+  await p.goto("file://" + path.join(ROOT, "guide.html"));
+  await p.evaluate(() => { document.querySelectorAll("img").forEach(i => i.loading = "eager"); return document.fonts.ready; });
+  await p.waitForTimeout(1500);
+  await p.pdf({ path: path.join(ROOT, "guide.pdf"), format: "Letter", printBackground: true, margin: { top: "0.5in", bottom: "0.5in", left: "0.5in", right: "0.5in" } });
+  await b.close();
+  console.log("guide.pdf written");
+})();
