@@ -319,7 +319,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
     <div class="card"><h3>About the kit and testing</h3><ul class="limits">
       <li><span>The booklet is a <b>home-printed proof</b> with the sides glued together.</span></li>
       <li><span>The organizer is a <b>hand-built prototype</b> (a cut-up store-bought case), not a production design.</span></li>
-      <li><span>Participants were recruited, but <b>no usability results</b> are in either repo.</span></li>
+      <li><span>Usability testing so far: <b>3 people on Nov 1</b>, before the Nov 22 app changes. The revised app hasn't been tested with new participants yet.</span></li>
       <li><span>Not tested here: real phones, manual upload, the installed app, offline use.</span></li>
     </ul></div>
   </div>
@@ -445,7 +445,8 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
     {area:"Testing", s:"verified", i:"check", t:"Four self-tests found and fixed", d:"Red oil light, low tire pressure, high beams, blurry photo. All four findings were fixed and rerun live.", src:"Build record, Nov 22"},
     {area:"Testing", s:"verified", i:"doc", t:"Getting-started guide followed on a real computer", d:"Jess followed the setup and checks on a Mac: Node v26.13.1, 18/18 tests, and the troubleshooting error. Two steps were fixed as a result.", src:"guide.pdf, Nov 29"},
     {area:"Testing", s:"built", i:"clip", t:"Final usability test kit", d:"16 pages: facilitator guide, scenario cards, answer key and score sheets, with sources.", src:"04-testing/test-kit/, Nov 1–9"},
-    {area:"Testing", s:"unknown", i:"users", t:"Usability session results", d:"Participants were recruited and will sign consent forms. No results are in either repo yet.", src:"Build record, Nov 1"},
+    {area:"Testing", s:"verified", i:"users", t:"Nov 1 usability sessions: 3 participants", d:"All 15 requested resources were found within the 30-second target, and participants reported feeling more confident. But finding an answer didn\u2019t always mean knowing what to do next: one participant removed the brake fluid cap before finding the oil dipstick, and the bear suggested taking the next exit for a red oil light. That finding led to the Nov 22 safety fixes.", src:"Jess's founder documentary (Dec 1); test kit in 04-testing/test-kit/"},
+    {area:"Testing", s:"next", i:"users", t:"Final usability test (Dec 2)", d:"Jess is running a final test today. Results to be added.", src:"Jess, Dec 2"},
     {area:"Testing", s:"next", i:"phone", t:"Redo the four self-tests by hand on the live app", d:"Planned in the Nov 22 build record.", src:"Build record, Nov 22"}
   ];
   var COLS = [["verified","Verified"],["built","Built"],["next","Planned / next"],["unknown","Unknown"]];
@@ -493,7 +494,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
     {d:"Oct 13", p:"Idea", t:"Brand, concepts, first prototype", i:["Design system draft and three bear logo concepts","Concept screens for the organizer, booklet and app","First Ask the Bear chat prototype, inside Claude"]},
     {d:"Oct 24–25", p:"Book", t:"Booklet and the standalone app", i:["Pocket booklet planned, then grown to 20 pages for readability","Standalone app with demo mode and the private server piece","The booklet's lights and My car's numbers in the app; Call button"]},
     {d:"Oct 30–31", p:"Check", t:"Checked against a real manual; installable", i:["Lights matched to the 2017 RAV4 owner's manual","Organizer built from a cut-up Target case (documentary: Oct 31)","Installable phone app; the bear keeps seeing the photo on follow-ups","Tester code asked for on open; the first message is never lost"]},
-    {d:"Nov 1–9", p:"QR", t:"QR to the live app, manual upload, test kit", i:["Booklet QR opens the live app directly","Owner's manual upload fills in My car's numbers","Final 16-page usability test kit, with sources"]},
+    {d:"Nov 1–9", p:"QR", t:"QR to the live app, manual upload, test kit", i:["Booklet QR opens the live app directly","Nov 1: first usability sessions with 3 participants; all 15 resources found within 30 seconds","Owner's manual upload fills in My car's numbers","Final 16-page usability test kit, with sources"]},
     {d:"Nov 22", p:"Safe", t:"Self-tests, safety fixes, live retests", i:["New Stop & check level; Stop safely now replaces Stop soon","The app's own emergency check, with a 911 line","Fixed replies getting cut off; scenario tests on both versions"]},
     {d:"Nov 29", p:"Hand", t:"This handoff", i:["Test report, screenshots, before/after evidence","Infographic, this overview and the changelog","Getting-started guide, followed by Jess on a Mac and corrected","Still to come: the showcase video, tool log and reflection"]}
   ];
@@ -519,7 +520,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
     "Ask Jess for the tester code; never put the API key in a file.",
     "Redo the four Nov 22 self-tests by hand on the live app.",
     "Rebuild and republish the Claude version of Ask the Bear.",
-    "Collect the usability session results into 04-testing/.",
+    "Add the Nov 1 score sheets and the final-test results to 04-testing/.",
     "Try the kit in your own car: does the case fit your glove box?"
   ];
   var KEY="bwm-handoff-checklist-v1", saved={}, canStore=true;

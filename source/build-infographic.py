@@ -188,17 +188,17 @@ for k, (lv, name, lid, mean, bg, fg) in enumerate(labels):
 o.append(text(604, PY + 404, "A label only drops when the bear agrees.", 15, 600, MUTED))
 
 # C: checked / not yet
-o.append(text(1128, PY, "4 · CHECKED NOV 29, 2026", 18, 800, MUTED, cls="d", ls="2"))
+o.append(text(1128, PY, "4 · WHAT'S BEEN TESTED", 18, 800, MUTED, cls="d", ls="2"))
 o.append(f'<rect x="1120" y="{PY + 16}" width="440" height="400" rx="28" fill="{LAV}"/>')
-ok = ["18/18 unit tests pass", "23/23 safety checks pass", "Cut-off reply fix proven", "Guide followed on a Mac"]
+ok = ["Nov 1: 3 testers, 15/15 resources", "18/18 unit tests pass", "23/23 safety checks pass", "Cut-off reply fix proven", "Guide followed on a Mac"]
 for k, s in enumerate(ok):
-    yy = PY + 58 + k * 44
+    yy = PY + 56 + k * 41
     o.append(f'<circle cx="1158" cy="{yy - 6}" r="15" fill="{INFO}"/><path d="M1151 {yy - 6}l5 5l9 -10" fill="none" stroke="{WHITE}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
     o.append(text(1184, yy, s, 19, 700))
-o.append(text(1144, PY + 262, "NOT VERIFIED YET", 16, 800, INK, cls="d", ls="1.5"))
-no = ["Live AI answer quality", "Usability session results", "Owner's manual upload"]
+o.append(text(1144, PY + 272, "NOT VERIFIED YET", 16, 800, INK, cls="d", ls="1.5"))
+no = ["Live AI answer quality", "Revised app with new testers", "Owner's manual upload"]
 for k, s in enumerate(no):
-    yy = PY + 298 + k * 36
+    yy = PY + 306 + k * 34
     o.append(f'<circle cx="1158" cy="{yy - 6}" r="13" fill="none" stroke="{INK}" stroke-width="3" stroke-dasharray="4 4"/>')
     o.append(text(1184, yy, s, 18, 600))
 o.append(bear(1470, PY - 52, 76))

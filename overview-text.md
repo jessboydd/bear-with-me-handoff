@@ -10,7 +10,7 @@
 
 **The organizer is built:** a cut-up Target up & up case, re-covered in lavender fabric from Target, with black elastic mesh to hold the tools. Jess's Nov 29 B-roll shows it in the glove box holding the booklet and tools.
 
-**Unknown, so ask Jess:** the results of the usability sessions (participants were recruited, but no results are in either repo).
+**Usability testing:** on Nov 1, 3 participants used the kit and the app. All 15 requested resources were found within the 30-second target, and they reported feeling more confident. But finding an answer didn't always mean knowing what to do next: one participant removed the brake fluid cap before finding the oil dipstick, and the bear suggested taking the next exit for a red oil light. That finding led to the Nov 22 safety fixes. The revised app hasn't been tested with new participants yet. Jess is running a final test on Dec 2, and its results are still to be added. (Source: Jess's founder documentary, Dec 1; the test kit in `04-testing/test-kit/`.)
 
 **Limitations.** The bear can be wrong. It identifies lights and suggests next steps, but it doesn't diagnose. Its light facts come from one car's manual (a 2017 RAV4), kept generic. The Nov 29 checks used demo mode, scripted replies and a stubbed AI, not the live AI. On Nov 22, 20 of 70 live replies ran a little over the word limit. The Claude artifact version is behind the live app. With no API key set, the app's error says "Check your signal", which is misleading. Real phones, the manual upload, the installed app and offline use weren't tested here.
 
