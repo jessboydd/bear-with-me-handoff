@@ -36,11 +36,23 @@ Brand: lavender `#B997F8`, orange `#FF7044`, ink `#231930`; Roboto Condensed for
 
 **Already made, and worth reusing:** `DEC 1 Documentary & Sizzle Rough Cuts/Sizzle Reel V1 - For DEC 1 Submission.mp4`. If it already follows problem → workflow → result in 30–90 seconds, it could be trimmed to fit this assignment rather than starting over. Make sure it shows the real app workflow and the right audience.
 
-## ⚠ Licensing: leave these out
+## ⚠ GIFs from GIPHY: ask first
 
-The `GIFS` folder has clips from **Saturday Night Live, Office Space, Cartoon Network, SoulPancake** and others, taken from GIPHY. They're **not owned or licensed** for this use, and the assignment says to use owned or licensed assets. Keep them out of this video, and check the documentary rough cut too.
+The `GIFS` folder has clips from **Saturday Night Live, Office Space, Cartoon Network, SoulPancake** and others, saved from GIPHY.
 
-Fine to use: your own footage, Canva's built-in elements and music (they're licensed through Canva), your brand files, and ElevenLabs narration you generated, under its terms.
+- **Citing the source isn't the same as having permission.** GIPHY lets you share and embed GIFs through GIPHY. The TV and film clips still belong to their studios, and GIPHY can't give you rights to them. Downloading them and editing them into your own video isn't covered by GIPHY's license.
+- **Fair use might still apply.** A short, cited clip in a non-commercial class project is often protected in the US. So it isn't automatically wrong.
+- **But the assignment says "Use owned or licensed assets",** and your instructor sets that rule. Your handoff repo is also public, so anything posted there leaves the classroom.
+
+**Canva's GIPHY app (found Dec 2, 2026).** Canva has a GIPHY app that pulls GIFs straight into a design. That's a cleaner route than downloading them, and the GIF's source is clear. But Canva's own GIF pages say these GIFs are for **personal, non-commercial use only** and that you must follow **GIPHY's license terms**. A Bear With Me showcase could look like "promoting a product", so it's a gray area. The app also doesn't change who owns a TV or film clip. If you use it, pick GIPHY's own originals or stickers over clips from shows.
+
+**What to do:** ask your instructor. If they say yes, cite each GIF on screen or in the end credits, and keep that version only in the Blackboard zip, not on GitHub. Otherwise, use Canva's built-in elements, which are licensed through Canva, or the Bear With Me animation clips in `video-clips/`, which are made only from your own brand.
+
+Fine to use: your own footage, Canva's built-in elements and music, your brand files, the clips in `video-clips/`, and narration you generated with ElevenLabs, under its terms.
+
+## A draft to follow
+
+`showcase-draft.mp4` is a 56-second reference draft that follows this storyboard: your real B-roll, a real recording of the app, and the brand animations. It's watermarked "Draft". Use it to see the timing and the look, then rebuild it in Canva with your own music and edits. The animation clips are in `video-clips/`; see `source/video/README.md` for what each one is.
 
 ## Accuracy checklist before exporting
 
@@ -53,5 +65,5 @@ Fine to use: your own footage, Canva's built-in elements and music (they're lice
 ## After exporting
 
 1. Save it as `showcase.mp4`. It goes in the Blackboard zip. If it's under 100 MB, it can also go in this repo.
-2. Copy the Canva view link into `tool-log.md` (tool 6) and the README.
+2. Copy the Canva view link into `tool-log.md` (tool 7) and the README.
 3. Note any AI features you used in `tool-log.md`, and one thing you corrected by hand.

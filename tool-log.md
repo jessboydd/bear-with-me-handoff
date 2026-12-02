@@ -2,7 +2,7 @@
 
 The assignment asks for at least three tools investigated and at least two used. For each tool: its source and version, what was installed or turned on, what it was used for, the evidence, the human correction, and how useful it was.
 
-**Summary:** 6 tools used, 4 investigated without being used. Rows marked **[Jess to fill in]** need details only Jess has.
+**Summary:** 7 tools used, 4 investigated without being used. Rows marked **[Jess to fill in]** need details only Jess has.
 
 ## Used
 
@@ -60,7 +60,20 @@ The assignment asks for at least three tools investigated and at least two used.
 - **Tasks:** found the documentary footage, B-roll, title cards and Canva assets for planning the showcase video ([`video-plan.md`](video-plan.md)), without downloading the large files.
 - **Usefulness:** high for planning. It turned "the footage is in the Drive folder" into a shot list with real file names.
 
-### 6. Canva **[Jess to fill in]**
+### 6. ffmpeg, with Playwright, for the draft showcase video
+- **Source and version:** ffmpeg 6.1.1, already installed in the cloud session; Playwright 1.63.0 captured the frames.
+- **Tasks:** built a 56-second **reference draft** of the showcase video, plus 7 brand animation clips for Canva:
+  - cut 6 of Jess's real B-roll clips from Drive (iPhone HEVC, rotated to vertical);
+  - recorded the real app with Playwright;
+  - drew the titles and animations as a web page, captured frame by frame, and encoded them to MP4, plus transparent WebM and ProRes for the overlays.
+- **Evidence:** `showcase-draft.mp4`, `video-clips/`, `source/video/` (`compose.html`, `render.cjs`, `record-app.cjs`, README)
+- **Human correction:** **[Jess: what you changed when rebuilding it in Canva]**. Claude's own fixes:
+  - the first app recording filled only a quarter of the frame, so it was re-recorded at 2× zoom;
+  - the orange step circles first rendered without their numbers;
+  - two Drive clips were over the connector's 10 MB limit, so the app scene uses Claude's own app recording instead.
+- **Usefulness:** good for a timed, on-brand reference. Canva is easier for the final edit, music and fine-tuning.
+
+### 7. Canva **[Jess to fill in]**
 - **Source and version:** Canva (web). **[Jess: free or Pro plan?]**
 - **Tasks:** **[Jess: the Dec 1 timeline representations, title cards and sizzle reel; planned: the showcase video for Part 3. Which AI features did you use, for example Magic Design, Magic Write, background remover?]**
 - **Evidence:** the Drive folder "Dec 1 Canva Timeline Representations Screenshots"; the Canva share link for the showcase video **[add when made]**
@@ -71,25 +84,25 @@ The assignment asks for at least three tools investigated and at least two used.
 
 ## Investigated, not used
 
-### 7. HyperFrames by HeyGen
+### 8. HyperFrames by HeyGen
 - **Source:** the HyperFrames connector (MCP) in this Claude session; the local skills at github.com/heygen-com/hyperframes.
 - **What was checked (Dec 2, 2026):** the connector was turned on and answered; `list_projects` returned no projects. Its `compose` and `render_video` tools are disabled when used from Claude Code, which points users to the local skills instead (`npx skills add heygen-com/hyperframes`). It renders HTML-based compositions to MP4.
 - **Why not used:** Jess plans to edit the showcase video in Canva, where her assets already are. HyperFrames stays an option for animated title cards or a diagram reveal.
 - **Usefulness, as judged:** promising for code-built motion graphics; not needed so far.
 
-### 8. Diagram Design (Cathryn Lavery)
+### 9. Diagram Design (Cathryn Lavery)
 - **Source and version:** github.com/cathrynlavery/diagram-design, commit `8a6398c` (Dec 1, 2026), MIT license. It installs with `npx skills add cathrynlavery/diagram-design` or as a Claude Code plugin.
 - **What was checked:** the README and license. It's a skill that draws 54 kinds of diagram as one HTML and SVG file and can pull a brand's colors and fonts from a website.
 - **Why not used:** the infographic needed the app's own symbols, screenshots and the booklet's QR code, so it was built with a short script (`source/build-infographic.py`) that reads them straight from the app. Nothing was installed.
 - **Usefulness, as judged:** good for quick architecture or flow diagrams; worth trying for a future "how the app works" diagram.
 
-### 9. Paper Reel (Haider Farooq)
+### 10. Paper Reel (Haider Farooq)
 - **Source and version:** github.com/haiderfarooq3/paper-reel, commit `9c5bc57` (Oct 27, 2026), MIT license.
 - **What was checked:** the README, license and `package.json`. It makes 9:16 cut-paper explainer reels timed to a generated voice. It needs **macOS**, Node, ffmpeg, whisper.cpp and the Kokoro voice model.
 - **Why not used:** it can't run in this Linux cloud session. Its look (a box mascot in hats, paper textures) would also clash with the Bear With Me brand and the bear. Nothing was installed.
 - **Usefulness, as judged:** a fun storytelling style, but the wrong fit for this brand.
 
-### 10. Remotion
+### 11. Remotion
 - **Source:** remotion.dev, as suggested by the assignment.
 - **What was checked:** considered for building the showcase video in code.
 - **Why not used:** Jess prefers to edit the video in Canva.

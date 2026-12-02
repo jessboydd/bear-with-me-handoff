@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bear With Me · showcase draft compositor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Figtree:wght@500;600;700&display=swap">
+<style>
+/* One frame of the showcase draft. render.cjs calls setTime(t) for each frame and screenshots it. */
+:root{--lav:#B997F8;--orange:#FF7044;--ink:#231930;--surf:#F8F4FC;--tint:#F0EAF8;--stop:#C42B3C;--soon:#F2B705;--info:#2E7D4F;
+  --d:"Roboto Condensed","Arial Narrow",sans-serif;--b:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:var(--b);color:var(--ink)}
+#bg{position:absolute;inset:0}
+.abs{position:absolute;opacity:0;will-change:transform,opacity}
+.checker{height:24px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surf) 0 50%) 0 0/24px 24px}
+.checker.lav{background:repeating-conic-gradient(var(--lav) 0 25%,var(--surf) 0 50%) 0 0/24px 24px}
+#full{left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+#vert{width:540px;height:960px;top:60px;border-radius:36px;overflow:hidden;box-shadow:0 16px 0 rgba(35,25,48,.22)}
+#vert img{width:100%;height:100%;object-fit:cover;display:block}
+#phone{width:560px;height:952px;top:64px;left:250px;background:var(--ink);border-radius:64px;padding:16px;box-shadow:0 16px 0 rgba(35,25,48,.22)}
+#phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50px;display:block}
+.kick{font:800 30px/1 var(--d);letter-spacing:.14em;text-transform:uppercase}
+.h{font:800 120px/.9 var(--d);text-transform:uppercase;letter-spacing:-.01em}
+.h2{font:800 86px/.95 var(--d);text-transform:uppercase}
+.sub{font:600 40px/1.25 var(--b)}
+.cap{background:var(--white,#fff);border-radius:24px;padding:18px 30px;font:700 46px/1.2 var(--b);box-shadow:0 10px 0 rgba(35,25,48,.2)}
+.disc{display:inline-flex;align-items:center;justify-content:center;width:110px;height:110px;border-radius:50%;background:var(--orange);border:7px solid var(--ink);font:800 64px/1 var(--d);flex:none}
+.step{display:flex;gap:30px;align-items:center}
+.step b{font:800 64px/1 var(--d);text-transform:uppercase;display:block}
+.step div>span{font:600 34px/1.3 var(--b);display:block;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:22px;border-radius:999px;padding:22px 46px 22px 30px;font:800 74px/1 var(--d);letter-spacing:.04em;text-transform:uppercase}
+.chip svg{width:76px;height:76px}
+.band{background:var(--orange);border-radius:0 40px 40px 0;padding:34px 60px 38px 80px}
+.tile{background:#fff;border-radius:36px;padding:30px 34px;border-top:12px solid var(--info);width:520px}
+.tile b{font:800 104px/1 var(--d);display:block}
+.tile span{font:700 34px/1.2 var(--b)}
+.dash{width:300px;height:300px;border-radius:80px;background:var(--ink);display:flex;align-items:center;justify-content:center}
+.dash svg{width:210px;height:210px}
+.wm{right:28px;top:22px;font:800 22px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--surf);padding:10px 16px;border-radius:999px;opacity:.85}
+.note{font:600 28px/1.3 var(--b);color:var(--ink);background:rgba(255,255,255,.85);border-radius:16px;padding:10px 18px}
+#wipe{left:0;top:0;width:1920px;height:1080px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surf) 0 50%) 0 0/120px 120px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <img id="full" class="abs" alt="">
+  <div id="vert" class="abs"><img alt=""></div>
+  <div id="phone" class="abs"><img alt=""></div>
+  <div id="layers"></div>
+  <div id="wipe" class="abs"></div>
+  <div id="wm" class="abs wm">Draft · reference for Canva</div>
+</div>
+<script>
+const A = __ASSETS__;          // app symbols, shapes and bear, from source/assets.json
+const SEQ = __SEQ__;           // frame folders and counts for each clip
+const C = {lav:"#B997F8",orange:"#FF7044",ink:"#231930",surf:"#F8F4FC",tint:"#F0EAF8"};
+const L = Object.fromEntries(A.lights.map(l => [l.id, l]));
+const bear = (fill="#231930", face="#F8F4FC") => A.bear.replace(/#231930/g,"INK").replace(/#F8F4FC/g, face).replace(/INK/g, fill);
+const wavingBear = () => `<svg viewBox="0 0 300 260" width="100%" height="100%"><g transform="translate(10 20)">${A.bear.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</g><g transform="rotate(-18 262 190)"><ellipse cx="262" cy="190" rx="30" ry="36" fill="#231930"/><ellipse cx="262" cy="200" rx="13" ry="11" fill="#F8F4FC"/><circle cx="247" cy="178" r="5.5" fill="#F8F4FC"/><circle cx="262" cy="172" r="5.5" fill="#F8F4FC"/><circle cx="277" cy="178" r="5.5" fill="#F8F4FC"/></g></svg>`;
+const shape = (k, fill) => A.shapes[k].replace('fill="currentColor"', `fill="${fill}"`);
+
+// ---------- Text and graphic layers ----------
+// Each: id, html, style (position), show [start, end] in seconds, enter animation.
+const LAYERS = [
+  // Opener (0–2.8)
+  {id:"op-check1", html:'<div class="checker" style="width:1920px"></div>', css:"left:0;top:0", show:[0,2.8], a:"fade"},
+  {id:"op-check2", html:'<div class="checker" style="width:1920px"></div>', css:"left:0;bottom:0", show:[0,2.8], a:"fade"},
+  {id:"op-kick", html:'<div class="kick">Bear With Me · The Ready Kit</div>', css:"left:150px;top:300px", show:[0.2,2.8], a:"up"},
+  {id:"op-h", html:'<div class="h" style="font-size:150px">Life happens.</div>', css:"left:142px;top:360px", show:[0.45,2.8], a:"up"},
+  {id:"op-h2", html:'<div class="h2" style="color:#FFFFFF;-webkit-text-stroke:0">Let\'s figure it out.</div>', css:"left:146px;top:540px", show:[0.9,2.8], a:"up"},
+  {id:"op-bear", html:`<div style="width:520px;height:450px">${wavingBear()}</div>`, css:"left:1260px;top:330px", show:[0.6,2.8], a:"rise"},
+  // Scene 1: the problem (2.8–11.4)
+  {id:"s1-cap", html:'<div class="cap">You start the car…</div>', css:"left:80px;bottom:90px", show:[3.3,6.8], a:"up"},
+  {id:"s1-h", html:'<div class="h" style="color:#F8F4FC">A light<br>comes on.</div>', css:"left:760px;top:250px", show:[7.1,11.4], a:"left"},
+  {id:"s1-now", html:'<div class="h2" style="color:#FF7044">Now what?</div>', css:"left:766px;top:520px", show:[8.6,11.4], a:"pop"},
+  {id:"s1-sym", html:`<div class="dash" style="background:#120c19;color:${L.tpms.glow}">${L.tpms.symbol}</div>`, css:"left:1500px;top:250px", show:[7.4,11.4], a:"pop", pulse:true},
+  // Scene 2: the kit (11.4–20.4)
+  {id:"s2-band", html:'<div class="band"><div class="kick">Meet the kit</div><div class="h" style="font-size:112px;margin-top:10px">Bear With Me</div><div class="h2" style="font-size:56px;margin-top:8px">The Ready Kit</div></div>', css:"left:0;top:250px", show:[11.9,16.0], a:"left"},
+  {id:"s2-sub", html:'<div class="sub" style="max-width:820px">Lives in the glove box, ready before something goes wrong.</div>', css:"left:80px;top:640px", show:[12.6,16.0], a:"up"},
+  {id:"s2-list", html:'<div class="h2" style="font-size:78px;line-height:1.05">Organizer.<br>Tools.<br>A pocket booklet.</div>', css:"left:120px;top:280px", show:[16.4,20.4], a:"up"},
+  {id:"s2-note", html:'<div class="sub">A tire gauge, a flashlight and the booklet,<br>with a QR code to the app.</div>', css:"left:124px;top:640px", show:[17.2,20.4], a:"up"},
+  // Scene 3: Ask the Bear (20.4–43.6)
+  {id:"s3-1", html:'<div class="step"><div class="disc">1</div><div><b>Scan the booklet\'s QR</b><span>It opens Ask the Bear on your phone.</span></div></div>', css:"left:760px;top:420px", show:[21.0,27.9], a:"left"},
+  {id:"s3-2", html:'<div class="step"><div class="disc">2</div><div><b>Pick the light</b><span>Or snap a photo, or type what\'s happening.</span></div></div>', css:"left:930px;top:200px", show:[29.0,43.6], a:"left"},
+  {id:"s3-3", html:'<div class="step"><div class="disc">3</div><div><b>Get the next safe step</b><span>A clear label and what to do now.</span></div></div>', css:"left:930px;top:420px", show:[33.6,43.6], a:"left"},
+  {id:"s3-chip", html:`<div class="chip" style="background:#FF7044">${shape("check")}Stop &amp; check</div>`, css:"left:1010px;top:650px", show:[34.4,43.6], a:"pop"},
+  {id:"s3-ask", html:'<div class="sub" style="max-width:860px">Then the bear asks one question at a time.</div>', css:"left:1014px;top:830px", show:[37.4,43.6], a:"up"},
+  {id:"s3-demo", html:'<div class="note">Real app, demo mode: sample answers</div>', css:"left:880px;top:990px", show:[28.2,43.6], a:"fade"},
+  // Scene 4: result (43.6–56)
+  {id:"s4-h", html:'<div class="h" style="font-size:110px">Ready for<br>next time.</div>', css:"left:760px;top:300px", show:[44.1,47.6], a:"left"},
+  {id:"s4-sub", html:'<div class="sub">Back in the glove box until it\'s needed.</div>', css:"left:766px;top:560px", show:[44.8,47.6], a:"up"},
+  {id:"s4-t1", html:'<div class="tile"><b>18/18</b><span>safety tests pass</span></div>', css:"left:130px;top:150px", show:[48.0,56], a:"up"},
+  {id:"s4-t2", html:'<div class="tile"><b>23/23</b><span>browser safety checks pass</span></div>', css:"left:700px;top:150px", show:[48.4,56], a:"up"},
+  {id:"s4-t3", html:'<div class="tile" style="border-top-color:#FF7044"><b>1 guide</b><span>checked step by step on a real Mac</span></div>', css:"left:1270px;top:150px", show:[48.8,56], a:"up"},
+  {id:"s4-end", html:`<div style="display:flex;align-items:center;gap:40px"><div style="width:220px;height:220px">${bear()}</div><div><div class="h" style="font-size:96px">Life happens.</div><div class="h2" style="font-size:64px;color:#FFFFFF">Let's figure it out.</div></div></div>`, css:"left:130px;top:560px", show:[49.8,56], a:"up"},
+  {id:"s4-fine", html:'<div class="note" style="background:rgba(255,255,255,.6)">Ask the Bear gives guidance, not a diagnosis. Tests: test-report.md, Nov 29, 2026.</div>', css:"left:130px;top:960px", show:[50.6,56], a:"fade"},
+  {id:"s4-check", html:'<div class="checker" style="width:1920px"></div>', css:"left:0;bottom:0", show:[49.8,56], a:"fade"},
+];
+
+// ---------- Clips on the timeline ----------
+// kind: full (whole frame), vert (vertical clip in a rounded card), phone (app in a phone frame)
+const CLIPS = [
+  {seq:"carstart", kind:"full", t0:2.8, t1:6.8},
+  {seq:"tirelight", kind:"vert", x:120, t0:6.8, t1:11.4, zoom:true},
+  {seq:"glovebox", kind:"vert", x:1260, t0:11.4, t1:15.9},
+  {seq:"unzip", kind:"vert", x:1260, t0:15.9, t1:20.4},
+  {seq:"qrscan", kind:"vert", x:120, t0:20.4, t1:27.9},
+  {seq:"app", kind:"phone", t0:28.2, t1:43.6},
+  {seq:"caseback", kind:"vert", x:120, t0:43.6, t1:47.6},
+];
+// Background color by time
+const BG = [[0,C.orange],[2.8,C.ink],[6.8,C.ink],[11.4,C.lav],[20.4,C.lav],[27.9,C.tint],[43.6,C.lav],[47.6,C.lav]];
+// Checker wipes (transition) centered on these times
+const WIPES = [11.4, 20.4, 47.6];
+
+// ---------- Engine ----------
+const layers = document.getElementById("layers");
+for (const l of LAYERS) { const d = document.createElement("div"); d.id = l.id; d.className = "abs"; d.style.cssText += l.css; d.innerHTML = l.html; layers.appendChild(d); l.el = d; l.baseT = d.style.transform || ""; }
+const ease = k => k < 0 ? 0 : k > 1 ? 1 : 1 - Math.pow(1 - k, 3);
+const back = k => { k = Math.max(0, Math.min(1, k)); const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+function vis(el, o, tf, base) { el.style.opacity = o; el.style.transform = (base ? base + " " : "") + (tf || ""); }
+let ONLY = null, NOBG = false, WM = true;
+window.configure = (opts) => { ONLY = opts.only || null; NOBG = !!opts.transparent; WM = opts.watermark !== false; };
+window.setTime = async (t) => {
+  // background
+  let bg = BG[0][1]; for (const [s, c] of BG) if (t >= s) bg = c;
+  document.getElementById("bg").style.background = NOBG ? "transparent" : bg;
+  // clips
+  const full = document.getElementById("full"), vert = document.getElementById("vert"), phone = document.getElementById("phone");
+  [full, vert, phone].forEach(e => e.style.opacity = 0);
+  const waits = [];
+  if (!ONLY) for (const c of CLIPS) {
+    if (t < c.t0 || t >= c.t1) continue;
+    const s = SEQ[c.seq], i = Math.min(s.n, Math.floor((t - c.t0) * 30) + 1);
+    const src = s.dir + "/" + String(i).padStart(4, "0") + ".jpg";
+    const k = ease((t - c.t0) / 0.45);
+    if (c.kind === "full") { if (!full.src.endsWith(src)) { full.src = src; waits.push(full.decode().catch(()=>{})); } vis(full, Math.min(1, (t - c.t0) / 0.3), `scale(${1.04 - 0.04 * ((t - c.t0) / (c.t1 - c.t0))})`); }
+    if (c.kind === "vert") { const img = vert.firstElementChild; if (!img.src.endsWith(src)) { img.src = src; waits.push(img.decode().catch(()=>{})); }
+      vert.style.left = c.x + "px"; const z = c.zoom ? 1 + 0.10 * ((t - c.t0) / (c.t1 - c.t0)) : 1; img.style.transform = `scale(${z})`;
+      vis(vert, k, `translateY(${(1 - k) * 60}px)`); }
+    if (c.kind === "phone") { const img = phone.firstElementChild; if (!img.src.endsWith(src)) { img.src = src; waits.push(img.decode().catch(()=>{})); }
+      vis(phone, k, `translateY(${(1 - k) * 80}px)`); }
+  }
+  // text layers
+  for (const l of LAYERS) {
+    if (ONLY && !ONLY.includes(l.id)) { l.el.style.opacity = 0; continue; }
+    const [s, e] = l.show; if (t < s || t > e) { l.el.style.opacity = 0; continue; }
+    const k = (t - s) / 0.5, out = Math.min(1, (e - t) / 0.3);
+    let o = Math.min(ease(k), out), tf = "";
+    if (l.a === "up") tf = `translateY(${(1 - ease(k)) * 50}px)`;
+    if (l.a === "left") tf = `translateX(${(1 - ease(k)) * -120}px)`;
+    if (l.a === "rise") tf = `translateY(${(1 - ease(k)) * 300}px)`;
+    if (l.a === "pop") { tf = `scale(${0.4 + 0.6 * back((t - s) / 0.45)})`; o = Math.min(Math.min(1, (t - s) / 0.15), out); }
+    if (l.pulse) { const p = 0.5 + 0.5 * Math.sin((t - s) * 5); l.el.firstElementChild.style.boxShadow = `0 0 ${30 + 50 * p}px ${10 + 16 * p}px rgba(242,183,5,${0.25 + 0.3 * p})`; }
+    vis(l.el, o, tf, l.baseT);
+  }
+  // checker wipes: sweep across 0.6s centered on each cut
+  const w = document.getElementById("wipe"); w.style.opacity = 0;
+  if (!ONLY || ONLY.includes("wipe")) for (const c of WIPES) { const k = (t - (c - 0.3)) / 0.6; if (k >= 0 && k <= 1) { w.style.opacity = 1; w.style.transform = `translateX(${(k * 2 - 1) * 1920 * (k < .5 ? 1 : 1)}px)`; w.style.clipPath = ""; } }
+  document.getElementById("wm").style.opacity = WM ? 0.85 : 0;
+  await Promise.all(waits);
+};
+</script>
+</body>
+</html>
