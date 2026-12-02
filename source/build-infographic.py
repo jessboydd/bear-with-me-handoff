@@ -18,6 +18,15 @@ A = json.loads((HERE / "assets.json").read_text())
 L = {l["id"]: l for l in A["lights"]}
 INK, ORANGE, LAV, SURF, TINT, WHITE, MUTED = "#231930", "#FF7044", "#B997F8", "#F8F4FC", "#F0EAF8", "#FFFFFF", "#665D70"
 STOP, SOON, INFO, LINK = "#C42B3C", "#F2B705", "#2E7D4F", "#6B44C2"
+PURPLE = "#7A5BC4"
+BRAND = HERE / "brand"
+
+def brand_img(name, x, y, w, h, rot=0):
+    f = next(BRAND.glob(name + ".*"))
+    mime = "image/png" if f.suffix == ".png" else "image/jpeg"
+    b = base64.b64encode(f.read_bytes()).decode()
+    t = f' transform="rotate({rot} {x + w / 2} {y + h / 2})"' if rot else ""
+    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:{mime};base64,{b}" preserveAspectRatio="none"{t}/>'
 
 def esc(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -85,27 +94,29 @@ W, H = 1600, 1240
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">',
      '<title id="t">Bear With Me: the driver\'s road through the Ready Kit and Ask the Bear</title>',
      '<desc id="d">A driver sees a dashboard light, checks the pocket booklet, scans its QR code, snaps or types in the Ask the Bear app, and gets an urgency label with the next safe step. Below: how the app works under the hood, the five urgency labels with example symbols, and what was checked on Nov 29, 2026.</desc>',
-     '<defs><style>@import url(\'https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&amp;family=Figtree:wght@400;600;700&amp;display=swap\');'
-     '.d{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase}'
+     '<defs><style>@import url(\'https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&amp;family=Figtree:wght@400;600;700&amp;display=swap\');'
+     '.d{font-family:Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}'
      '.b{font-family:Figtree,Aptos,"Segoe UI",Arial,sans-serif}'
-     '.m{font-family:ui-monospace,Menlo,Consolas,monospace}</style></defs>',
-     f'<rect width="{W}" height="{H}" fill="{SURF}"/>']
+     '.m{font-family:ui-monospace,Menlo,Consolas,monospace}</style>'
+     '<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#231930" flood-opacity=".16"/></filter></defs>',
+     f'<rect width="{W}" height="{H}" fill="{SURF}"/>', brand_img("paper-light", 0, 0, W, H)]
 
-# ---------- Header: the booklet cover ----------
-o.append(f'<rect width="{W}" height="230" fill="{ORANGE}"/>')
+# ---------- Header: the sizzle reel's lavender end card ----------
+o.append(f'<rect width="{W}" height="230" fill="{LAV}"/>')
 o.append(checker(0, 0, W, 16))
 o.append(checker(0, 214, W, 16))
-o.append(text(56, 64, "BEAR WITH ME · THE READY KIT", 17, 800, INK, cls="d", ls="2.5"))
-o.append(text(52, 140, "How the kit gets you", 72, 800, INK, cls="d"))
-o.append(text(52, 192, "to your next safe step", 46, 800, INK, cls="d"))
-o.append(text(1230, 92, "Life happens.", 24, 700, INK, "end"))
-o.append(text(1230, 124, "Let's figure it out.", 24, 700, INK, "end"))
-o.append(text(1230, 170, "A map for the teammate taking over", 16, 600, INK, "end"))
-o.append(text(1230, 194, "Status as of Nov 29, 2026", 16, 600, INK, "end"))
-o.append(bear(1290, 26, 186, paw=True))
+o.append(text(56, 64, "BEAR WITH ME · THE READY KIT", 16, 800, INK, cls="d", ls="3"))
+o.append(text(52, 136, "How the Kit Gets You", 66, 900, INK, cls="d"))
+o.append(f'<text x="52" y="194" class="d" font-size="50" font-weight="900" fill="{INK}">to Your <tspan fill="{WHITE}">Next Safe Step</tspan></text>')
+o.append(text(1150, 96, "A little more ready", 24, 800, WHITE, "end"))
+o.append(text(1150, 126, "for the road ahead.", 24, 800, WHITE, "end"))
+o.append(text(1150, 170, "A map for the teammate taking over", 16, 600, INK, "end"))
+o.append(text(1150, 194, "Status as of Dec 2, 2026", 16, 600, INK, "end"))
+o.append(brand_img("ready-plate", 1268, 96, 280, 152, rot=4))
+o.append(brand_img("bear-sticker", 1196, 22, 122, 122, rot=-8))
 
 # ---------- The road ----------
-o.append(text(56, 286, "1 · THE DRIVER'S ROAD", 18, 800, MUTED, cls="d", ls="2"))
+o.append(text(56, 286, "1 · THE DRIVER'S ROAD", 17, 800, PURPLE, cls="d", ls="2.6"))
 ROAD_Y = 694
 o.append(f'<rect x="40" y="{ROAD_Y - 30}" width="{W - 80}" height="60" rx="30" fill="{INK}"/>')
 o.append(f'<line x1="80" y1="{ROAD_Y}" x2="{W - 120}" y2="{ROAD_Y}" stroke="{SOON}" stroke-width="5" stroke-dasharray="22 18"/>')
@@ -113,17 +124,19 @@ o.append(checker(W - 108, ROAD_Y - 30, 56, 60, SURF, INK, 10))
 
 CW, GAP, X0, TOP = 268, 24, 56, 306
 stops = [
-    ("A light comes on", "Something new on the dash"),
-    ("Check the booklet", "Lights pp. 4–11 · works offline"),
-    ("Scan the QR code", "Booklet p. 18 and back"),
-    ("Snap, type or pick", "Photo · words · light list"),
-    ("Get the next safe step", "Label · steps · call help"),
+    ("A Light Comes On", "Something new on the dash"),
+    ("Check the Booklet", "Lights pp. 4–11 · works offline"),
+    ("Scan the QR Code", "Booklet p. 18 and back"),
+    ("Snap, Type or Pick", "Photo · words · light list"),
+    ("Get the Next Safe Step", "Label · steps · call help"),
 ]
 for i, (title, sub) in enumerate(stops):
     x = X0 + i * (CW + GAP)
     cx = x + CW / 2
-    o.append(f'<rect x="{x}" y="{TOP}" width="{CW}" height="340" rx="28" fill="{WHITE}"/>')
-    o.append(f'<line x1="{cx}" y1="{TOP + 340}" x2="{cx}" y2="{ROAD_Y - 30}" stroke="{INK}" stroke-width="4"/>')
+    o.append(f'<line x1="{cx}" y1="{TOP + 330}" x2="{cx}" y2="{ROAD_Y - 30}" stroke="{INK}" stroke-width="4"/>')
+    tilt = (-1.2, 1.0, -0.8, 1.2, -1.0)[i]
+    o.append(f'<g transform="rotate({tilt} {cx} {TOP + 170})">')
+    o.append(f'<rect x="{x}" y="{TOP}" width="{CW}" height="340" rx="10" fill="{WHITE}" filter="url(#sh)"/>')
     vis_y = TOP + 22
     if i == 0:
         o.append(f'<rect x="{x + 22}" y="{vis_y}" width="{CW - 44}" height="226" rx="22" fill="#120c19"/>')
@@ -146,14 +159,16 @@ for i, (title, sub) in enumerate(stops):
     else:
         shot = "01-home" if i == 3 else "05-tire-stop-and-check"
         o.append(phone(cx - 64, vis_y + 6, 128, shot))
-    o.append(text(cx, TOP + 286, title, 23, 800, INK, "middle", "d"))
+    o.append(text(cx, TOP + 286, title, 23, 900, INK, "middle", "d"))
     o.append(text(cx, TOP + 316, sub, 16, 600, MUTED, "middle"))
+    o.append(brand_img("tape-lavender", cx - 60, TOP - 14, 120, 30, rot=-4))
+    o.append("</g>")
     o.append(disc(cx, ROAD_Y, i + 1))
 
 # ---------- Bottom panels ----------
 PY = 790
 # A: under the hood
-o.append(text(56, PY, "2 · UNDER THE HOOD", 18, 800, MUTED, cls="d", ls="2"))
+o.append(text(56, PY, "2 · UNDER THE HOOD", 17, 800, PURPLE, cls="d", ls="2.6"))
 o.append(f'<rect x="40" y="{PY + 16}" width="520" height="400" rx="28" fill="{INK}"/>')
 hood = [("Phone", "Safety rules run here", "app/safety.js", LAV),
         ("Server", "Keeps the key secret", "api/chat.js", SURF),
@@ -170,7 +185,7 @@ o.append(text(68, PY + 384, "Demo mode: no server, no AI, sample answers.", 15, 
 o.append(text(68, PY + 406, "*the app's default model", 13, 400, "#D9CCEF"))
 
 # B: the five labels with real symbols
-o.append(text(588, PY, "3 · THE FIVE URGENCY LABELS", 18, 800, MUTED, cls="d", ls="2"))
+o.append(text(588, PY, "3 · THE FIVE URGENCY LABELS", 17, 800, PURPLE, cls="d", ls="2.6"))
 o.append(f'<rect x="580" y="{PY + 16}" width="520" height="400" rx="28" fill="{WHITE}"/>')
 labels = [("stop", "Stop safely now", "oil_pressure", "Stop driving", STOP, WHITE),
           ("check", "Stop & check", "tpms", "Stop, look, decide", ORANGE, INK),
@@ -188,7 +203,7 @@ for k, (lv, name, lid, mean, bg, fg) in enumerate(labels):
 o.append(text(604, PY + 404, "A label only drops when the bear agrees.", 15, 600, MUTED))
 
 # C: checked / not yet
-o.append(text(1128, PY, "4 · WHAT'S BEEN TESTED", 18, 800, MUTED, cls="d", ls="2"))
+o.append(text(1128, PY, "4 · WHAT'S BEEN TESTED", 17, 800, PURPLE, cls="d", ls="2.6"))
 o.append(f'<rect x="1120" y="{PY + 16}" width="440" height="400" rx="28" fill="{LAV}"/>')
 ok = ["Nov 1: 3 testers, 15/15 resources", "18/18 unit tests pass", "23/23 safety checks pass", "Cut-off reply fix proven", "Guide followed on a Mac"]
 for k, s in enumerate(ok):
@@ -201,7 +216,7 @@ for k, s in enumerate(no):
     yy = PY + 306 + k * 34
     o.append(f'<circle cx="1158" cy="{yy - 6}" r="13" fill="none" stroke="{INK}" stroke-width="3" stroke-dasharray="4 4"/>')
     o.append(text(1184, yy, s, 18, 600))
-o.append(bear(1470, PY - 52, 76))
+o.append(brand_img("bear-sticker", 1468, PY - 56, 84, 84, rot=-8))
 
 # Footer
 o.append(checker(0, H - 34, W, 16, LAV, SURF))

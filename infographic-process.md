@@ -26,7 +26,21 @@ Jess's feedback on version 1: it should "look more accurate to the Bear With Me 
 
 > Using the current files in `jessboydd/bear-with-me` and `jessboydd/Founder-Documentary-Project-V2`, update `infographic.svg` by editing `source/build-infographic.py` and rerunning it. Keep the four parts: 1 the driver's road (five stops), 2 under the hood, 3 the five urgency labels with real symbols, 4 what was checked. Keep the booklet style (tokens.json colors, Roboto Condensed and Figtree, checker strips, orange step circles). Use at most 6 words per box. Ground every label in a file, list each label with its source in infographic-process.md, and flag anything you can't confirm instead of guessing.
 
-## Corrections
+## Version 3: blended with Jess's Dec 1 videos (Dec 2, 2026)
+
+Jess asked whether the PDF, HTML and infographic could look more like her Dec 1 founder documentary and sizzle reel. Claude read both in Canva and proposed six changes, then asked before changing anything. Jess chose: "Go with the blend, lavender cover, Inter, … restyle the infographic."
+
+What changed:
+- The header is now the sizzle reel's lavender end card, with Jess's bear sticker and READY plate (from her scrapbook layers in `source/brand/`).
+- Titles are in Inter, title case, like her videos.
+- The background is her paper texture.
+- The stop cards are taped and slightly tilted, like her scrapbook photos.
+- Section labels are in the documentary's purple.
+- Panel 4 became "What's been tested" and now includes the Nov 1 user testing.
+
+The road, the app's real symbols and screenshots, and the QR code stay.
+
+
 
 **Version 1, after the first draft:** the lavender bear disappeared into the lavender header (swapped for the app's dark bear); the "scan" label was cut off (moved); a booklet line ran to the edge (shortened).
 
@@ -38,7 +52,7 @@ Jess's feedback on version 1: it should "look more accurate to the Bear With Me 
 
 | Label | Source | Check |
 |---|---|---|
-| "Life happens. Let's figure it out." | Design system README (the brand's tagline) | ✓ |
+| "A little more ready for the road ahead." | Jess's Dec 1 sizzle reel and documentary (closing line) | ✓ |
 | Stop 1: "A light comes on" (the low tire pressure symbol) | Symbol from `app/app.js` (`SYM.tpms`), color from `GLOW` | ✓ |
 | Stop 2: booklet cover "Bear With Me · The Ready Kit"; "Lights pp. 4–11 · works offline" | App `README.md` (pp. 4–11); booklet print proof v3 (cover); build record ("no-signal backup") | ✓ The drawing is a simplified cover, not the real artwork |
 | Stop 3: the QR code; "Booklet p. 18 and back"; "opens the live app" | `qr/qr-live-app.svg` (the real code); app `README.md` | ✓ |
@@ -57,4 +71,4 @@ Jess's feedback on version 1: it should "look more accurate to the Bear With Me 
 | "What's been tested": 18/18 unit tests; 23/23 safety checks; cut-off reply fix proven | `test-report.md`, Nov 29 | ✓ |
 | Guide followed on a Mac | Jess's validation, Nov 29 | ✓ |
 | "Nov 1: 3 testers, 15/15 resources" | Jess's founder documentary (Dec 1): "All 15 requested resources were located within my 30-second target"; test kit in `04-testing/test-kit/` | ✓ Confirmed by Jess, Dec 2 |
-| Not verified yet: live AI answer quality, revised app with new testers, owner's manual upload | `test-report.md` → Limitations; documentary ("the revised app hadn't been tested with additional participants") | ⚠ Jess's final test on Dec 2 may change this. (The organizer was removed from this list on Dec 2: Jess confirmed it's built, a cut-up Target up & up case re-covered in lavender fabric with black elastic mesh, and the Nov 29 B-roll shows it in use.) |
+| Not verified yet: live AI answer quality, revised app with new testers, owner's manual upload | `test-report.md` → Limitations; documentary ("the revised app hadn't been tested with additional participants") | ⚠ Jess's final self-test on Dec 2 (not new participants) may add to this. (The organizer was removed from this list on Dec 2: Jess confirmed it's built, a cut-up Target up & up case re-covered in lavender fabric with black elastic mesh, and the Nov 29 B-roll shows it in use.) |
