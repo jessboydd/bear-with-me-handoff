@@ -99,7 +99,7 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}"
      '.b{font-family:Figtree,Aptos,"Segoe UI",Arial,sans-serif}'
      '.m{font-family:ui-monospace,Menlo,Consolas,monospace}</style>'
      '<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#231930" flood-opacity=".16"/></filter></defs>',
-     f'<rect width="{W}" height="{H}" fill="{SURF}"/>', brand_img("paper-light", 0, 0, W, H)]
+     f'<rect width="{W}" height="{H}" fill="{SURF}"/>']
 
 # ---------- Header: the sizzle reel's lavender end card ----------
 o.append(f'<rect width="{W}" height="230" fill="{LAV}"/>')
@@ -116,6 +116,7 @@ o.append(brand_img("ready-plate", 1268, 96, 280, 152, rot=4))
 o.append(brand_img("bear-sticker", 1196, 22, 122, 122, rot=-8))
 
 # ---------- The road ----------
+o.append(checker(56, 286 - 34, 96, 12, INK, SURF, 6))
 o.append(text(56, 286, "1 · THE DRIVER'S ROAD", 17, 800, PURPLE, cls="d", ls="2.6"))
 ROAD_Y = 694
 o.append(f'<rect x="40" y="{ROAD_Y - 30}" width="{W - 80}" height="60" rx="30" fill="{INK}"/>')
@@ -133,10 +134,8 @@ stops = [
 for i, (title, sub) in enumerate(stops):
     x = X0 + i * (CW + GAP)
     cx = x + CW / 2
-    o.append(f'<line x1="{cx}" y1="{TOP + 330}" x2="{cx}" y2="{ROAD_Y - 30}" stroke="{INK}" stroke-width="4"/>')
-    tilt = (-1.2, 1.0, -0.8, 1.2, -1.0)[i]
-    o.append(f'<g transform="rotate({tilt} {cx} {TOP + 170})">')
-    o.append(f'<rect x="{x}" y="{TOP}" width="{CW}" height="340" rx="10" fill="{WHITE}" filter="url(#sh)"/>')
+    o.append(f'<line x1="{cx}" y1="{TOP + 340}" x2="{cx}" y2="{ROAD_Y - 30}" stroke="{INK}" stroke-width="4"/>')
+    o.append(f'<rect x="{x}" y="{TOP}" width="{CW}" height="340" rx="28" fill="{WHITE}" filter="url(#sh)"/>')
     vis_y = TOP + 22
     if i == 0:
         o.append(f'<rect x="{x + 22}" y="{vis_y}" width="{CW - 44}" height="226" rx="22" fill="#120c19"/>')
@@ -161,13 +160,13 @@ for i, (title, sub) in enumerate(stops):
         o.append(phone(cx - 64, vis_y + 6, 128, shot))
     o.append(text(cx, TOP + 286, title, 23, 900, INK, "middle", "d"))
     o.append(text(cx, TOP + 316, sub, 16, 600, MUTED, "middle"))
-    o.append(brand_img("tape-lavender", cx - 60, TOP - 14, 120, 30, rot=-4))
-    o.append("</g>")
+
     o.append(disc(cx, ROAD_Y, i + 1))
 
 # ---------- Bottom panels ----------
 PY = 790
 # A: under the hood
+o.append(checker(56, PY - 34, 96, 12, INK, SURF, 6))
 o.append(text(56, PY, "2 · UNDER THE HOOD", 17, 800, PURPLE, cls="d", ls="2.6"))
 o.append(f'<rect x="40" y="{PY + 16}" width="520" height="400" rx="28" fill="{INK}"/>')
 hood = [("Phone", "Safety rules run here", "app/safety.js", LAV),
@@ -185,6 +184,7 @@ o.append(text(68, PY + 384, "Demo mode: no server, no AI, sample answers.", 15, 
 o.append(text(68, PY + 406, "*the app's default model", 13, 400, "#D9CCEF"))
 
 # B: the five labels with real symbols
+o.append(checker(588, PY - 34, 96, 12, INK, SURF, 6))
 o.append(text(588, PY, "3 · THE FIVE URGENCY LABELS", 17, 800, PURPLE, cls="d", ls="2.6"))
 o.append(f'<rect x="580" y="{PY + 16}" width="520" height="400" rx="28" fill="{WHITE}"/>')
 labels = [("stop", "Stop safely now", "oil_pressure", "Stop driving", STOP, WHITE),
@@ -203,6 +203,7 @@ for k, (lv, name, lid, mean, bg, fg) in enumerate(labels):
 o.append(text(604, PY + 404, "A label only drops when the bear agrees.", 15, 600, MUTED))
 
 # C: checked / not yet
+o.append(checker(1128, PY - 34, 96, 12, INK, SURF, 6))
 o.append(text(1128, PY, "4 · WHAT'S BEEN TESTED", 17, 800, PURPLE, cls="d", ls="2.6"))
 o.append(f'<rect x="1120" y="{PY + 16}" width="440" height="400" rx="28" fill="{LAV}"/>')
 ok = ["Nov 1: 3 testers, 15/15 resources", "18/18 unit tests pass", "23/23 safety checks pass", "Cut-off reply fix proven", "Guide followed on a Mac"]

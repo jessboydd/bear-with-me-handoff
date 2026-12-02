@@ -40,6 +40,8 @@ What changed:
 
 The road, the app's real symbols and screenshots, and the QR code stay.
 
+**Version 3.1 (same day):** Jess felt the paper and torn-strip scrapbook pieces looked out of place on the overview, and asked for the guide and infographic to match the overview's cleaner headings. The infographic dropped the paper background, the tape and the tilt. The stop cards are now clean white cards on the page color, and each section label has a short checker strip above it, like the overview and guide. The lavender header, the sticker, the READY plate and Inter stay.
+
 
 
 **Version 1, after the first draft:** the lavender bear disappeared into the lavender header (swapped for the app's dark bear); the "scan" label was cut off (moved); a booklet line ran to the edge (shortened).
