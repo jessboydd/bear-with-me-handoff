@@ -62,7 +62,7 @@ The assignment asks for at least three tools investigated and at least two used.
 
 ### 6. ffmpeg, with Playwright, for the draft showcase video
 - **Source and version:** ffmpeg 6.1.1, already installed in the cloud session; Playwright 1.63.0 captured the frames.
-- **Tasks:** built a 56-second **reference draft** of the showcase video, plus 7 brand animation clips for Canva:
+- **Tasks:** built a 64-second vertical **reference draft** of the showcase video in the style of Jess's Dec 1 sizzle reel and documentary, plus 9 animation clips for Canva. (A first 16:9 version was replaced after Jess asked for her Canva style.) To make it, Claude:
   - cut 6 of Jess's real B-roll clips from Drive (iPhone HEVC, rotated to vertical);
   - recorded the real app with Playwright;
   - drew the titles and animations as a web page, captured frame by frame, and encoded them to MP4, plus transparent WebM and ProRes for the overlays.
