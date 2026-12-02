@@ -207,19 +207,20 @@ h1,h2,h3{text-transform:none;letter-spacing:-.02em;font-weight:900}
 .cover .in{grid-template-columns:1.2fr .8fr;align-items:center}
 .cover .kicker{font:800 15px/1 Inter;letter-spacing:.22em;color:var(--ink)}
 .cover h1{font:900 clamp(56px,10vw,100px)/.92 Inter;letter-spacing:-.035em;margin:16px 0 12px}
-.cover .sub{display:inline-block;font:900 26px/1 Inter;text-transform:none;letter-spacing:-.01em;padding:18px 34px 20px;margin:0 0 18px;
-  background:var(--b-scrap) center/100% 100% no-repeat}
+.cover .sub{font:900 clamp(26px,4vw,36px)/1 Inter;text-transform:none;letter-spacing:-.025em;margin:0 0 18px}
+.cover .sub .k{color:#fff}
 .cover .tag{color:#fff;font:800 20px/1.3 Inter}
 .cover .art{position:relative;height:320px}
 .cover .art .plate{position:absolute;right:0;bottom:10px;width:min(330px,100%);transform:rotate(4deg);filter:drop-shadow(0 8px 10px rgba(35,25,48,.25))}
 .cover .art .stick{position:absolute;left:0;top:0;width:min(200px,60%);transform:rotate(-8deg);filter:drop-shadow(0 8px 10px rgba(35,25,48,.25))}
 .pill{background:var(--ink);color:#fff;font-family:Inter;letter-spacing:.04em}
 /* Section openers: the documentary's title cards */
-.titlecard{position:relative;background:var(--b-paper) center/cover;border-radius:28px;padding:30px 24px 34px;margin:0 0 20px;text-align:center;overflow:hidden}
-.titlecard .label{display:block;margin-bottom:12px}
-.titlecard h2{display:inline-block;margin:0;padding:20px 40px 24px;font:900 clamp(28px,4.4vw,44px)/1.05 Inter;letter-spacing:-.025em;
-  background:var(--b-scrap) center/100% 100% no-repeat}
-.titlecard .stick{position:absolute;right:18px;bottom:12px;width:64px;transform:rotate(-8deg)}
+/* Section openers: the cover's type on the page, with a short checker strip (matches the overview) */
+.titlecard{position:relative;margin:0 0 20px}
+.titlecard::before{content:"";display:block;width:144px;height:12px;margin-bottom:16px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surface) 0 50%) 0 0/12px 12px}
+.titlecard .label{display:block;margin-bottom:6px}
+.titlecard h2{margin:0;font:900 clamp(34px,5vw,54px)/1 Inter;letter-spacing:-.035em}
+.titlecard .stick{display:none}
 /* Screenshots in taped instant-photo frames, tilted like the scrapbook layers */
 .step figure,figure.wide{position:relative;background:#fff;padding:12px 12px 10px;border-radius:6px;box-shadow:0 8px 18px rgba(35,25,48,.16);transform:rotate(-1.4deg)}
 .step:nth-of-type(even) figure{transform:rotate(1.4deg)}
@@ -237,8 +238,11 @@ ol.setup>li::before,.stepnum{font-family:Inter;font-weight:900}
 .finish{background:var(--lavender)}
 .finish .stick{width:84px;transform:rotate(-8deg);margin:12px 0}
 /* Production & Sources, like the documentary's credits */
-.credits{background:var(--b-paper) center/cover;border-radius:28px;padding:36px 28px;text-align:center}
-.credits h2{display:inline-block;padding:18px 40px 22px;margin:8px 0 18px;background:var(--b-scrap) center/100% 100% no-repeat}
+.credits{background:var(--lavender);border-radius:28px;padding:46px 28px 34px;text-align:center;position:relative;overflow:hidden}
+.credits::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surface) 0 50%) 0 0/16px 16px}
+.credits .label{color:var(--ink)}
+.credits .k{color:#fff}
+.credits h2{margin:10px 0 20px;font:900 clamp(32px,5vw,50px)/1 Inter;letter-spacing:-.035em}
 .credits dl{margin:0 auto;max-width:640px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;text-align:left;font-size:15.5px;line-height:1.45}
 .credits dt{font-weight:800}
 .credits dd{margin:0}
