@@ -1,0 +1,33 @@
+# Submission checklist
+
+The assignment's 12 final checks, with where each one is met. Tick them off before building the zip.
+
+| ✓ | Assignment check | Where | Status |
+|---|---|---|---|
+| ☐ | Infographic exported; labels fact-checked | `infographic.png`, `infographic.svg`, `infographic-process.md` | Built. **Jess:** confirm the 3 rows marked ⚠ |
+| ☐ | Self-contained HTML overview opens locally; two interactions work | `overview.html` (5 interactions, all tested) | Built. **Jess:** open it from the unzipped folder and click through |
+| ☐ | Text and visual/interactive versions kept and compared | `overview-text.md` vs `overview.html`; the comparison goes in `reflection.md` | Text version done; **comparison to write** |
+| ☐ | Guide with one end-to-end workflow, troubleshooting, personally checked | `guide.pdf`; your signed copy | Done. Re-sign if the guide changes again |
+| ☐ | At least five real screenshots, explained or annotated | 9 app screenshots in `guide.pdf` | Done |
+| ☐ | 30–90 second MP4, three scenes, motion, real footage | `showcase.mp4`; see `video-plan.md` | **To make in Canva** |
+| ☐ | Two documented workflows with real visual evidence, AI-operated | `test-report.md`, `screenshots/`, `evidence/` | Done |
+| ☐ | Before/after pair clearly documented | `test-report.md`, `evidence/before-after/` | Done (labeled as recreated afterwards) |
+| ☐ | Changelog from real history, plus a repeatable update prompt | `changelog.md`, `changelog-update-prompt.md` | Done |
+| ☐ | Tool log: at least 3 investigated, at least 2 used | `tool-log.md` | Drafted. **Jess:** fill in the Canva (and ElevenLabs) rows |
+| ☐ | 200–300 word reflection | `reflection.md`; notes in `reflection-notes.md` | **To write** |
+| ☐ | One link, an index, working relative paths, no secrets | `index.html`, `README.md`, GitHub repo | Ready. Build the zip below |
+
+## Building the zip (on your Mac)
+
+1. Go to **github.com/jessboydd/bear-with-me-handoff**, click the green **Code** button, then **Download ZIP**, and unzip it.
+2. Into that folder, add these files. They're kept off GitHub, or don't exist yet:
+   - `guide-signed.pdf`: your signed guide, renamed to exactly this name so `index.html`'s link works;
+   - `showcase.mp4`: your exported video;
+   - `reflection.md`, if you wrote it outside the repo.
+3. Open `index.html` by double-clicking it, and click **every** link to check that it opens.
+4. Right-click the folder and choose **Compress**, then upload the `.zip` to Blackboard. You can also paste the GitHub link in the submission comments.
+
+## Before you submit
+- [ ] Open the GitHub repo in a **private browser window** while logged out, to check it's visible (only if it's public).
+- [ ] No API keys, tester codes or personal phone numbers anywhere. The screenshots use dummy data: 555-0100 and a 2017 RAV4.
+- [ ] The signed PDF and any personal footage are in the zip only.
