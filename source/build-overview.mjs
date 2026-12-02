@@ -22,6 +22,12 @@ let html = fs.readFileSync(path.join(here, "overview.template.html"), "utf8");
 const fill = { __LIGHTS__: js(A.lights), __SHAPES__: js(A.shapes), __SCREENS__: js(SCREENS),
   __COVER_BEAR__: coverBear, __BEAR_LAV__: bearLav, __BEAR__: bear };
 for (const [k, v] of Object.entries(fill)) html = html.split(k).join(v);
+// Jess's brand elements (source/brand/), embedded so the file works on its own.
+html = html.replace(/__BRAND_([\w-]+)__/g, (_, n) => {
+  const f = fs.readdirSync(path.join(here, "brand")).find(x => x.startsWith(n + "."));
+  if (!f) throw new Error("missing brand file " + n);
+  return `data:${f.endsWith(".png") ? "image/png" : "image/jpeg"};base64,` + fs.readFileSync(path.join(here, "brand", f)).toString("base64");
+});
 const left = html.match(/__[A-Z_]+__/);
 if (left) throw new Error("unfilled placeholder " + left[0]);
 fs.writeFileSync(path.resolve(here, "../overview.html"), html);

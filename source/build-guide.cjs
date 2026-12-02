@@ -33,6 +33,13 @@ html = html.replace(/\{\{sym:(\w+)\}\}/g, (_, id) => {
   return `<span class="dash" style="color:${l.glow}" title="${l.name}">${l.symbol}</span>`;
 });
 html = html.replace(/\{\{shape:(\w+)\}\}/g, (_, k) => A.shapes[k].replace('fill="currentColor"', 'fill="#FFFFFF"'));
+// Jess's brand elements (source/brand/), embedded so the file works on its own.
+html = html.replace(/__BRAND_([\w-]+)__/g, (_, n) => {
+  const f = fs.readdirSync(path.join(__dirname, "brand")).find(x => x.startsWith(n + "."));
+  if (!f) throw new Error("missing brand file " + n);
+  const mime = f.endsWith(".png") ? "image/png" : "image/jpeg";
+  return `data:${mime};base64,` + fs.readFileSync(path.join(__dirname, "brand", f)).toString("base64");
+});
 if (/\{\{\w+[:}]/.test(html)) throw new Error("unfilled placeholder " + html.match(/\{\{[^}]+\}\}/)[0]);
 fs.writeFileSync(path.join(ROOT, "guide.html"), html);
 console.log("guide.html", (fs.statSync(path.join(ROOT, "guide.html")).size / 1e6).toFixed(1), "MB");

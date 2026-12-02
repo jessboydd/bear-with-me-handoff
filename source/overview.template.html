@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bear With Me · Handoff Overview</title>
 <!-- Fonts match the app. Offline, the page falls back to Arial Narrow / system fonts and still works. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Caveat:wght@700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 /* Colors, type and shapes from the Bear With Me design system (tokens.json) and the app. */
 :root{
   --lavender:#B997F8; --orange:#FF7044; --ink:#231930; --muted:#665D70;
   --surface:#F8F4FC; --tint:#F0EAF8; --line:#E8E2F0; --white:#FFFFFF;
   --link:#6B44C2; --stop:#C42B3C; --soon:#F2B705; --info:#2E7D4F;
-  --display:"Roboto Condensed","Arial Narrow",sans-serif;
+  --display:Inter,"Helvetica Neue",Arial,sans-serif;
+  --purple:#7A5BC4;
   --body:Figtree,Aptos,system-ui,sans-serif;
   color-scheme:light;
 }
@@ -203,6 +204,49 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress i{transition:none}}
 @media print{nav.jump,.chips,.btn,.ctrl{display:none}section{break-inside:avoid-page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* brand images, defined once */
+:root{--b-paper:url("__BRAND_paper-light__");--b-scrap:url("__BRAND_scrap-white__");--b-tape:url("__BRAND_tape-lavender__");--b-stick:url("__BRAND_bear-sticker__")}
+.stick{display:block;aspect-ratio:1;background:var(--b-stick) center/contain no-repeat;flex:none}
+/* ===== Blend with the Dec 1 sizzle reel and documentary (approved Dec 2) ===== */
+h1,h2,h3{text-transform:none;letter-spacing:-.02em;font-weight:900}
+.label{font-family:Inter,sans-serif;letter-spacing:.16em;color:var(--purple)}
+.k{color:var(--purple)}
+.cover{background:var(--lavender)}
+.cover .in{grid-template-columns:1fr 300px}
+.kicker{font:800 14px/18px Inter;letter-spacing:.2em}
+.cover h1{font:900 clamp(44px,7vw,84px)/.95 Inter;letter-spacing:-.035em}
+.cover .tagline{color:#fff;font:800 19px/1.3 Inter}
+.cover .art{position:relative;height:250px}
+.cover .art .stick{position:absolute;left:0;top:0;width:150px;transform:rotate(-8deg);filter:drop-shadow(0 8px 10px rgba(35,25,48,.25))}
+.cover .art .plate{position:absolute;right:0;bottom:0;width:260px;transform:rotate(4deg);filter:drop-shadow(0 8px 10px rgba(35,25,48,.25))}
+.pill{font-family:Inter;letter-spacing:.04em}
+nav.jump a{font-family:Inter;letter-spacing:.1em}
+/* Section headings: the documentary's title cards */
+.head{background:var(--b-paper) center/cover;border-radius:28px;padding:24px 26px 26px;position:relative}
+.head h2{display:inline-block;margin:6px 0 4px -10px;padding:16px 34px 20px;font:900 clamp(28px,4vw,42px)/1.05 Inter;letter-spacing:-.025em;
+  background:var(--b-scrap) center/100% 100% no-repeat}
+.head .stick{position:absolute;right:20px;top:18px;width:58px;transform:rotate(-8deg)}
+.tile b,.demo h3,.col>header b,.detail .top h3,.done b,.road .d,.pin,.btn,.demo .stepno,.checklist .num{font-family:Inter}
+.tile b{font-weight:900;letter-spacing:-.03em}
+/* Phone demo framed like a taped photo */
+.phone{position:relative}
+.phone::before{content:"";position:absolute;left:50%;top:-16px;width:130px;height:32px;margin-left:-65px;transform:rotate(-4deg);
+  background:var(--b-tape) center/100% 100% no-repeat;z-index:1}
+/* Dates as lavender pills, like the documentary's "OCT 9" labels */
+.road .d{background:var(--lavender);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800}
+.milestone .label{display:inline-block;background:var(--lavender);color:#fff;border-radius:999px;padding:6px 12px;letter-spacing:.08em}
+/* Production & Sources */
+.credits{background:var(--b-paper) center/cover;border-radius:28px;padding:34px 26px;text-align:center}
+.credits h2{display:inline-block;padding:16px 36px 20px;margin:8px 0 18px;background:var(--b-scrap) center/100% 100% no-repeat}
+.credits dl{margin:0 auto;max-width:680px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;text-align:left;font-size:15.5px;line-height:1.45}
+.credits dt{font-weight:800}
+.credits dd{margin:0}
+footer .end{background:var(--lavender);color:var(--ink)}
+footer .end .stick{width:64px;transform:rotate(-8deg)}
+footer .end span{color:#fff}
+.done .stick{width:72px;transform:rotate(-8deg)}
+@media (max-width:760px){.cover .in{grid-template-columns:1fr}.cover .art{height:190px}.cover .art .plate{width:200px}.cover .art .stick{width:110px}.head .stick{display:none}}
 </style>
 </head>
 <body>
@@ -212,22 +256,22 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
   <div class="in">
     <div>
       <div class="kicker">Bear With Me · The Ready Kit · Project handoff</div>
-      <h1>Pick up where we left off</h1>
+      <h1>Pick up where we <span class="k" style="color:#fff">left off</span></h1>
       <p class="lead">Everything a teammate needs to take over the kit and its Ask the Bear app: what it's for, what works, what doesn't yet, and what to do first.</p>
-      <p class="tagline">Life happens. Let's figure it out.</p>
+      <p class="tagline">A little more ready for the road ahead.</p>
       <div class="meta">
         <span class="pill">For: a teammate taking over</span>
-        <span class="pill">Status as of Nov 29, 2026</span>
+        <span class="pill">Status as of Dec 2, 2026</span>
         <span class="pill">App: main @ 0c12663</span>
       </div>
     </div>
-    __COVER_BEAR__
+    <div class="art" aria-hidden="true"><span class="stick" aria-hidden="true"></span><img class="plate" src="__BRAND_ready-plate__" alt=""></div>
   </div>
   <div class="checker"></div>
 </header>
 
 <nav class="jump" aria-label="Sections"><div class="wrap">
-  <a href="#glance">At a glance</a><a href="#see">See it work</a><a href="#status">Status</a><a href="#lights">Lights</a><a href="#history">History</a><a href="#limits">Limits</a><a href="#next">First week</a><a href="#files">Files</a>
+  <a href="#glance">At a glance</a><a href="#see">See it work</a><a href="#status">Status</a><a href="#lights">Lights</a><a href="#history">History</a><a href="#limits">Limits</a><a href="#next">First week</a><a href="#files">Files</a><a href="#credits">Credits</a>
 </div></nav>
 
 <main class="wrap">
@@ -246,7 +290,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
   <div class="purpose" style="margin-top:22px">
     <div class="card">
       <div class="label">Purpose and audience</div>
-      <h2 style="font-size:clamp(26px,3.4vw,34px);margin:6px 0 10px">Help beginners feel ready for car surprises</h2>
+      <h2 style="font-size:clamp(26px,3.4vw,34px);margin:6px 0 10px">Help beginners feel <span class="k">ready</span> for car surprises</h2>
       <p>A colorful, beginner-friendly car-care kit, designed mainly for women who feel unsure when something unfamiliar happens with their car. It has an organizer, practical tools, a pocket booklet, and a QR code that opens <b>Ask the Bear</b>, an AI helper on the phone.</p>
       <p>The semester focus is two situations: <b>tire pressure</b> and <b>dashboard warning lights</b>.</p>
       <p class="small muted">Out of scope: diagnosing the car, saying it's safe to drive, or being a full roadside kit.</p>
@@ -263,7 +307,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
 </section>
 
 <section id="see">
-  <div class="head"><div><div class="label">Interaction 1 · Tap through the app</div><h2>See it work</h2><p class="muted">The real app, in demo mode, as a driver deals with the low tire pressure light. Screenshots from Nov 29, 2026.</p></div></div>
+  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Interaction 1 · Tap through the app</div><h2>See it <span class="k">work</span></h2><p class="muted">The real app, in demo mode, as a driver deals with the low tire pressure light. Screenshots from Nov 29, 2026.</p></div></div>
   <div class="demo" aria-roledescription="slideshow">
     <div class="phone"><img id="shot" alt="" width="390" height="664"></div>
     <div>
@@ -280,7 +324,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
 </section>
 
 <section id="status">
-  <div class="head"><div><div class="label">Interaction 2 · Filter the board</div><h2>What exists right now</h2><p class="muted">Each card is one piece of the project. Tap a card for the details and where the fact comes from.</p></div></div>
+  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Interaction 2 · Filter the board</div><h2>What exists <span class="k">right now</span></h2><p class="muted">Each card is one piece of the project. Tap a card for the details and where the fact comes from.</p></div></div>
   <div class="chips" role="group" aria-label="Filter by area" id="areaFilter">
     <button type="button" data-v="all" aria-pressed="true">Everything</button>
     <button type="button" data-v="App" aria-pressed="false">App</button>
@@ -292,7 +336,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
 </section>
 
 <section id="lights">
-  <div class="head"><div><div class="label">Interaction 3 · Explore the dashboard lights</div><h2>What the app does for each light</h2><p class="muted">The same 16 symbols as the booklet and the app (<code>app/app.js</code>, <code>app/lights.js</code>). The small shape on each one is the urgency label the app shows. Facts checked against a 2017 Toyota RAV4 manual on Oct 30, 2026.</p></div></div>
+  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Interaction 3 · Explore the dashboard lights</div><h2>What the app does for each <span class="k">light</span></h2><p class="muted">The same 16 symbols as the booklet and the app (<code>app/app.js</code>, <code>app/lights.js</code>). The small shape on each one is the urgency label the app shows. Facts checked against a 2017 Toyota RAV4 manual on Oct 30, 2026.</p></div></div>
   <div class="explorer">
     <div class="lightgrid" id="lightList" role="group" aria-label="Dashboard lights"></div>
     <div class="detail" id="lightDetail" aria-live="polite"></div>
@@ -300,13 +344,13 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
 </section>
 
 <section id="history">
-  <div class="head"><div><div class="label">Interaction 4 · Drive through the history</div><h2>How it got here</h2><p class="muted">Tap a stop on the road. From the Git history of both repos; the full list is in <a href="changelog.md">changelog.md</a>.</p></div></div>
+  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Interaction 4 · Drive through the history</div><h2>How it got <span class="k">here</span></h2><p class="muted">Tap a stop on the road. From the Git history of both repos; the full list is in <a href="changelog.md">changelog.md</a>.</p></div></div>
   <div class="road"><span class="finish" aria-hidden="true"></span><ol id="road"></ol></div>
   <div class="milestone" id="milestone" aria-live="polite"></div>
 </section>
 
 <section id="limits">
-  <div class="head"><div><div class="label">Limitations</div><h2>What not to assume</h2></div></div>
+  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Limitations</div><h2>What not to <span class="k">assume</span></h2></div></div>
   <div class="grid2">
     <div class="card"><h3>About the app</h3><ul class="limits">
       <li><span>The bear can be wrong. It <b>doesn't diagnose</b> and never says the car is safe.</span></li>
@@ -326,16 +370,16 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
 </section>
 
 <section id="next">
-  <div class="head"><div><div class="label">Interaction 5 · Handoff checklist</div><h2>Your first week</h2><p class="muted">In order. Your ticks stay in this browser only and aren't shared or submitted.</p></div></div>
+  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Interaction 5 · Handoff checklist</div><h2>Your first <span class="k">week</span></h2><p class="muted">In order. Your ticks stay in this browser only and aren't shared or submitted.</p></div></div>
   <p class="count" id="checkCount" role="status" aria-live="polite"></p>
   <div class="progress" aria-hidden="true"><i id="bar"></i></div>
   <div class="checklist" id="checklist"></div>
-  <div class="done" id="done">__BEAR__<div><b>You did it!</b><br>You're ready to run the project. Questions go to Jess.</div></div>
+  <div class="done" id="done"><span class="stick" aria-hidden="true"></span><div><b>You did it!</b><br>You're ready to run the project. Questions go to Jess.</div></div>
   <p style="margin-top:14px"><button type="button" class="btn" id="resetChecks">Clear my ticks</button></p>
 </section>
 
 <section id="files">
-  <div class="head"><div><div class="label">Where things live</div><h2>The two repos</h2></div></div>
+  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Where things live</div><h2>The two <span class="k">repos</span></h2></div></div>
   <div class="grid2">
     <div><h3 style="margin-bottom:8px">bear-with-me (the app)</h3>
 <pre class="files"><b>app/</b>        the phone app (index.html, app.js)
@@ -361,11 +405,26 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
     </div>
   </div>
 </section>
+
+<section id="credits">
+  <div class="credits">
+    <span class="label">Bear With Me · Project handoff</span><br>
+    <h2>Production &amp; <span class="k">Sources</span></h2>
+    <dl>
+      <dt>Project</dt><dd>Bear With Me: The Ready Kit and the Ask the Bear app, by Jessica Boyd</dd>
+      <dt>Facts from</dt><dd>The two repos (app main @ 0c12663), <a href="test-report.md">test-report.md</a> (Nov 29, 2026), the build record, and Jess's Dec 1 founder documentary (Nov 1 user testing)</dd>
+      <dt>App visuals</dt><dd>The app's own dashboard symbols and urgency shapes (<code>app/app.js</code>); screenshots from the running app in demo mode, Nov 29, 2026</dd>
+      <dt>Built with</dt><dd>Claude (AI-assisted), from Jess's answers about audience, focus and style: see <a href="overview-process.md">overview-process.md</a></dd>
+      <dt>Brand</dt><dd>Bear With Me design system and Jessica Boyd's Canva scrapbook elements (bear sticker, READY plate, paper and tape)</dd>
+      <dt>Safety</dt><dd>Ask the Bear gives guidance, not a diagnosis.</dd>
+    </dl>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="checker lav"></div>
-  <div class="end"><div class="wrap">__BEAR_LAV__<div><b>Bear With Me</b><br>Life happens. Let's figure it out.</div></div></div>
+  <div class="end"><div class="wrap"><span class="stick" aria-hidden="true"></span><div><b>Bear With Me</b><br>Life happens. <span>Let's figure it out.</span></div></div></div>
   <div class="wrap fine">A companion to the real project, not a replacement for it. Built Nov 29, 2026 from the two repos, the test report and the build record. Every item is labeled by how it was checked.</div>
 </footer>
 
@@ -446,7 +505,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
     {area:"Testing", s:"verified", i:"doc", t:"Getting-started guide followed on a real computer", d:"Jess followed the setup and checks on a Mac: Node v26.13.1, 18/18 tests, and the troubleshooting error. Two steps were fixed as a result.", src:"guide.pdf, Nov 29"},
     {area:"Testing", s:"built", i:"clip", t:"Final usability test kit", d:"16 pages: facilitator guide, scenario cards, answer key and score sheets, with sources.", src:"04-testing/test-kit/, Nov 1–9"},
     {area:"Testing", s:"verified", i:"users", t:"Nov 1 usability sessions: 3 participants", d:"All 15 requested resources were found within the 30-second target, and participants reported feeling more confident. But finding an answer didn\u2019t always mean knowing what to do next: one participant removed the brake fluid cap before finding the oil dipstick, and the bear suggested taking the next exit for a red oil light. That finding led to the Nov 22 safety fixes.", src:"Jess's founder documentary (Dec 1); test kit in 04-testing/test-kit/"},
-    {area:"Testing", s:"next", i:"users", t:"Final usability test (Dec 2)", d:"Jess is running a final test today. Results to be added.", src:"Jess, Dec 2"},
+    {area:"Testing", s:"next", i:"phone", t:"Final self-test (Dec 2)", d:"Jess\u2019s final self-test of the revised app. It's a self-test, not new participants. Results to be added.", src:"Jess, Dec 2"},
     {area:"Testing", s:"next", i:"phone", t:"Redo the four self-tests by hand on the live app", d:"Planned in the Nov 22 build record.", src:"Build record, Nov 22"}
   ];
   var COLS = [["verified","Verified"],["built","Built"],["next","Planned / next"],["unknown","Unknown"]];
