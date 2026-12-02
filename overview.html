@@ -223,10 +223,11 @@ h1,h2,h3{text-transform:none;letter-spacing:-.02em;font-weight:900}
 .pill{font-family:Inter;letter-spacing:.04em}
 nav.jump a{font-family:Inter;letter-spacing:.1em}
 /* Section headings: the documentary's title cards */
-.head{background:var(--b-paper) center/cover;border-radius:28px;padding:24px 26px 26px;position:relative}
-.head h2{display:inline-block;margin:6px 0 4px -10px;padding:16px 34px 20px;font:900 clamp(28px,4vw,42px)/1.05 Inter;letter-spacing:-.025em;
-  background:var(--b-scrap) center/100% 100% no-repeat}
-.head .stick{position:absolute;right:20px;top:18px;width:58px;transform:rotate(-8deg)}
+/* Section headings: same type as the cover, on the page, with a short checker strip */
+.head{position:relative;margin-bottom:22px;display:block}
+.head::before{content:"";display:block;width:144px;height:12px;margin-bottom:16px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surface) 0 50%) 0 0/12px 12px}
+.head h2{margin:8px 0 10px;font:900 clamp(36px,5.2vw,58px)/.98 Inter;letter-spacing:-.035em}
+.head .stick{display:none}
 .tile b,.demo h3,.col>header b,.detail .top h3,.done b,.road .d,.pin,.btn,.demo .stepno,.checklist .num{font-family:Inter}
 .tile b{font-weight:900;letter-spacing:-.03em}
 /* Phone demo framed like a taped photo */
@@ -237,8 +238,12 @@ nav.jump a{font-family:Inter;letter-spacing:.1em}
 .road .d{background:var(--lavender);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800}
 .milestone .label{display:inline-block;background:var(--lavender);color:#fff;border-radius:999px;padding:6px 12px;letter-spacing:.08em}
 /* Production & Sources */
-.credits{background:var(--b-paper) center/cover;border-radius:28px;padding:34px 26px;text-align:center}
-.credits h2{display:inline-block;padding:16px 36px 20px;margin:8px 0 18px;background:var(--b-scrap) center/100% 100% no-repeat}
+.credits{background:var(--lavender);border-radius:28px;padding:44px 26px 34px;text-align:center;position:relative;overflow:hidden}
+.credits::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surface) 0 50%) 0 0/16px 16px}
+.credits .label{color:var(--ink)}
+.credits .k{color:#fff}
+.credits h2{margin:10px 0 20px;font:900 clamp(34px,5vw,52px)/1 Inter;letter-spacing:-.035em}
+.credits a{color:var(--ink)}
 .credits dl{margin:0 auto;max-width:680px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;text-align:left;font-size:15.5px;line-height:1.45}
 .credits dt{font-weight:800}
 .credits dd{margin:0}
@@ -516,7 +521,7 @@ footer .end span{color:#fff}
       var items=STATUS.filter(function(x){return x.s===c[0]&&(area==="all"||x.area===area)}); n+=items.length;
       var col=document.createElement("div"); col.className="col";
       col.innerHTML='<header><b>'+c[1]+'</b><span class="tag '+c[0]+'">'+items.length+'</span></header>'+
-        items.map(function(x){return '<details class="item"><summary><span class="ico">'+ICONS[x.i]+'</span><span><span class="a">'+(x.area==="Kit"?"Physical kit":x.area)+'</span><span class="t">'+esc(x.t)+'</span></span></summary><div class="more">'+esc(x.d)+'<div class="src">Source: '+esc(x.src)+'</div></div></details>'}).join("");
+        (items.length?"":'<p class="small muted" style="padding:6px 8px">Nothing here right now.</p>')+items.map(function(x){return '<details class="item"><summary><span class="ico">'+ICONS[x.i]+'</span><span><span class="a">'+(x.area==="Kit"?"Physical kit":x.area)+'</span><span class="t">'+esc(x.t)+'</span></span></summary><div class="more">'+esc(x.d)+'<div class="src">Source: '+esc(x.src)+'</div></div></details>'}).join("");
       board.appendChild(col);
     });
     count.textContent="Showing "+n+" of "+STATUS.length+" items";
