@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bear With Me · showcase draft (sizzle-reel style, 9:16)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Caveat:wght@700&display=swap">
+<style>
+/* Matches Jess's Dec 1 Canva sizzle reel and documentary title cards:
+   9:16, lavender + checker strip, Inter word-by-word captions, paper title cards with a purple
+   keyword, scrapbook photo frames with tape (from BearWithMe_Canva_Scrapbook_Layers). */
+:root{--lav:#B997F8;--pale:#E0D0FB;--paper:#F5F2FA;--ink:#231930;--purple:#7A5BC4;--orange:#FF7044;--stop:#C42B3C}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#bg,#paper{position:absolute;inset:0}
+#paper{background:url("__EL__/paper_light.jpg") center/cover;opacity:0}
+.abs{position:absolute;opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
+.checker{position:absolute;left:0;width:1080px;height:48px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--paper) 0 50%) 0 0/48px 48px}
+/* instant-photo frame: window 400x704 at (38,38) in a 476x840 PNG, drawn at 1.75x */
+.polaroid{width:833px;height:1470px;left:123px;top:150px}
+.polaroid .win{position:absolute;left:66px;top:66px;width:701px;height:1233px;overflow:hidden;background:#000}
+.polaroid .win img{width:100%;height:100%;object-fit:cover}
+.polaroid .frame{position:absolute;inset:0;width:100%;height:100%}
+.polaroid .hand{position:absolute;left:0;right:0;bottom:58px;text-align:center;font:700 62px/1 Caveat,cursive;color:var(--purple)}
+.tape{position:absolute;width:420px;height:105px;left:50%;top:-40px;margin-left:-210px;transform-origin:0 50%}
+/* phone frame: screen 562x1210 at (29,29) in a 620x1268 PNG, drawn at 1.25x */
+#phone{width:775px;height:1585px;left:152px;top:150px}
+#phone .screen{position:absolute;left:36px;top:36px;width:703px;height:1513px;border-radius:84px;overflow:hidden;background:#F8F4FC}
+#phone .screen img{position:absolute;left:0;top:118px;width:703px;height:auto}
+#phone .frame{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:60px;right:60px;top:1700px;text-align:center}
+.cap span{display:inline-block;background:#fff;border-radius:22px;padding:16px 26px;font:800 60px/1.18 Inter;box-shadow:0 8px 0 rgba(35,25,48,.18)}
+.cap i{font-style:normal;opacity:0}
+.cap i.on{opacity:1}
+.cap i.now{color:var(--purple)}
+.pill{background:var(--lav);color:#fff;border-radius:999px;padding:16px 30px;font:800 34px/1 Inter;letter-spacing:.01em;box-shadow:0 6px 0 rgba(35,25,48,.15)}
+.pill b{font-weight:900;margin-right:12px}
+/* title cards */
+.kick{font:800 30px/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--purple);text-align:center}
+.tc{left:0;width:1080px;top:760px;text-align:center}
+.tc .strip{position:relative;display:inline-block;padding:46px 70px 54px}
+.tc .strip img{position:absolute;inset:0;width:100%;height:100%}
+.tc .t{position:relative;font:900 96px/1.02 Inter;letter-spacing:-.02em}
+.tc .t i{font-style:normal;opacity:0;display:inline-block}
+.tc .t i.k{color:var(--purple)}
+.sticker{filter:drop-shadow(0 10px 8px rgba(35,25,48,.25))}
+.dash{width:300px;height:300px;border-radius:78px;background:#120c19;display:flex;align-items:center;justify-content:center;border:10px solid #fff}
+.dash svg{width:200px;height:200px}
+.chip{display:inline-flex;align-items:center;gap:20px;border-radius:999px;padding:24px 46px 24px 30px;font:900 70px/1 Inter;letter-spacing:.01em;text-transform:uppercase;background:var(--orange);color:var(--ink);border:8px solid #fff}
+.chip svg{width:74px;height:74px}
+.scrap{position:relative;width:860px;height:281px}
+.scrap img{position:absolute;inset:0;width:100%;height:100%}
+.scrap div{position:relative;padding:44px 60px 0}
+.scrap b{display:block;font:900 104px/1 Inter;letter-spacing:-.02em}
+.scrap span{display:block;font:700 40px/1.2 Inter;margin-top:8px}
+.full{left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.full .win{position:absolute;inset:0;overflow:hidden}
+.full img{width:100%;height:100%;object-fit:cover;display:block}
+.full .shade{position:absolute;left:0;right:0;bottom:0;height:700px;background:linear-gradient(transparent,rgba(35,25,48,.55))}
+.credits{font:600 38px/1.5 Inter;text-align:center;width:900px}
+.credits b{display:block;font:900 44px/1.2 Inter;margin:0 0 18px}
+.fine{font:600 28px/1.35 Inter;color:var(--ink);text-align:center}
+.wm{right:24px;top:1862px;font:800 24px/1 Inter;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="paper"></div>
+  <div id="layers"></div>
+  <div id="wm" class="abs wm">Draft · reference for Canva</div>
+</div>
+<script>
+const A = __ASSETS__;
+const SEQ = __SEQ__;
+const EL = "__EL__";
+window.SIZE = { w: 1080, h: 1920 };
+const L = Object.fromEntries(A.lights.map(l => [l.id, l]));
+const shape = (k, fill) => A.shapes[k].replace('fill="currentColor"', `fill="${fill}"`);
+const TAPE = `<img class="tape" src="${EL}/tape_lavender.png" alt="">`;
+
+// ---------- timeline (seconds) ----------
+// bg: "lav" scenes (sizzle reel look) or "paper" title cards (documentary look)
+const BG = [[0,"black"],[4.6,"lav"],[13.2,"paper"],[15.0,"lav"],[23.5,"paper"],[25.3,"lav"],[48.2,"paper"],[50.0,"lav"],[60.0,"paper"]];
+const END = 60;
+const FIN = 64;
+const T = [];          // layers
+const add = l => T.push(l);
+
+// Opener (like the sizzle reel): black screen, the glowing tire-pressure symbol, two questions
+add({id:"op-sym", html:`<div style="color:${L.tpms.glow};width:420px;height:420px">${L.tpms.symbol.replace('<svg ', '<svg width="420" height="420" ')}</div>`, css:"left:330px;top:560px", show:[0.2,4.6], a:"fade", glow:true});
+add({id:"op-q1", html:'<div style="font:800 64px/1.2 Inter;color:#fff;text-align:center;width:1080px">What would you do<br>if this light came on?</div>', css:"left:0;top:1120px", show:[0.9,2.8], a:"up"});
+add({id:"op-q2", html:'<div style="font:800 64px/1.2 Inter;color:#fff;text-align:center;width:1080px">Would you know<br>what to do next?</div>', css:"left:0;top:1120px", show:[2.9,4.6], a:"up"});
+
+// Title cards (documentary style): kicker + words revealing on a torn white strip, keyword purple
+function titleCard(id, t0, t1, words, keys) {
+  add({id:id+"-k", html:'<div class="kick" style="width:1080px">Bear With Me · Showcase</div>', css:"left:0;top:690px", show:[t0+0.05,t1], a:"fade"});
+  const w = words.map((x, i) => `<i data-d="${(i * 0.14).toFixed(2)}" class="${keys.includes(i) ? "k" : ""}">${x}</i>`).join(" ");
+  add({id:id+"-t", html:`<div class="strip"><img src="${EL}/scrap_white.png" alt=""><div class="t">${w}</div></div>`, css:"", cls:"tc", show:[t0,t1], a:"fade", words:true});
+}
+titleCard("tc2", 13.2, 15.0, ["Meet", "the<br>", "Ready", "Kit"], [2, 3]);
+titleCard("tc3", 23.5, 25.3, ["Ask", "the", "Bear"], [2]);
+titleCard("tc4", 48.2, 50.0, ["Ready", "for<br>", "Next", "Time"], [2, 3]);
+
+// Footage full screen, with a lavender pill label (the sizzle reel / documentary look)
+function clip(id, seq, t0, t1, pill) {
+  add({id, html:`<div class="win"><img alt=""></div><div class="shade"></div>`, cls:"full", show:[t0,t1], a:"clip", seq});
+  add({id:id+"-pill", html:`<div class="pill">${pill}</div>`, css:"left:60px;top:110px", show:[t0+0.3,t1], a:"pop", rot:0});
+}
+clip("c-car", "carstart", 4.6, 8.6, "My own car");
+clip("c-tire", "tirelight", 8.6, 13.2, "The dashboard");
+clip("c-glove", "glovebox", 15.0, 19.5, "The glove box");
+clip("c-unzip", "unzip", 19.5, 23.5, "The Ready Kit");
+clip("c-qr", "qrscan", 25.3, 32.8, "The booklet's QR code");
+clip("c-back", "caseback", 50.0, 54.0, "Back in the glove box");
+
+// The app in the phone frame
+add({id:"phone", html:`<div class="screen"><img alt=""></div><img class="frame" src="${EL}/iphone_frame.png" alt="">`, css:"", show:[32.8,48.2], a:"photo", rot:0, seq:"app", phone:true});
+add({id:"app-pill", html:'<div class="pill"><b>REAL APP</b>demo mode, sample answers</div>', css:"left:60px;top:84px", show:[33.1,48.2], a:"pop", rot:0});
+add({id:"app-chip", html:`<div class="chip">${shape("check")}Stop &amp; check</div>`, css:"left:210px;top:1230px", show:[38.8,48.2], a:"pop", rot:-4});
+add({id:"app-arrow", html:`<img src="${EL}/arrow.png" style="width:300px;transform:scaleY(-1) rotate(20deg)">`, css:"left:640px;top:1150px", show:[39.2,48.2], a:"fade"});
+
+// Stickers
+// (tire symbol sticker removed: the footage already shows the real light)
+const _unused = ({id:"s-tpms", html:`<div class="dash sticker" style="color:${L.tpms.glow}">${L.tpms.symbol}</div>`, css:"left:680px;top:1120px", show:[9.6,13.0], a:"pop", rot:8, pulse:true});
+add({id:"s-ready", html:`<img class="sticker" src="${EL}/plate_ready.png" style="width:460px">`, css:"left:560px;top:1250px", show:[20.6,23.5], a:"pop", rot:6});
+
+// Captions, word by word (Canva auto-caption look): [start, end, text]
+const CAPS = [
+  [4.9, 8.5, "You start the car,"],
+  [8.9, 13.1, "and a light comes on."],
+  [15.2, 19.4, "The kit lives in the glove box:"],
+  [19.7, 23.4, "a few essential tools and a little guidebook."],
+  [25.5, 32.7, "Scan the booklet's QR code to open Ask the Bear."],
+  [33.2, 38.6, "Pick the light, snap a photo, or type what's happening."],
+  [38.8, 43.4, "You get a clear label and the next safe step."],
+  [43.6, 48.1, "Then the bear asks one question at a time."],
+  [50.2, 53.9, "Back in the glove box until it's needed."],
+];
+CAPS.forEach(([s, e, txt], k) => add({id:"cap" + k, html:`<span>${txt.split(" ").map(w => `<i>${w}</i>`).join(" ")}</span>`, cls:"cap", show:[s, e], a:"fade", caption:true}));
+
+// End card: lavender, stats on torn scraps with tape, bear sticker, READY plate
+add({id:"e-1", html:`<div class="scrap"><img src="${EL}/scrap_white.png"><div><b>18/18</b><span>safety tests pass</span></div></div>`, css:"left:110px;top:150px", show:[54.0,END], a:"pop", rot:-2});
+add({id:"e-2", html:`<div class="scrap"><img src="${EL}/scrap_white.png"><div><b>23/23</b><span>browser safety checks pass</span></div></div>`, css:"left:110px;top:470px", show:[54.4,END], a:"pop", rot:2});
+add({id:"e-3", html:`<div class="scrap"><img src="${EL}/scrap_white.png"><div><b style="font-size:76px">1 guide</b><span>checked step by step on a real Mac</span></div></div>`, css:"left:110px;top:790px", show:[54.8,END], a:"pop", rot:-1.5});
+add({id:"e-bear", html:`<img class="sticker" src="${EL}/bear_sticker.png" style="width:300px">`, css:"left:80px;top:1150px", show:[55.4,END], a:"pop", rot:-8});
+add({id:"e-ready", html:`<img class="sticker" src="${EL}/plate_ready.png" style="width:560px">`, css:"left:420px;top:1190px", show:[55.7,END], a:"pop", rot:4});
+add({id:"e-line", html:'<div style="font:900 80px/1.05 Inter;letter-spacing:-.02em;text-align:center;width:1080px">A little more ready<br><span style="color:#fff">for the road ahead.</span></div>', css:"left:0;top:1520px", show:[56.2,END], a:"up"});
+add({id:"cr", html:'<div class="credits"><div class="kick" style="margin-bottom:26px">Bear With Me · Showcase</div><b>Production &amp; Sources</b>Original footage and project by Jessica Boyd<br>App: Ask the Bear, recorded live in demo mode<br>Test results: test-report.md, Nov 29, 2026<br>Draft edit and motion graphics: Claude (AI-assisted)<br>Final edit: Canva<br><br><span style="font-size:28px">Ask the Bear gives guidance, not a diagnosis.</span></div>', css:"left:90px;top:640px", show:[60.2,FIN], a:"up"});
+add({id:"e-fine", html:'<div class="fine" style="width:1080px">Ask the Bear gives guidance, not a diagnosis.<br>Tests: test-report.md, Nov 29, 2026.</div>', css:"left:0;top:1760px", show:[56.8,END], a:"fade"});
+
+// ---------- engine ----------
+const layers = document.getElementById("layers");
+for (const l of T) {
+  const d = document.createElement("div"); d.id = l.id; d.className = "abs " + (l.cls || ""); d.style.cssText += (l.css || ""); d.innerHTML = l.html;
+  if (l.phone) d.id = "phone";
+  layers.appendChild(d); l.el = d;
+}
+const ease = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.pow(1 - k, 3);
+const back = k => { k = Math.max(0, Math.min(1, k)); const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+let ONLY = null, NOBG = false, WM = true;
+window.configure = o => { ONLY = o.only || null; NOBG = !!o.transparent; WM = o.watermark !== false; };
+// stand-alone clips for Canva: name -> [start, end, layer ids, transparent?, background]
+window.EXPORTS = {
+  "v01-opener-glowing-light": [0, 4.6, ["op-sym", "op-q1", "op-q2"], false, "black"],
+  "v02-title-card-meet-the-ready-kit": [13.2, 15.0, ["tc2-k", "tc2-t"], false, "paper"],
+  "v03-title-card-ask-the-bear": [23.5, 25.3, ["tc3-k", "tc3-t"], false, "paper"],
+  "v04-title-card-ready-for-next-time": [48.2, 50.0, ["tc4-k", "tc4-t"], false, "paper"],
+  "v05-sticker-ready-plate": [20.6, 23.5, ["s-ready"], true],
+  "v06-label-stop-and-check": [38.8, 43.0, ["app-chip", "app-arrow"], true],
+  "v07-pill-real-app-demo": [33.1, 37.0, ["app-pill"], true],
+  "v08-end-card": [54.0, 60.0, ["e-1", "e-2", "e-3", "e-bear", "e-ready", "e-line", "e-fine"], false, "lav"],
+  "v09-credits": [60.0, 64.0, ["cr"], false, "paper"],
+};
+window.setTime = async t => {
+  let bg = BG[0][1]; for (const [s, c] of BG) if (t >= s) bg = c;
+  if (ONLY) { const ex = Object.values(window.EXPORTS).find(x => x[2] === ONLY); bg = ex && ex[4] || bg; }
+  document.getElementById("bg").style.background = NOBG ? "transparent" : (bg === "lav" ? "var(--lav)" : bg === "black" ? "#000" : "var(--paper)");
+  document.getElementById("paper").style.opacity = NOBG || bg !== "paper" ? 0 : 1;
+  const waits = [];
+  for (const l of T) {
+    const el = l.el;
+    if (ONLY && !ONLY.includes(l.id)) { el.style.opacity = 0; continue; }
+    const [s, e] = l.show;
+    if (t < s || t > e) { el.style.opacity = 0; continue; }
+    const k = (t - s) / 0.5, out = Math.min(1, (e - t) / 0.25);
+    let o = Math.min(ease(k), out), tf = "";
+    const rot = l.rot || 0;
+    if (l.a === "up") tf = `translateY(${(1 - ease(k)) * 60}px)`;
+    if (l.a === "pop") { const b = back((t - s) / 0.5); tf = `scale(${0.5 + 0.5 * b}) rotate(${rot * Math.min(1, b)}deg)`; o = Math.min(Math.min(1, (t - s) / 0.12), out); }
+    if (l.a === "photo") {
+      // pops in with a slight overshoot and settles at a tilt; tape stretches on after it lands
+      const b = back((t - s) / 0.55);
+      tf = `scale(${0.82 + 0.18 * b}) rotate(${rot * Math.min(1, b)}deg)`;
+      o = Math.min(Math.min(1, (t - s) / 0.15), out);
+      const tape = el.querySelector(".tape"); if (tape) tape.style.transform = `rotate(-5deg) scaleX(${ease((t - s - 0.45) / 0.3)})`;
+      const hand = el.querySelector(".hand"); if (hand) hand.style.opacity = ease((t - s - 0.7) / 0.4);
+      const sq = SEQ[l.seq], i = Math.min(sq.n, Math.floor((t - s) * 30) + 1);
+      const img = el.querySelector(".win img, .screen img"), src = sq.dir + "/" + String(i).padStart(4, "0") + ".jpg";
+      if (!img.src.endsWith(src)) { img.src = src; waits.push(img.decode().catch(() => {})); }
+      if (l.seq === "carstart") { img.style.objectPosition = "62% 50%"; }
+    }
+    if (l.a === "clip") {
+      o = Math.min(1, (t - s) / 0.25, out); tf = `scale(${1.06 - 0.06 * Math.min(1, (t - s) / (e - s))})`;
+      const sq = SEQ[l.seq], i = Math.min(sq.n, Math.floor((t - s) * 30) + 1);
+      const img = el.querySelector(".win img"), src = sq.dir + "/" + String(i).padStart(4, "0") + ".jpg";
+      if (!img.src.endsWith(src)) { img.src = src; waits.push(img.decode().catch(() => {})); }
+      if (l.seq === "carstart") img.style.objectPosition = "64% 50%";
+    }
+    if (l.glow) { const g = 0.5 + 0.5 * Math.sin((t - s) * 4); el.firstElementChild.style.filter = `drop-shadow(0 0 ${20 + 30 * g}px rgba(242,183,5,${0.5 + 0.4 * g}))`; }
+    if (l.words) el.querySelectorAll(".t i").forEach(w => { const d = +w.dataset.d, q = ease((t - s - 0.15 - d) / 0.25); w.style.opacity = q; w.style.transform = `translateY(${(1 - q) * 24}px)`; });
+    if (l.caption) {
+      const ws = [...el.querySelectorAll("i")], per = Math.min(0.32, (e - s - 0.6) / ws.length);
+      ws.forEach((w, n) => { const on = t >= s + n * per; w.classList.toggle("on", on); w.classList.toggle("now", on && t < s + (n + 1) * per); });
+      o = Math.min(1, (t - s) / 0.1, out); tf = "";
+    }
+    if (l.pulse) el.firstElementChild.style.boxShadow = `0 0 ${40 + 40 * (0.5 + 0.5 * Math.sin((t - s) * 5))}px 18px rgba(242,183,5,.45)`;
+    el.style.opacity = o; el.style.transform = tf;
+  }
+  // checker strip on lavender scenes (sizzle reel look)
+  let cs = document.getElementById("chk");
+  if (!cs) { cs = document.createElement("div"); cs.id = "chk"; cs.className = "checker"; cs.style.top = "0"; document.getElementById("stage").insertBefore(cs, document.getElementById("layers")); }
+  cs.style.opacity = !NOBG && bg === "lav" ? 1 : 0;
+  document.getElementById("wm").style.opacity = WM ? 0.85 : 0;
+  await Promise.all(waits);
+};
+</script>
+</body>
+</html>

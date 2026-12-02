@@ -16,18 +16,28 @@ A storyboard for Jess to build in **Canva**. Every clip named below is in the Go
 
 ## Format
 
-**16:9, 1920 × 1080**, with the vertical phone clips placed on the lavender background (`BearWithMe_Canva_Scrapbook_Layers/backgrounds`). That matches the booklet's "color-block frames" rule. If you'd rather make a vertical reel (1080 × 1920), the same scenes work.
+**Vertical 9:16, 1080 × 1920**, matching your Dec 1 sizzle reel. Most of your B-roll is vertical, so it fills the frame. The style follows both of your Dec 1 pieces:
+- **From the sizzle reel:** the black opening with the glowing dashboard light and a question; lavender scenes with the checker strip; Inter captions phrase by phrase; the bear sticker and READY plate; the closing "A little more ready for the road ahead".
+- **From the founder documentary:** lavender pills on the footage; title cards on paper (a purple kicker, then words revealing on a torn white strip with the key words in purple); a **Production & Sources** credits card; honest labels such as "demo mode, sample answers".
 
-Brand: lavender `#B997F8`, orange `#FF7044`, ink `#231930`; Roboto Condensed for titles; checker strip at the start and end; **no bear on the "stop" scene**.
+If you'd rather make it 16:9 like the documentary, the same scenes work, and the earlier 16:9 compositor is in `source/video/compose.html`.
 
-## Storyboard (about 60 seconds)
+## Storyboard (64 seconds, as in the draft)
 
-| # | Time | Scene | Clips (Drive) | On-screen text | Motion |
-|---|---|---|---|---|---|
-| 1 | 0–10 s | **The problem:** a light comes on | `B Roll From Car/Turning car on landscape shot.MOV` → `B Roll From Car/Tire light on dashboard.MOV` | "A light comes on." then "Now what?" | Slow push in on the light; the text types on |
-| 2 | 10–25 s | **The kit** is in the glove box | `Opening glove compartment vertical shot.MOV` → `unszipping case in car.MOV` → `contents of case panning over.MOV` → `Opening booklet vertical shot.mov` | "Bear With Me: The Ready Kit" · "Organizer, tools and a pocket booklet" | Title slides in on an orange band with a checker strip; quick cuts |
-| 3 | 25–50 s | **Ask the Bear**, the real workflow | `Scanning QR Code on booklet vertical shot.mov` → `tire light photo scan on app.mov` → `Videos or Animations/App Screen Recording Nov 30.MP4` (the Stop & check screen) | "Scan the booklet's QR code" · "Snap the light" · "STOP & CHECK: the next safe step" | Phone clips in a phone frame on lavender; zoom to the label; a 1–2–3 step-number reveal |
-| 4 | 50–60 s | **The result**, and what's next | `Putting case back in glove compartment vertical shot 2.MOV`, then an end card | "Tested: 18/18 safety checks" · "Guide followed by a first-time user" · "Life happens. Let's figure it out." | End card: bear, tagline, checker finish |
+| Time | Scene | Clip (Drive) | On screen | Look |
+|---|---|---|---|---|
+| 0–4.6 s | **Opening** | none | The glowing tire-pressure light. "What would you do if this light came on?" then "Would you know what to do next?" | Black, like your sizzle reel's opening |
+| 4.6–13.2 s | **1 · The problem** | `B Roll From Car/Turning car on landscape shot.MOV` → `Tire light on dashboard.MOV` | Pills: "My own car", "The dashboard". Captions: "You start the car," "and a light comes on." | Full-screen footage, slow push in |
+| 13.2–15 s | Title card | none | "Meet the **Ready Kit**" | Your documentary title-card style |
+| 15–23.5 s | **2 · The kit** | `Opening glove compartment vertical shot.MOV` → `unszipping case in car.MOV` | Pills: "The glove box", "The Ready Kit". Captions: "The kit lives in the glove box:" "a few essential tools and a little guidebook." | The READY plate pops in |
+| 23.5–25.3 s | Title card | none | "Ask the **Bear**" | |
+| 25.3–48.2 s | **3 · Ask the Bear** | `Scanning QR Code on booklet vertical shot.mov`, then a real recording of the app (demo mode) | Pill: "REAL APP: demo mode, sample answers". Captions: scan the QR → pick the light → a clear label and the next safe step → one question at a time | The phone frame on lavender with the checker strip; STOP & CHECK sticker with an arrow |
+| 48.2–50 s | Title card | none | "Ready for **Next Time**" | |
+| 50–54 s | **4 · The result** | `Putting case back in glove compartment vertical shot 2.MOV` | Pill: "Back in the glove box". Caption: "Back in the glove box until it's needed." | |
+| 54–60 s | End card | none | 18/18 · 23/23 · 1 guide checked on a real Mac; the bear sticker and READY plate; "A little more ready for the road ahead." | Stats on torn paper |
+| 60–64 s | Credits | none | Production & Sources | Like your documentary credits |
+
+**Narration:** the captions are written so you can record them with ElevenLabs as a voice-over, the way you did for the documentary.
 
 **Alternatives if a clip doesn't work:**
 - Scene 1: `Panning from dashboard to case in glove box.MOV`
@@ -52,7 +62,7 @@ Fine to use: your own footage, Canva's built-in elements and music, your brand f
 
 ## A draft to follow
 
-`showcase-draft.mp4` is a 56-second reference draft that follows this storyboard: your real B-roll, a real recording of the app, and the brand animations. It's watermarked "Draft". Use it to see the timing and the look, then rebuild it in Canva with your own music and edits. The animation clips are in `video-clips/`; see `source/video/README.md` for what each one is.
+`showcase-draft.mp4` is a 64-second vertical reference draft that follows this storyboard: your real B-roll, a real recording of the app, and your own Canva scrapbook elements (the READY plate, the bear sticker, torn paper, tape, the paper background, the phone frame). It's watermarked "Draft", and it has no audio: add your ElevenLabs narration and Canva Audio in Canva. The animation clips are in `video-clips/`; see `source/video/README.md` for what each one is.
 
 ## Accuracy checklist before exporting
 

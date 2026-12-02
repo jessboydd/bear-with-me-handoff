@@ -2,7 +2,7 @@
 
 The assignment asks for at least three tools investigated and at least two used. For each tool: its source and version, what was installed or turned on, what it was used for, the evidence, the human correction, and how useful it was.
 
-**Summary:** 7 tools used, 4 investigated without being used. Rows marked **[Jess to fill in]** need details only Jess has.
+**Summary:** 10 tools used across the project (7 in this handoff, plus ChatGPT, ElevenLabs and HyperFrames from Jess's earlier work), and 4 investigated in this session without being used. Rows marked **[Jess to fill in]** need details only Jess has.
 
 ## Used
 
@@ -73,36 +73,41 @@ The assignment asks for at least three tools investigated and at least two used.
   - two Drive clips were over the connector's 10 MB limit, so the app scene uses Claude's own app recording instead.
 - **Usefulness:** good for a timed, on-brand reference. Canva is easier for the final edit, music and fine-tuning.
 
-### 7. Canva **[Jess to fill in]**
+### 7. Canva, with Canva Audio and the GIPHY app
 - **Source and version:** Canva (web). **[Jess: free or Pro plan?]**
-- **Tasks:** **[Jess: the Dec 1 timeline representations, title cards and sizzle reel; planned: the showcase video for Part 3. Which AI features did you use, for example Magic Design, Magic Write, background remover?]**
-- **Evidence:** the Drive folder "Dec 1 Canva Timeline Representations Screenshots"; the Canva share link for the showcase video **[add when made]**
+- **Tasks so far:** Jess edited her Dec 1 founder documentary (Parts 1 and 2) and the 81-second sizzle reel in Canva: auto-captions, date pills, title cards, Canva Audio for music, GIPHY GIFs, and Canva stock images. Her credits say so. Planned: the final showcase video for Part 3, rebuilt from `showcase-draft.mp4`.
+- **How Claude used it (Dec 2, 2026):** through the Canva connector, Claude searched Jess's designs and read the sizzle reel and both documentary parts (their text, captions, credits and first-frame thumbnails) to match their style. The connector can't play the video itself.
+- **Evidence:** the Drive folder "Dec 1 Canva Timeline Representations Screenshots"; the Canva view link for the showcase video **[add when made]**
 - **Human correction:** **[Jess]**
 - **Usefulness:** **[Jess]**
 
-*Possibly also used, if Jess wants to log it:* the Drive folder "ElevenLabs Narrations" suggests ElevenLabs was used for voiceover. **[Jess to confirm and add details.]**
+### 8. Tools Jess used earlier in the project (from her Dec 1 credits)
+These are listed in the "Production & Sources" credits of her founder documentary and sizzle reel. **[Jess: add a line each on what you corrected by hand.]**
+- **ChatGPT:** brainstorming in October, illustrations, and organizing observations from the Nov 22 self-tests.
+- **ElevenLabs:** the AI voice-over (the Drive folder "ElevenLabs Narrations").
+- **HyperFrames:** an earlier motion version of the documentary used the scrapbook layers made for it (`BearWithMe_Canva_Scrapbook_Layers/README.txt`, Nov 29, 2026). It isn't connected to this session's projects; see tool 9.
 
 ## Investigated, not used
 
-### 8. HyperFrames by HeyGen
+### 9. HyperFrames by HeyGen (in this session)
 - **Source:** the HyperFrames connector (MCP) in this Claude session; the local skills at github.com/heygen-com/hyperframes.
 - **What was checked (Dec 2, 2026):** the connector was turned on and answered; `list_projects` returned no projects. Its `compose` and `render_video` tools are disabled when used from Claude Code, which points users to the local skills instead (`npx skills add heygen-com/hyperframes`). It renders HTML-based compositions to MP4.
-- **Why not used:** Jess plans to edit the showcase video in Canva, where her assets already are. HyperFrames stays an option for animated title cards or a diagram reveal.
+- **Why not used here:** Jess is editing the showcase video in Canva, where her assets already are. She had used HyperFrames earlier (tool 8).
 - **Usefulness, as judged:** promising for code-built motion graphics; not needed so far.
 
-### 9. Diagram Design (Cathryn Lavery)
+### 10. Diagram Design (Cathryn Lavery)
 - **Source and version:** github.com/cathrynlavery/diagram-design, commit `8a6398c` (Dec 1, 2026), MIT license. It installs with `npx skills add cathrynlavery/diagram-design` or as a Claude Code plugin.
 - **What was checked:** the README and license. It's a skill that draws 54 kinds of diagram as one HTML and SVG file and can pull a brand's colors and fonts from a website.
 - **Why not used:** the infographic needed the app's own symbols, screenshots and the booklet's QR code, so it was built with a short script (`source/build-infographic.py`) that reads them straight from the app. Nothing was installed.
 - **Usefulness, as judged:** good for quick architecture or flow diagrams; worth trying for a future "how the app works" diagram.
 
-### 10. Paper Reel (Haider Farooq)
+### 11. Paper Reel (Haider Farooq)
 - **Source and version:** github.com/haiderfarooq3/paper-reel, commit `9c5bc57` (Oct 27, 2026), MIT license.
 - **What was checked:** the README, license and `package.json`. It makes 9:16 cut-paper explainer reels timed to a generated voice. It needs **macOS**, Node, ffmpeg, whisper.cpp and the Kokoro voice model.
 - **Why not used:** it can't run in this Linux cloud session. Its look (a box mascot in hats, paper textures) would also clash with the Bear With Me brand and the bear. Nothing was installed.
 - **Usefulness, as judged:** a fun storytelling style, but the wrong fit for this brand.
 
-### 11. Remotion
+### 12. Remotion
 - **Source:** remotion.dev, as suggested by the assignment.
 - **What was checked:** considered for building the showcase video in code.
 - **Why not used:** Jess prefers to edit the video in Canva.
