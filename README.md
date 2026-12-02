@@ -16,10 +16,12 @@ Everything here describes the app at `bear-with-me` main @ `0c12663` (Nov 22, 20
 | 1 · Visualize | Infographic | [`infographic.svg`](infographic.svg) · [`infographic.png`](infographic.png) · how it was made and the sources for each label: [`infographic-process.md`](infographic-process.md) | Draft. Jess to fact-check the ⚠ rows |
 | 1 · Visualize | Interactive HTML overview | [`overview.html`](overview.html): download it and open it in a browser · text version for comparison: [`overview-text.md`](overview-text.md) | Draft. Jess to approve |
 | 2 · Document | Getting-started guide | [`guide.pdf`](guide.pdf) · [`guide.html`](guide.html) (self-contained) | Done. Jess followed it on a Mac on Nov 29, 2026; her fixes to Step 1 (Node.js page) and Step 3 (one command per line) are in. All four validation checks ticked and signed; the signed copy is in the course submission, not in this public repo |
-| 3 · Showcase | 30–90 second video | *to come* | Not started |
+| 3 · Showcase | 30–90 second video | `showcase.mp4` (in the submitted zip) · plan: [`video-plan.md`](video-plan.md) | Planned. Jess is building it in Canva from her Drive footage |
 | 4 · Prove | Test report | [`test-report.md`](test-report.md) | Draft |
 | 4 · Prove | Changelog + update prompt | [`changelog.md`](changelog.md) · [`changelog-update-prompt.md`](changelog-update-prompt.md) | Draft. Every entry cites a commit or PR |
-| All | Tool log, reflection | *to come* | Not started |
+| All | Tool log | [`tool-log.md`](tool-log.md) | Drafted: 6 used, 4 investigated. Jess to fill in the Canva details |
+| All | Reflection | `reflection.md` · notes: [`reflection-notes.md`](reflection-notes.md) | Jess to write |
+| All | Offline index and zip | [`index.html`](index.html) · [`submission-checklist.md`](submission-checklist.md) | Ready |
 
 ## Folders
 

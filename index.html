@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bear With Me · Project Handoff</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{--lavender:#B997F8;--orange:#FF7044;--ink:#231930;--muted:#665D70;--surface:#F8F4FC;--tint:#F0EAF8;--white:#fff;--link:#6B44C2;--info:#2E7D4F;
+  --display:"Roboto Condensed","Arial Narrow",sans-serif;--body:Figtree,Aptos,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:17px/1.55 var(--body)}
+a{color:var(--link);font-weight:700}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0}
+.checker{height:16px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surface) 0 50%) 0 0/16px 16px}
+header{background:var(--orange)}
+header .in{max-width:1000px;margin:0 auto;padding:28px 16px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.kicker{font:800 14px/18px var(--display);letter-spacing:.14em;text-transform:uppercase}
+header h1{font-size:clamp(40px,7vw,72px);line-height:.92;margin:10px 0}
+header p{font-weight:600;max-width:560px;margin:0}
+header svg{width:150px;height:150px;flex:none}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 40px}
+.parts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.part{background:var(--white);border-radius:28px;padding:20px 22px;border-top:8px solid var(--lavender)}
+.part .n{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--orange);font:800 22px/1 var(--display);margin-right:10px;vertical-align:middle}
+.part h2{display:inline;font-size:26px;vertical-align:middle}
+.part .pts{float:right;font:800 14px/44px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.part ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.part li{display:flex;gap:10px;align-items:baseline}
+.part li span{font-size:14.5px;color:var(--muted)}
+.extra{margin-top:14px;background:var(--lavender);border-radius:28px;padding:20px 22px}
+.extra ul{margin:10px 0 0;padding-left:20px}
+.note{background:var(--tint);border-radius:18px;padding:14px 18px;margin-top:14px;font-size:15.5px}
+footer{background:var(--ink);color:var(--surface);padding:20px 16px 26px;text-align:center;font-weight:600}
+@media (max-width:700px){.parts{grid-template-columns:1fr}header .in{flex-direction:column;align-items:flex-start}header svg{width:100px;height:100px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="checker"></div>
+  <div class="in">
+    <div>
+      <div class="kicker">Beyond the Build · Final assignment · Jessica Boyd</div>
+      <h1>Bear With Me: project handoff</h1>
+      <p>Bear With Me: The Ready Kit and its Ask the Bear app, made ready for the next person, a teammate taking over. Start here; every link opens a file in this folder.</p>
+    </div>
+    <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="58" cy="62" r="32" fill="#231930"/><circle cx="182" cy="62" r="32" fill="#231930"/><ellipse cx="120" cy="126" rx="94" ry="80" fill="#231930"/><circle cx="84" cy="116" r="10" fill="#F8F4FC"/><circle cx="156" cy="116" r="10" fill="#F8F4FC"/><ellipse cx="120" cy="158" rx="46" ry="34" fill="#F8F4FC"/><path d="M104 142q16-10 32 0q-3 14-16 16q-13-2-16-16z" fill="#231930"/><path d="M120 158v8M108 170q12 9 24 0" fill="none" stroke="#231930" stroke-width="4.5" stroke-linecap="round"/></svg>
+  </div>
+  <div class="checker"></div>
+</header>
+<main>
+  <div class="parts">
+    <section class="part"><span class="pts">40 pts</span><span class="n">1</span><h2>Visualize it</h2>
+      <ul>
+        <li><a href="infographic.png">Infographic</a><span>· <a href="infographic.svg">editable SVG</a> · <a href="infographic-process.md">how it was made, with a source for every label</a></span></li>
+        <li><a href="overview.html">Interactive HTML overview</a><span>· opens offline; 5 interactions</span></li>
+        <li><a href="overview-text.md">Text version of the overview</a><span>· for the format comparison</span></li>
+      </ul></section>
+    <section class="part"><span class="pts">40 pts</span><span class="n">2</span><h2>Document it</h2>
+      <ul>
+        <li><a href="guide.pdf">Getting-started guide (PDF)</a><span>· also as <a href="guide.html">HTML</a></span></li>
+        <li><a href="guide-signed.pdf">Signed validation copy</a><span>· in the submitted zip only, not on GitHub</span></li>
+        <li><a href="screenshots/">Real app screenshots</a><span>· with callouts in <a href="guide/images/">guide/images</a></span></li>
+      </ul></section>
+    <section class="part"><span class="pts">40 pts</span><span class="n">3</span><h2>Showcase it</h2>
+      <ul>
+        <li><a href="showcase.mp4">Showcase video (MP4)</a><span>· in the submitted zip</span></li>
+        <li><a href="video-plan.md">Video plan and storyboard</a><span>· the clips used and the checks</span></li>
+      </ul></section>
+    <section class="part"><span class="pts">30 pts</span><span class="n">4</span><h2>Prove it</h2>
+      <ul>
+        <li><a href="test-report.md">Test report</a><span>· 2 workflows, before/after, a failure found, a human check</span></li>
+        <li><a href="evidence/">Evidence</a><span>· browser test screenshots, before/after pair</span></li>
+        <li><a href="changelog.md">Changelog</a><span>· <a href="changelog-update-prompt.md">how to update it</a></span></li>
+      </ul></section>
+  </div>
+  <div class="extra">
+    <h3>Across all parts</h3>
+    <ul>
+      <li><a href="tool-log.md">Tool log</a>: 6 tools used, 4 investigated</li>
+      <li><a href="reflection.md">Reflection</a> (200–300 words)</li>
+      <li><a href="source/">Source files</a>: the scripts that made the screenshots, evidence, overview, guide and infographic</li>
+      <li><a href="README.md">README</a>: the same index, as shown on GitHub</li>
+    </ul>
+  </div>
+  <p class="note">The project itself lives in two repos: <b>github.com/jessboydd/bear-with-me</b> (the app) and <b>github.com/jessboydd/Founder-Documentary-Project-V2</b> (the kit). This handoff describes the app at main @ <code>0c12663</code>, checked Nov 29, 2026. All screenshots use dummy data, and no keys or secrets are included.</p>
+</main>
+<footer>Bear With Me · Life happens. Let's figure it out.</footer>
+</body>
+</html>

@@ -20,7 +20,7 @@
 
 ## Workflow 1: First-time setup and the low tire pressure light (demo mode)
 
-This is the main user workflow, and the guide follows it step by step. The agent ran it with `source/walk.cjs`.
+This is the main user workflow, and the guide follows it step by step. The agent ran it with `source/guide-capture.cjs`, which also took the guide's screenshots. Jess then followed the same steps herself on her Mac on Nov 29, 2026 (see *Human check* below).
 
 | # | Step | Expected | Actual | Result | Evidence |
 |---|---|---|---|---|---|
@@ -73,6 +73,41 @@ This covers the app's own safety rules (`app/safety.js`), which work the same wh
 Evidence: `evidence/before-after/cutoff-before.png`, `cutoff-after.png`, `empty-before.png`, `empty-after.png`. The raw server replies are in `evidence/before-after/before-after-results.json`.
 
 **Related checks after the fix:** Workflow 2 (23/23) and the unit tests (18/18) all still pass on `0c12663`.
+
+---
+
+## Failure found: a misleading error message (Nov 29, 2026)
+
+Found while writing the guide, then confirmed by Jess on her own Mac. **It's still open; nothing has been fixed yet.**
+
+| Item | Detail |
+|---|---|
+| Setup | `bear-with-me` main @ `0c12663`, `npm run dev` with **no** `ANTHROPIC_API_KEY` set |
+| Steps | 1. Open `http://localhost:3000/app/` with no `?demo`. 2. Check that the Demo bar is gone. 3. Type "My tire pressure light just came on" and send it. |
+| Expected | A message saying the server isn't set up (the server replies `500 {"error":"server not set up"}`) |
+| Actual | "That didn't go through. Check your signal and try again." The signal is fine, so the message points the user the wrong way. |
+| Result | **Fail** (wording only; no safety rule is affected) |
+| Evidence | `screenshots/09-trouble-no-demo.png` (agent, Nov 29); Jess saw the same message on her Mac and ticked it on the guide's validation page |
+| Where to fix | `app/app.js`, in the error handling after sending a message: treat a 500 with `server not set up` separately from a lost signal |
+| Workaround | Add `?demo` to the address. This is in the guide's troubleshooting section and in `changelog.md` under Known issues. |
+
+---
+
+## Human check: Jess followed the guide (Nov 29, 2026)
+
+Jess followed `guide.pdf` from start to finish on her own Mac (Chrome 158, arm64) and signed its validation page. The signed copy is in the course submission, not in this public repo.
+
+| Check | Her result |
+|---|---|
+| `node -v` | `v26.13.1` |
+| `npm test` | `# pass 18`, `# fail 0` |
+| Part 2 walkthrough and Part 3 situations | Every screen matched its screenshot |
+| Troubleshooting error, on purpose | Seen as described |
+
+Her run found **two problems in the guide**, both fixed the same day:
+
+1. **The Node.js download page had changed.** There was no obvious LTS button, so Step 1 now shows the current site with numbered callouts.
+2. **Two commands typed on one line** gave "cd: too many arguments", so Step 3 now says one command per line and press Enter straight after dragging the folder in. A troubleshooting row was added too.
 
 ---
 

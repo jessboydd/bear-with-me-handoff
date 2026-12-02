@@ -1,0 +1,101 @@
+# Tool log
+
+The assignment asks for at least three tools investigated and at least two used. For each tool: its source and version, what was installed or turned on, what it was used for, the evidence, the human correction, and how useful it was.
+
+**Summary:** 6 tools used, 4 investigated without being used. Rows marked **[Jess to fill in]** need details only Jess has.
+
+## Used
+
+### 1. Claude Code (Anthropic), a coding agent in a cloud session
+- **Source and version:** Claude Code on the web (claude.ai/code). The model was an Anthropic Claude model; the session reports the exact model ID.
+- **Installed or turned on:** nothing to install. The two project repos were added to the session.
+- **Tasks:** read both repos; ran the app and its tests; wrote the test report, changelog, infographic, overview and guide; recreated the reply cut-off bug for the before/after evidence.
+- **Evidence:** every file in this repo. Its history (`git log`) shows each step, with a "Co-Authored-By: Claude" line on each commit.
+- **Human corrections (Jess):**
+  - The audience is a teammate, and the focus is the app.
+  - The guide's setup was too technical: download as a ZIP and show how to open a terminal.
+  - The Node.js page looked different from the guide, so screenshots of the real page were added.
+  - "cd: too many arguments" led to the "one command per line" fix.
+  - The first designs didn't match the brand, and the second round asked for fewer words and more visuals.
+  - The signed guide stays out of the public repo.
+- **Claude's own errors, caught and fixed:**
+  - The overview claimed the handoff included a video that didn't exist yet.
+  - A troubleshooting row said "Not found"; the page actually redirects to the live app.
+  - Annotation rings were in the wrong places on two screenshots.
+  - The infographic's bear vanished into the header.
+  - The infographic said "16 lights", while the booklet says 15 plus the triangle.
+- **Usefulness:** high for building and checking things. Every claim still needed Jess's review: Claude can't see her car, her kit, or what happened in sessions that aren't recorded.
+
+### 2. Playwright with Chromium (browser automation)
+- **Source and version:** Microsoft Playwright 1.63.0, already installed in the cloud session; Node.js v22.23.5.
+- **Installed or turned on:** nothing; the session already had it.
+- **Tasks:**
+  - operated the real app in a phone-sized browser, iPhone 13 size (assignment: "use an AI agent to operate the running app");
+  - took all of the guide's screenshots;
+  - ran the app's own `tests/app-flow.cjs` (23/23);
+  - recreated the before/after for the reply fix;
+  - tested every interaction on the overview;
+  - printed the guide to PDF;
+  - took screenshots of nodejs.org as a Windows and a Mac computer.
+- **Evidence:** `screenshots/`, `evidence/`, `source/guide-capture.cjs`, `source/node-capture.cjs`, `source/before-after.mjs`
+- **Human correction:** automation passed every step, but Jess's real run still found two problems: the changed Node.js page and the one-line command mix-up. Automated checks can't replace a person following the steps.
+- **Usefulness:** high. Real screenshots on demand, repeatable checks, and evidence that isn't a mockup.
+
+### 3. Git and GitHub
+- **Source and version:** git 2.43.0 and github.com. The `gh` command-line tool was in the session, but its login token was invalid.
+- **Installed or turned on:** Jess created the `bear-with-me-handoff` repo on github.com herself, because the session couldn't. She then approved write access for the session.
+- **Tasks:** read the full history of both project repos for the changelog; saved every change to this repo; kept the redesign on a `restyle-preview` branch until Jess approved it.
+- **Evidence:** [`changelog.md`](changelog.md), with 54 commit references, all checked to exist; this repo's history.
+- **Human correction:** Jess chose to keep the work in its own repo instead of in the app's repo, and to keep her signed PDF out of it.
+- **Usefulness:** high. A changelog built from Git can be checked line by line.
+
+### 4. Python Pillow and Poppler (image and PDF tools)
+- **Source and version:** Pillow 13.0.0 and poppler-utils `pdftoppm` 24.02.0, both already in the session.
+- **Tasks:** drew the numbered orange callouts on screenshots (`source/annotate.py`); made review images of PDF pages to check the layout before sharing.
+- **Human correction:** three callouts were in the wrong places on the first pass (the Car section instead of Tire pressure, a label ring that took in the Demo tag, and an error message off-screen). They were caught in review and fixed.
+- **Usefulness:** medium. Small tools, but they turned plain screenshots into annotated instructions.
+
+### 5. Google Drive connector
+- **Source:** the Google Drive connector in Claude, connected to Jess's account.
+- **Tasks:** found the documentary footage, B-roll, title cards and Canva assets for planning the showcase video ([`video-plan.md`](video-plan.md)), without downloading the large files.
+- **Usefulness:** high for planning. It turned "the footage is in the Drive folder" into a shot list with real file names.
+
+### 6. Canva **[Jess to fill in]**
+- **Source and version:** Canva (web). **[Jess: free or Pro plan?]**
+- **Tasks:** **[Jess: the Dec 1 timeline representations, title cards and sizzle reel; planned: the showcase video for Part 3. Which AI features did you use, for example Magic Design, Magic Write, background remover?]**
+- **Evidence:** the Drive folder "Dec 1 Canva Timeline Representations Screenshots"; the Canva share link for the showcase video **[add when made]**
+- **Human correction:** **[Jess]**
+- **Usefulness:** **[Jess]**
+
+*Possibly also used, if Jess wants to log it:* the Drive folder "ElevenLabs Narrations" suggests ElevenLabs was used for voiceover. **[Jess to confirm and add details.]**
+
+## Investigated, not used
+
+### 7. HyperFrames by HeyGen
+- **Source:** the HyperFrames connector (MCP) in this Claude session; the local skills at github.com/heygen-com/hyperframes.
+- **What was checked (Dec 2, 2026):** the connector was turned on and answered; `list_projects` returned no projects. Its `compose` and `render_video` tools are disabled when used from Claude Code, which points users to the local skills instead (`npx skills add heygen-com/hyperframes`). It renders HTML-based compositions to MP4.
+- **Why not used:** Jess plans to edit the showcase video in Canva, where her assets already are. HyperFrames stays an option for animated title cards or a diagram reveal.
+- **Usefulness, as judged:** promising for code-built motion graphics; not needed so far.
+
+### 8. Diagram Design (Cathryn Lavery)
+- **Source and version:** github.com/cathrynlavery/diagram-design, commit `8a6398c` (Dec 1, 2026), MIT license. It installs with `npx skills add cathrynlavery/diagram-design` or as a Claude Code plugin.
+- **What was checked:** the README and license. It's a skill that draws 54 kinds of diagram as one HTML and SVG file and can pull a brand's colors and fonts from a website.
+- **Why not used:** the infographic needed the app's own symbols, screenshots and the booklet's QR code, so it was built with a short script (`source/build-infographic.py`) that reads them straight from the app. Nothing was installed.
+- **Usefulness, as judged:** good for quick architecture or flow diagrams; worth trying for a future "how the app works" diagram.
+
+### 9. Paper Reel (Haider Farooq)
+- **Source and version:** github.com/haiderfarooq3/paper-reel, commit `9c5bc57` (Oct 27, 2026), MIT license.
+- **What was checked:** the README, license and `package.json`. It makes 9:16 cut-paper explainer reels timed to a generated voice. It needs **macOS**, Node, ffmpeg, whisper.cpp and the Kokoro voice model.
+- **Why not used:** it can't run in this Linux cloud session. Its look (a box mascot in hats, paper textures) would also clash with the Bear With Me brand and the bear. Nothing was installed.
+- **Usefulness, as judged:** a fun storytelling style, but the wrong fit for this brand.
+
+### 10. Remotion
+- **Source:** remotion.dev, as suggested by the assignment.
+- **What was checked:** considered for building the showcase video in code.
+- **Why not used:** Jess prefers to edit the video in Canva.
+
+## Safety notes
+- Before anything was used, the repos and READMEs were read and their licenses checked (all MIT). Nothing from Diagram Design or Paper Reel was installed or run.
+- No API key was ever pasted into a chat or a file. The before/after test used a fake key and a stubbed AI.
+- All screenshots use dummy data: a 2017 Toyota RAV4, the roadside number 555-0100.
+- Jess's signed guide is kept out of this public repo.
