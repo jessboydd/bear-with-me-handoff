@@ -196,7 +196,7 @@ for k, s in enumerate(ok):
     o.append(f'<circle cx="1158" cy="{yy - 6}" r="15" fill="{INFO}"/><path d="M1151 {yy - 6}l5 5l9 -10" fill="none" stroke="{WHITE}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
     o.append(text(1184, yy, s, 19, 700))
 o.append(text(1144, PY + 262, "NOT VERIFIED YET", 16, 800, INK, cls="d", ls="1.5"))
-no = ["Live AI answer quality", "Usability session results", "Finished organizer"]
+no = ["Live AI answer quality", "Usability session results", "Owner's manual upload"]
 for k, s in enumerate(no):
     yy = PY + 298 + k * 36
     o.append(f'<circle cx="1158" cy="{yy - 6}" r="13" fill="none" stroke="{INK}" stroke-width="3" stroke-dasharray="4 4"/>')

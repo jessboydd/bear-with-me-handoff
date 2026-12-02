@@ -8,11 +8,13 @@
 
 **Built but not re-checked for this handoff:** the live app on Vercel with a tester code; the owner's manual upload (Nov 9); the installable phone app that works offline (Oct 31); the 20-page, 4 × 5 in pocket booklet, a home-printed proof with the sides glued together; the design system; and the final 16-page usability test kit.
 
-**Unknown, so ask Jess:** whether the physical organizer has been built (only its layouts are recorded) and whether its pocket fits the 4 × 5 booklet; and the results of the usability sessions (participants were recruited, but no results are in either repo).
+**The organizer is built:** a cut-up Target up & up case, re-covered in lavender fabric from Target, with black elastic mesh to hold the tools. Jess's Nov 29 B-roll shows it in the glove box holding the booklet and tools.
+
+**Unknown, so ask Jess:** the results of the usability sessions (participants were recruited, but no results are in either repo).
 
 **Limitations.** The bear can be wrong. It identifies lights and suggests next steps, but it doesn't diagnose. Its light facts come from one car's manual (a 2017 RAV4), kept generic. The Nov 29 checks used demo mode, scripted replies and a stubbed AI, not the live AI. On Nov 22, 20 of 70 live replies ran a little over the word limit. The Claude artifact version is behind the live app. With no API key set, the app's error says "Check your signal", which is misleading. Real phones, the manual upload, the installed app and offline use weren't tested here.
 
-**Next steps:** fix the misleading error message; trim over-long replies; rebuild the Claude artifact version; redo the four Nov 22 self-tests by hand on the live app; collect the usability session results; confirm the organizer's status; choose the final logo; and order a print-shop proof with bleed.
+**Next steps:** fix the misleading error message; trim over-long replies; rebuild the Claude artifact version; redo the four Nov 22 self-tests by hand on the live app; collect the usability session results; try the kit in other cars' glove boxes; choose the final logo; and order a print-shop proof with bleed.
 
 **Where things are:** the app's code is in `jessboydd/bear-with-me`, and the kit's design, booklet, test kit and build record are in `jessboydd/Founder-Documentary-Project-V2`. To run the app locally, follow `guide.pdf`. The full history is in `changelog.md`.
 

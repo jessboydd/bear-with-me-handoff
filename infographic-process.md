@@ -56,4 +56,4 @@ Jess's feedback on version 1: it should "look more accurate to the Bear With Me 
 | "A label only drops when the bear agrees." | App `README.md`; `tests/safety.test.mjs` | ✓ |
 | 18/18 unit tests; 23/23 safety checks; cut-off reply fix proven | `test-report.md`, Nov 29 | ✓ |
 | Guide followed on a Mac | Jess's validation, Nov 29 | ✓ |
-| Not verified yet: live AI answer quality, usability session results, finished organizer | `test-report.md` → Limitations | ⚠ If the usability sessions have happened, or the organizer is built, this changes |
+| Not verified yet: live AI answer quality, usability session results, owner's manual upload | `test-report.md` → Limitations | ⚠ If the usability session results should count as verified, this changes. (The organizer was removed from this list on Dec 2: Jess confirmed it's built, a cut-up Target up & up case re-covered in lavender fabric with black elastic mesh, and the Nov 29 B-roll shows it in use.) |

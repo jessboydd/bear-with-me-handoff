@@ -318,7 +318,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
     </ul></div>
     <div class="card"><h3>About the kit and testing</h3><ul class="limits">
       <li><span>The booklet is a <b>home-printed proof</b> with the sides glued together.</span></li>
-      <li><span>The organizer's build, and whether it fits the 4 × 5 booklet, aren't recorded.</span></li>
+      <li><span>The organizer is a <b>hand-built prototype</b> (a cut-up store-bought case), not a production design.</span></li>
       <li><span>Participants were recruited, but <b>no usability results</b> are in either repo.</span></li>
       <li><span>Not tested here: real phones, manual upload, the installed app, offline use.</span></li>
     </ul></div>
@@ -439,7 +439,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
     {area:"Kit", s:"verified", i:"qr", t:"QR code opens the live app", d:"On p. 18 and the back cover. Scanned from the print file at 300 dpi.", src:"Build record, Nov 1"},
     {area:"Kit", s:"built", i:"book", t:"20-page pocket booklet, 4 × 5 in", d:"Lights pp. 4–11, My car's numbers p. 2. Print proof v3, home-printed with the sides glued together.", src:"03-design/guidebook/, build record Nov 1–8"},
     {area:"Kit", s:"built", i:"palette", t:"Design system", d:"Lavender, orange and ink colors; Roboto Condensed and Figtree fonts; status colors used only for urgency.", src:"03-design/branding/design-system/"},
-    {area:"Kit", s:"unknown", i:"bag", t:"Physical organizer", d:"Layouts are designed (zip-around clamshell). Whether it's built, and whether its pocket fits the 4 × 5 booklet, isn't recorded.", src:"Build record Oct 13, Oct 24"},
+    {area:"Kit", s:"verified", i:"bag", t:"Physical organizer, built", d:"A cut-up Target up & up case, re-covered in lavender fabric from Target, with black elastic mesh to hold the tools. It fits the glove box and holds the booklet and tools.", src:"Jess, Dec 2; B-roll footage Nov 29; documentary (\u201cOct 31 Case construction\u201d)"},
     {area:"Kit", s:"next", i:"bear", t:"Choose the final logo", d:"Kit Bear, Wheel Bear and the B-Ears monogram are all concepts. The plan is to show them to 5+ people.", src:"logo-and-mascot.md"},
     {area:"Kit", s:"next", i:"print", t:"Print-shop proof with bleed", d:"Fixes the front and back misalignment from home printing.", src:"Build record, Nov 8"},
     {area:"Testing", s:"verified", i:"check", t:"Four self-tests found and fixed", d:"Red oil light, low tire pressure, high beams, blurry photo. All four findings were fixed and rerun live.", src:"Build record, Nov 22"},
@@ -492,7 +492,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
   var HISTORY = [
     {d:"Oct 13", p:"Idea", t:"Brand, concepts, first prototype", i:["Design system draft and three bear logo concepts","Concept screens for the organizer, booklet and app","First Ask the Bear chat prototype, inside Claude"]},
     {d:"Oct 24–25", p:"Book", t:"Booklet and the standalone app", i:["Pocket booklet planned, then grown to 20 pages for readability","Standalone app with demo mode and the private server piece","The booklet's lights and My car's numbers in the app; Call button"]},
-    {d:"Oct 30–31", p:"Check", t:"Checked against a real manual; installable", i:["Lights matched to the 2017 RAV4 owner's manual","Installable phone app; the bear keeps seeing the photo on follow-ups","Tester code asked for on open; the first message is never lost"]},
+    {d:"Oct 30–31", p:"Check", t:"Checked against a real manual; installable", i:["Lights matched to the 2017 RAV4 owner's manual","Organizer built from a cut-up Target case (documentary: Oct 31)","Installable phone app; the bear keeps seeing the photo on follow-ups","Tester code asked for on open; the first message is never lost"]},
     {d:"Nov 1–9", p:"QR", t:"QR to the live app, manual upload, test kit", i:["Booklet QR opens the live app directly","Owner's manual upload fills in My car's numbers","Final 16-page usability test kit, with sources"]},
     {d:"Nov 22", p:"Safe", t:"Self-tests, safety fixes, live retests", i:["New Stop & check level; Stop safely now replaces Stop soon","The app's own emergency check, with a 911 line","Fixed replies getting cut off; scenario tests on both versions"]},
     {d:"Nov 29", p:"Hand", t:"This handoff", i:["Test report, screenshots, before/after evidence","Infographic, this overview and the changelog","Getting-started guide, followed by Jess on a Mac and corrected","Still to come: the showcase video, tool log and reflection"]}
@@ -520,7 +520,7 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
     "Redo the four Nov 22 self-tests by hand on the live app.",
     "Rebuild and republish the Claude version of Ask the Bear.",
     "Collect the usability session results into 04-testing/.",
-    "Confirm the organizer's status and that the booklet fits its pocket."
+    "Try the kit in your own car: does the case fit your glove box?"
   ];
   var KEY="bwm-handoff-checklist-v1", saved={}, canStore=true;
   try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){canStore=false}

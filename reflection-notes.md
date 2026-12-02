@@ -45,7 +45,6 @@ Compare `overview-text.md` with `overview.html`. Try finding these three things 
 **Still unverified:**
 - the live AI's answer quality;
 - the usability session results;
-- whether the organizer is finished and fits the booklet;
 - the misleading "Check your signal" error is still open.
 
 ## 6. Which workflow will you keep using, and why? (~30 words)
