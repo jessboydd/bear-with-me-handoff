@@ -41,6 +41,10 @@ The assignment says: *before generating a dashboard, have AI ask who will use it
 - Whether the Claude artifact version has been rebuilt
 - Whether to keep "designed mainly for women…" as the audience wording
 - ~~Any changes to the first-week checklist~~ Dec 4: Jess added four tasks from her Nov 12 meeting and Nov 22 journal (testing the manual upload with a full manual, other AI models, shorter prompts, better links to each car's info)
+## Version 4.1: the app's fonts (Dec 4, 2026)
+
+Jess: "Can you match the font that was used for the app to the infographic, guide, html site and whatever else." Headings, labels and numbers changed from Inter to the app's Roboto Condensed (from `app/index.html`); body text was already the app's Figtree. The guide's handwritten Caveat captions also became Roboto Condensed. `index.html` already used both app fonts. The guide is still 19 pages, with the validation form on page 18.
+
 ## Version 4: the real app on the page, and the Nov 12 pivot (Dec 4, 2026)
 
 Jess asked: "Could we put the interactive demo mode screen on the html site for someone to click on, on a phone?" She chose to replace the 5-screenshot tap-through with the real app. `source/build-app-demo.mjs` joins the app's `lights.js`, `safety.js` and `app.js` (main @ 0c12663) into `source/app-demo.html`, always in demo mode, and the overview shows it in a phone frame. It works offline, and nothing typed is sent anywhere. Jess also asked to note that on Nov 12 her instructor recommended focusing on the app, which is why the booklet and app don't always match (from her Nov 22 project journal). That's now near the top, on the history road and in the changelog.

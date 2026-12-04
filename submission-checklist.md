@@ -4,16 +4,16 @@ The assignment's 12 final checks, with where each one is met. Tick them off befo
 
 | ✓ | Assignment check | Where | Status |
 |---|---|---|---|
-| ☐ | Infographic exported; labels fact-checked | `infographic.png`, `infographic.svg`, `infographic-process.md` | Built. **Jess:** confirm the 3 rows marked ⚠ |
-| ☐ | Self-contained HTML overview opens locally; two interactions work | `overview.html` (5 interactions, all tested) | Built. **Jess:** open it from the unzipped folder and click through |
+| ☐ | Infographic exported; labels fact-checked | `infographic.png`, `infographic.svg`, `infographic-process.md` | Built (app fonts, Dec 4 results). **Jess:** confirm the 1 row marked ⚠ (the model name on Vercel) |
+| ☐ | Self-contained HTML overview opens locally; two interactions work | `overview.html` (5 interactions incl. the real app in demo mode, all tested Dec 4) | Built. **Jess:** open it from the unzipped folder and click through, on your phone too |
 | ☐ | Text and visual/interactive versions kept and compared | `overview-text.md` vs `overview.html`; the comparison goes in `reflection.md` | Text version done; **comparison to write** |
-| ☐ | Guide with one end-to-end workflow, troubleshooting, personally checked | `guide.pdf`; your signed copy | Done. Re-sign if the guide changes again |
+| ☐ | Guide with one end-to-end workflow, troubleshooting, personally checked | `guide.pdf`; your signed copy | Done. Fonts changed Dec 4 (no wording or steps changed; still 19 pages, form on p. 18). **Jess:** sign the current page 18 for `guide-signed.pdf` |
 | ☐ | At least five real screenshots, explained or annotated | 9 app screenshots in `guide.pdf` | Done |
 | ☐ | 30–90 second MP4, three scenes, motion, real footage | `showcase.mp4`; see `video-plan.md` | **To make in Canva** |
 | ☐ | Two documented workflows with real visual evidence, AI-operated | `test-report.md`, `screenshots/`, `evidence/` | Done |
 | ☐ | Before/after pair clearly documented | `test-report.md`, `evidence/before-after/` | Done (labeled as recreated afterwards) |
 | ☐ | Changelog from real history, plus a repeatable update prompt | `changelog.md`, `changelog-update-prompt.md` | Done |
-| ☐ | Tool log: at least 3 investigated, at least 2 used | `tool-log.md` | Drafted. **Jess:** fill in the Canva (and ElevenLabs) rows |
+| ☐ | Tool log: at least 3 investigated, at least 2 used | `tool-log.md` | Drafted. **Jess:** fill in the Canva rows (plan, what you corrected, usefulness, video link) and the one-line corrections for ChatGPT/ElevenLabs/HyperFrames |
 | ☐ | 200–300 word reflection | `reflection.md`; notes in `reflection-notes.md` | **To write** |
 | ☐ | One link, an index, working relative paths, no secrets | `index.html`, `README.md`, GitHub repo | Ready. Build the zip below |
 

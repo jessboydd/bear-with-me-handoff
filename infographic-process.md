@@ -32,7 +32,7 @@ Jess asked whether the PDF, HTML and infographic could look more like her Dec 1 
 
 What changed:
 - The header is now the sizzle reel's lavender end card, with Jess's bear sticker and READY plate (from her scrapbook layers in `source/brand/`).
-- Titles are in Inter, title case, like her videos.
+- Titles are in Inter, title case, like her videos. *(Changed Dec 4: see Version 3.2.)*
 - The background is her paper texture.
 - The stop cards are taped and slightly tilted, like her scrapbook photos.
 - Section labels are in the documentary's purple.
@@ -43,6 +43,8 @@ The road, the app's real symbols and screenshots, and the QR code stay.
 **Version 3.1 (same day):** Jess felt the paper and torn-strip scrapbook pieces looked out of place on the overview, and asked for the guide and infographic to match the overview's cleaner headings. The infographic dropped the paper background, the tape and the tilt. The stop cards are now clean white cards on the page color, and each section label has a short checker strip above it, like the overview and guide. The lavender header, the sticker, the READY plate and Inter stay.
 
 
+
+**Version 3.2 (Dec 4):** Jess asked to match the app's fonts everywhere. Titles and labels changed from Inter to the app's **Roboto Condensed**, and body text stays in the app's **Figtree**. The overview and guide changed the same way.
 
 **Version 1, after the first draft:** the lavender bear disappeared into the lavender header (swapped for the app's dark bear); the "scan" label was cut off (moved); a booklet line ran to the edge (shortened).
 

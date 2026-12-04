@@ -94,8 +94,8 @@ W, H = 1600, 1240
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">',
      '<title id="t">Bear With Me: the driver\'s road through the Ready Kit and Ask the Bear</title>',
      '<desc id="d">A driver sees a dashboard light, checks the pocket booklet, scans its QR code, snaps or types in the Ask the Bear app, and gets an urgency label with the next safe step. Below: how the app works under the hood, the five urgency labels with example symbols, and what was checked on Nov 29, 2026.</desc>',
-     '<defs><style>@import url(\'https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&amp;family=Figtree:wght@400;600;700&amp;display=swap\');'
-     '.d{font-family:Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}'
+     '<defs><style>@import url(\'https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700;800;900&amp;family=Figtree:wght@400;600;700&amp;display=swap\');'
+     '.d{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:0}'
      '.b{font-family:Figtree,Aptos,"Segoe UI",Arial,sans-serif}'
      '.m{font-family:ui-monospace,Menlo,Consolas,monospace}</style>'
      '<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#231930" flood-opacity=".16"/></filter></defs>',
