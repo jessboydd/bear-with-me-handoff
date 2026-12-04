@@ -11,6 +11,19 @@ Last updated: Nov 29, 2026, covering app history up to `0c12663` and kit history
 
 ---
 
+## Dec 4, 2026: Final self-test on the live app
+
+*Testing only; no app code changed.*
+
+### Added
+- Jess's final self-test: 10 trials across 8 scenarios on the live app; 9 of 10 passed all six criteria, 59 of 60 checks (98.3%), no safety failures. *Source: Jess's Dec 4 Final App Testing page; summarized in `test-report.md`.*
+
+### Known issues
+- For a borrowed car, the bear didn't suggest checking which car it is (Trial 8).
+- Some longer titles get cut off; some wording to improve; a clearer reminder to park before using the app is wanted.
+
+---
+
 ## Unreleased: Nov 29, 2026 (handoff)
 
 ### Added

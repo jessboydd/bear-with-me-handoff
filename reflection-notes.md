@@ -44,7 +44,8 @@ Compare `overview-text.md` with `overview.html`. Try finding these three things 
 
 **Still unverified:**
 - the live AI's answer quality;
-- the usability session results;
+- how new people would use the revised app (the Dec 4 test was a self-test);
+- real driving situations, and the owner's manual upload;
 - the misleading "Check your signal" error is still open.
 
 ## 6. Which workflow will you keep using, and why? (~30 words)

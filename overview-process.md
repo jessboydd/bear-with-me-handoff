@@ -41,7 +41,7 @@ The assignment says: *before generating a dashboard, have AI ask who will use it
 - Whether the Claude artifact version has been rebuilt
 - Whether to keep "designed mainly for women…" as the audience wording
 - Any changes to the first-week checklist
-- The results of the Dec 2 final self-test
+- ~~The results of the final self-test~~ Added Dec 4 from Jess's Notion page "December 4: Final App Testing" (the test ran on Dec 4, not Dec 2 as first labeled)
 
 ## Checks
 

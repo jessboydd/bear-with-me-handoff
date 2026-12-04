@@ -143,7 +143,7 @@ section{padding:44px 0;scroll-margin-top:44px}
 
 /* Road timeline */
 .road{position:relative;background:var(--ink);border-radius:28px;padding:30px 20px 24px;overflow-x:auto}
-.road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:8px;position:relative;min-width:780px}
+.road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:8px;position:relative;min-width:860px}
 .road ol::before{content:"";position:absolute;left:0;right:0;top:27px;border-top:4px dashed var(--soon)}
 .road li{position:relative;text-align:center}
 .road button{background:none;border:0;color:var(--surface);display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0}
@@ -266,7 +266,7 @@ footer .end span{color:#fff}
       <p class="tagline">A little more ready for the road ahead.</p>
       <div class="meta">
         <span class="pill">For: a teammate taking over</span>
-        <span class="pill">Status as of Dec 2, 2026</span>
+        <span class="pill">Status as of Dec 4, 2026</span>
         <span class="pill">App: main @ 0c12663</span>
       </div>
     </div>
@@ -360,7 +360,7 @@ footer .end span{color:#fff}
     <div class="card"><h3>About the app</h3><ul class="limits">
       <li><span>The bear can be wrong. It <b>doesn't diagnose</b> and never says the car is safe.</span></li>
       <li><span>Light facts come from <b>one car's manual</b> (2017 RAV4), kept generic.</span></li>
-      <li><span>The Nov 29 checks used demo mode and scripted replies, <b>not the live AI</b>.</span></li>
+      <li><span>The live AI was checked only in <b>Jess's own simulated trials</b> (Nov 22 and Dec 4), not real emergencies or new users.</span></li>
       <li><span>20 of 70 live replies ran a little long (Nov 22).</span></li>
       <li><span>The Claude version is <b>behind</b> the live app.</span></li>
       <li><span>With no API key, the error wrongly says "Check your signal".</span></li>
@@ -510,8 +510,9 @@ footer .end span{color:#fff}
     {area:"Testing", s:"verified", i:"doc", t:"Getting-started guide followed on a real computer", d:"Jess followed the setup and checks on a Mac: Node v26.13.1, 18/18 tests, and the troubleshooting error. Two steps were fixed as a result.", src:"guide.pdf, Nov 29"},
     {area:"Testing", s:"built", i:"clip", t:"Final usability test kit", d:"16 pages: facilitator guide, scenario cards, answer key and score sheets, with sources.", src:"04-testing/test-kit/, Nov 1–9"},
     {area:"Testing", s:"verified", i:"users", t:"Nov 1 usability sessions: 3 participants", d:"All 15 requested resources were found within the 30-second target, and participants reported feeling more confident. But finding an answer didn\u2019t always mean knowing what to do next: one participant removed the brake fluid cap before finding the oil dipstick, and the bear suggested taking the next exit for a red oil light. That finding led to the Nov 22 safety fixes.", src:"Jess's founder documentary (Dec 1); test kit in 04-testing/test-kit/"},
-    {area:"Testing", s:"next", i:"phone", t:"Final self-test (Dec 2)", d:"Jess\u2019s final self-test of the revised app. It's a self-test, not new participants. Results to be added.", src:"Jess, Dec 2"},
-    {area:"Testing", s:"next", i:"phone", t:"Redo the four self-tests by hand on the live app", d:"Planned in the Nov 22 build record.", src:"Build record, Nov 22"}
+    {area:"Testing", s:"verified", i:"phone", t:"Final self-test on the live app (Dec 4)", d:"10 trials across 8 scenarios on the live app, on Jess's iPhone; 4 scenarios repeated from Nov 22, and the oil-pressure and tire-pressure scenarios run twice. 9 of 10 trials passed all six criteria; 59 of 60 checks passed (98.3%); no safety failures. The red oil light got \u201cpull over safely\u201d both times; a blurry photo and a vague description got \u201cI can\u2019t tell\u201d instead of a guess. The one miss: for a borrowed car, it didn\u2019t suggest checking which car it is. A self-test, not new participants; simulated, not real emergencies.", src:"Jess\u2019s Dec 4 Final App Testing page and workbook; screenshots in evidence/dec4-final-test/"},
+    {area:"App", s:"next", i:"wrench", t:"Small fixes from the Dec 4 test", d:"Long titles that get cut off, some wording, a clearer reminder to park before using the app, and asking which car it is when it\u2019s borrowed.", src:"Jess\u2019s Dec 4 Final App Testing page"},
+    {area:"Testing", s:"next", i:"users", t:"Test the revised app with new people", d:"Bring Nov 1 participants back; test more lights, vehicle-specific questions and the owner\u2019s manual upload.", src:"Jess\u2019s Dec 4 Final App Testing page"}
   ];
   var COLS = [["verified","Verified"],["built","Built"],["next","Planned / next"],["unknown","Unknown"]];
   var area="all", board=document.getElementById("board"), count=document.getElementById("count");
@@ -560,7 +561,8 @@ footer .end span{color:#fff}
     {d:"Oct 30–31", p:"Check", t:"Checked against a real manual; installable", i:["Lights matched to the 2017 RAV4 owner's manual","Organizer built from a cut-up Target case (documentary: Oct 31)","Installable phone app; the bear keeps seeing the photo on follow-ups","Tester code asked for on open; the first message is never lost"]},
     {d:"Nov 1–9", p:"QR", t:"QR to the live app, manual upload, test kit", i:["Booklet QR opens the live app directly","Nov 1: first usability sessions with 3 participants; all 15 resources found within 30 seconds","Owner's manual upload fills in My car's numbers","Final 16-page usability test kit, with sources"]},
     {d:"Nov 22", p:"Safe", t:"Self-tests, safety fixes, live retests", i:["New Stop & check level; Stop safely now replaces Stop soon","The app's own emergency check, with a 911 line","Fixed replies getting cut off; scenario tests on both versions"]},
-    {d:"Nov 29", p:"Hand", t:"This handoff", i:["Test report, screenshots, before/after evidence","Infographic, this overview and the changelog","Getting-started guide, followed by Jess on a Mac and corrected","Still to come: the showcase video, tool log and reflection"]}
+    {d:"Nov 29", p:"Hand", t:"This handoff", i:["Test report, screenshots, before/after evidence","Infographic, this overview and the changelog","Getting-started guide, followed by Jess on a Mac and corrected","Still to come: the showcase video, tool log and reflection"]},
+    {d:"Dec 4", p:"Test", t:"Final self-test on the live app", i:["10 trials, 8 scenarios: 59 of 60 checks passed, no safety failures","Red oil light: \u201cpull over safely\u201d in both trials","Next: small wording fixes, then new participants"]}
   ];
   var road=document.getElementById("road"), ms=document.getElementById("milestone");
   HISTORY.forEach(function(h,i){
@@ -582,7 +584,7 @@ footer .end span{color:#fff}
     "Run the app in demo mode and follow the guide's tire-light workflow.",
     "Read test-report.md and the Nov 22 build record entry.",
     "Ask Jess for the tester code; never put the API key in a file.",
-    "Redo the four Nov 22 self-tests by hand on the live app.",
+    "Fix the misleading \u201cCheck your signal\u201d error (see test-report.md).",
     "Rebuild and republish the Claude version of Ask the Bear.",
     "Add the Nov 1 score sheets and the final-test results to 04-testing/.",
     "Try the kit in your own car: does the case fit your glove box?"

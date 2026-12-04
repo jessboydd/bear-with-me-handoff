@@ -111,7 +111,7 @@ o.append(f'<text x="52" y="194" class="d" font-size="50" font-weight="900" fill=
 o.append(text(1150, 96, "A little more ready", 24, 800, WHITE, "end"))
 o.append(text(1150, 126, "for the road ahead.", 24, 800, WHITE, "end"))
 o.append(text(1150, 170, "A map for the teammate taking over", 16, 600, INK, "end"))
-o.append(text(1150, 194, "Status as of Dec 2, 2026", 16, 600, INK, "end"))
+o.append(text(1150, 194, "Status as of Dec 4, 2026", 16, 600, INK, "end"))
 o.append(brand_img("ready-plate", 1268, 96, 280, 152, rot=4))
 o.append(brand_img("bear-sticker", 1196, 22, 122, 122, rot=-8))
 
@@ -206,13 +206,13 @@ o.append(text(604, PY + 404, "A label only drops when the bear agrees.", 15, 600
 o.append(checker(1128, PY - 34, 96, 12, INK, SURF, 6))
 o.append(text(1128, PY, "4 · WHAT'S BEEN TESTED", 17, 800, PURPLE, cls="d", ls="2.6"))
 o.append(f'<rect x="1120" y="{PY + 16}" width="440" height="400" rx="28" fill="{LAV}"/>')
-ok = ["Nov 1: 3 testers, 15/15 resources", "18/18 unit tests pass", "23/23 safety checks pass", "Cut-off reply fix proven", "Guide followed on a Mac"]
+ok = ["Nov 1: 3 testers, 15/15 resources", "Dec 4: 59/60 live-app checks", "18/18 unit tests pass", "23/23 safety checks pass", "Cut-off reply fix proven", "Guide followed on a Mac"]
 for k, s in enumerate(ok):
-    yy = PY + 56 + k * 41
+    yy = PY + 54 + k * 36
     o.append(f'<circle cx="1158" cy="{yy - 6}" r="15" fill="{INFO}"/><path d="M1151 {yy - 6}l5 5l9 -10" fill="none" stroke="{WHITE}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
     o.append(text(1184, yy, s, 19, 700))
 o.append(text(1144, PY + 272, "NOT VERIFIED YET", 16, 800, INK, cls="d", ls="1.5"))
-no = ["Live AI answer quality", "Revised app with new testers", "Owner's manual upload"]
+no = ["Revised app with new testers", "Owner's manual upload", "Real driving situations"]
 for k, s in enumerate(no):
     yy = PY + 306 + k * 34
     o.append(f'<circle cx="1158" cy="{yy - 6}" r="13" fill="none" stroke="{INK}" stroke-width="3" stroke-dasharray="4 4"/>')
