@@ -222,7 +222,7 @@ o.append(brand_img("bear-sticker", 1468, PY - 56, 84, 84, rot=-8))
 # Footer
 o.append(checker(0, H - 34, W, 16, LAV, SURF))
 o.append(f'<rect x="0" y="{H - 18}" width="{W}" height="18" fill="{INK}"/>')
-o.append(text(W / 2, H - 4, "Sources for every label: infographic-process.md · app: bear-with-me main @ 0c12663", 12, 600, SURF, "middle"))
+o.append(text(W / 2, H - 4, "Sources for every label: infographic-process.md · app: bear-with-me main @ 821d649", 12, 600, SURF, "middle"))
 o.append("</svg>")
 (HERE.parent / "infographic.svg").write_text("\n".join(o))
 print("infographic.svg written", round(sum(len(x) for x in o) / 1e3), "KB")

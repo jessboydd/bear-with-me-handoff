@@ -1,6 +1,6 @@
 # Bear With Me: project status (text version)
 
-*The same information as [`overview.html`](overview.html), written as plain text. It's kept so the two formats can be compared, as the assignment's "Compare the formats" box asks. Status as of Nov 29, 2026; app at `bear-with-me` main @ `0c12663`.*
+*The same information as [`overview.html`](overview.html), written as plain text. It's kept so the two formats can be compared, as the assignment's "Compare the formats" box asks. Status as of Dec 4, 2026; app at `bear-with-me` main @ `821d649` (the Nov 29 checks ran on `0c12663`; the only change since is the new bear logo).*
 
 **Bear With Me: The Ready Kit** is a beginner-friendly car-care kit, designed mainly for women who feel unsure when something unfamiliar happens with their car. It combines an organizer, practical tools, a pocket booklet, and a QR code that opens **Ask the Bear**, an AI helper on the phone. The semester focus is two situations: checking tire pressure and understanding dashboard warning lights. It doesn't diagnose cars, say a car is safe to drive, or replace a roadside emergency kit. This summary is for a teammate taking over the project.
 

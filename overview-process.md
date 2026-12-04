@@ -43,7 +43,7 @@ The assignment says: *before generating a dashboard, have AI ask who will use it
 - ~~Any changes to the first-week checklist~~ Dec 4: Jess added four tasks from her Nov 12 meeting and Nov 22 journal (testing the manual upload with a full manual, other AI models, shorter prompts, better links to each car's info)
 ## Version 4.2: the app's new logo in the demo (Dec 4, 2026)
 
-Jess updated the app to the speech-bubble bear (`bear-with-me` @ bd0b39e, branch `claude/new-bear-icon`, not merged into main yet). The overview's demo was rebuilt from that commit. The rest of the handoff still describes main @ 0c12663: the change only swaps the bear and the app icons. The Nov 29 screenshots in the guide and infographic show the old bear, because that's how the app looked when they were taken.
+Jess updated the app to the speech-bubble bear (`bear-with-me` @ bd0b39e, branch `claude/new-bear-icon`), merged into main on Dec 4 as `821d649` (app#16). The demo was rebuilt from main, and the version labels now say 821d649. The unit tests (18/18) and browser checks pass on it. Test results from Nov 29 still name 0c12663, where they ran: the change only swaps the bear and the app icons. The Nov 29 screenshots in the guide and infographic show the old bear, because that's how the app looked when they were taken.
 
 ## Version 4.1: the app's fonts (Dec 4, 2026)
 

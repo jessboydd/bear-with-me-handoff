@@ -8,7 +8,7 @@
 
 | Item | Value |
 |---|---|
-| App version | `bear-with-me` main @ `0c12663` (Nov 22, 2026) |
+| App version | `bear-with-me` main @ `0c12663` (Nov 22, 2026). **Since then:** main @ `821d649` (Dec 4) changes only the bear logo and app icons; `npm test` (18/18) and `tests/app-flow.cjs` (all checks passed) were re-run on it on Dec 4 |
 | Pre-fix version (before/after only) | `8ecfc8f` (the commit just before fix `e576455`) |
 | Environment | Linux cloud container, Node v22.23.5, Playwright 1.63.0, Chromium |
 | Device | Playwright's "iPhone 13" profile (390×844 phone screen) |

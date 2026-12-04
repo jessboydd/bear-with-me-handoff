@@ -7,7 +7,7 @@ The project itself lives in two other repos:
 - [`jessboydd/bear-with-me`](https://github.com/jessboydd/bear-with-me): the Ask the Bear app (code, tests, QR codes)
 - [`jessboydd/Founder-Documentary-Project-V2`](https://github.com/jessboydd/Founder-Documentary-Project-V2): the kit (brief, research, design system, booklet, test kit, build record)
 
-Everything here describes the app at `bear-with-me` main @ `0c12663` (Nov 22, 2026), checked on Nov 29, 2026.
+Everything here describes the app at `bear-with-me` main @ `821d649` (Dec 4, 2026). The Nov 29 checks ran on `0c12663` (Nov 22); the only change since is the new speech-bubble bear logo and app icons, and the unit tests (18/18) and browser checks pass on `821d649`.
 
 ## Start here
 

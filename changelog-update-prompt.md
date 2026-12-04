@@ -4,21 +4,21 @@ Use this whenever new work lands in either project repo, for example after each 
 
 ## 1. Get the new history
 
-Note the last commit `changelog.md` covers. It's on the "Last updated" line, for example app `0c12663` and kit `49ef2b5`. Then, in each repo, run:
+Note the last commit `changelog.md` covers. It's on the "Last updated" line, for example app `821d649` and kit `49ef2b5`. Then, in each repo, run:
 
 ```bash
 git pull
 ```
 
 ```bash
-git log --reverse --date=short --format='==%h %ad %s%n%b' 0c12663..HEAD
+git log --reverse --date=short --format='==%h %ad %s%n%b' 821d649..HEAD
 ```
 
 ```bash
-git log --merges --reverse --date=short --format='%h %ad %s' 0c12663..HEAD
+git log --merges --reverse --date=short --format='%h %ad %s' 821d649..HEAD
 ```
 
-Swap in the right commit for each repo (`0c12663` for the app, `49ef2b5` for the kit). If the commands print nothing, there's nothing to add.
+Swap in the right commit for each repo (`821d649` for the app, `49ef2b5` for the kit). If the commands print nothing, there's nothing to add.
 
 ## 2. Ask the AI to draft the entries
 

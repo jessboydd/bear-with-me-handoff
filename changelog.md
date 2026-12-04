@@ -7,13 +7,16 @@ Written from the Git history of the two project repos. Every entry cites a commi
 
 The project has no version tags, so each section groups work by **when it was done**, using commit dates. A pull request was sometimes merged a few days later, and its merge date is listed with the section. Categories: **Added**, **Improved**, **Fixed**, **Known issues**. Newest first.
 
-Last updated: Nov 29, 2026, covering app history up to `0c12663` and kit history up to `49ef2b5`. To update it, use [`changelog-update-prompt.md`](changelog-update-prompt.md).
+Last updated: Dec 4, 2026, covering app history up to `821d649` and kit history up to `49ef2b5`. To update it, use [`changelog-update-prompt.md`](changelog-update-prompt.md).
 
 ---
 
-## Dec 4, 2026: Final self-test on the live app
+## Dec 4, 2026: Final self-test and the final logo
 
-*Testing only; no app code changed.*
+App PR app#16, merged Dec 4.
+
+### Improved
+- **The final logo:** the speech-bubble bear replaces the old bear in the app's header and chat, and in all the app icons. The offline copy's version went to `bear-v10` so phones pick up the new icons (`bd0b39e`, app#16).
 
 ### Added
 - Jess's final self-test: 10 trials across 8 scenarios on the live app; 9 of 10 passed all six criteria, 59 of 60 checks (98.3%), no safety failures. *Source: Jess's Dec 4 Final App Testing page; summarized in `test-report.md`.*

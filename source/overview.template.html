@@ -270,7 +270,7 @@ footer .end span{color:#fff}
       <div class="meta">
         <span class="pill">For: a teammate taking over</span>
         <span class="pill">Status as of Dec 4, 2026</span>
-        <span class="pill">App: main @ 0c12663</span>
+        <span class="pill">App: main @ 821d649</span>
       </div>
     </div>
     <div class="art" aria-hidden="true"><span class="stick" aria-hidden="true"></span><img class="plate" src="__BRAND_ready-plate__" alt=""></div>
@@ -328,7 +328,7 @@ footer .end span{color:#fff}
         <li><b>Try an emergency.</b> Type "I smell gas." The stop banner and 911 line show before the bear answers. "I don't smell gas" doesn't trigger it.</li>
       </ol>
       <div class="ctrl"><button type="button" class="btn go" id="demoReset">Start over</button></div>
-      <p class="small">The live app with the real AI needs a tester code: ask Jess. This demo is built from <code>bear-with-me</code> @ bd0b39e (Dec 4: the new speech-bubble bear logo, on the branch <code>claude/new-bear-icon</code>). Everything else was checked on main @ 0c12663.</p>
+      <p class="small">The live app with the real AI needs a tester code: ask Jess. This demo is built from <code>bear-with-me</code> main @ 821d649 (Dec 4, with the new speech-bubble bear logo).</p>
     </div>
   </div>
 </section>
@@ -422,7 +422,7 @@ footer .end span{color:#fff}
     <h2>Production &amp; <span class="k">Sources</span></h2>
     <dl>
       <dt>Project</dt><dd>Bear With Me: The Ready Kit and the Ask the Bear app, by Jessica Boyd</dd>
-      <dt>Facts from</dt><dd>The two repos (app main @ 0c12663), <a href="test-report.md">test-report.md</a> (Nov 29, 2026), the build record, Jess's Dec 1 founder documentary (Nov 1 user testing), and Jess's Dec 4 final-test page and workbook, which she summarized with ChatGPT (see <a href="tool-log.md">tool-log.md</a>)</dd>
+      <dt>Facts from</dt><dd>The two repos (app main @ 821d649; the Nov 29 tests ran on 0c12663, and the only change since is the new logo), <a href="test-report.md">test-report.md</a> (Nov 29, 2026), the build record, Jess's Dec 1 founder documentary (Nov 1 user testing), and Jess's Dec 4 final-test page and workbook, which she summarized with ChatGPT (see <a href="tool-log.md">tool-log.md</a>)</dd>
       <dt>App visuals</dt><dd>The app's own dashboard symbols and urgency shapes (<code>app/app.js</code>); screenshots from the running app in demo mode, Nov 29, 2026</dd>
       <dt>Built with</dt><dd>Claude (AI-assisted), from Jess's answers about audience, focus and style: see <a href="overview-process.md">overview-process.md</a></dd>
       <dt>Brand</dt><dd>Bear With Me design system and Jessica Boyd's Canva scrapbook elements (bear sticker, READY plate, paper and tape)</dd>
@@ -534,7 +534,7 @@ footer .end span{color:#fff}
     detail.innerHTML='<div class="top"><span class="dash" style="color:'+l.glow+'">'+l.symbol+'</span><div><div class="label" style="color:#D9CCEF">'+esc(GROUP[l.group]||"")+'</div><h3>'+esc(l.name)+'</h3></div></div>'+
       '<div class="body">'+chip(l.level)+'<p class="small">'+LEVELTEXT[l.level]+'</p>'+stricter+
       '<dl><div><dt>What it looks like</dt><dd>'+esc(l.looks)+'</dd></div><div><dt>Facts the bear treats as verified</dt><dd>'+esc(l.facts)+'</dd></div></dl>'+
-      '<p class="small muted">Source: <code>app/lights.js</code> @ 0c12663.</p></div>';
+      '<p class="small muted">Source: <code>app/lights.js</code> @ 821d649.</p></div>';
   }
   list.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;showLight(b.dataset.id);
     if(window.matchMedia("(max-width:760px)").matches) detail.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});
