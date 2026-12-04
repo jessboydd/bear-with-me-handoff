@@ -2,7 +2,7 @@
 
 The assignment asks for at least three tools investigated and at least two used. For each tool: its source and version, what was installed or turned on, what it was used for, the evidence, the human correction, and how useful it was.
 
-**Summary:** 10 tools used across the project (7 in this handoff, plus ChatGPT, ElevenLabs and HyperFrames from Jess's earlier work), and 4 investigated in this session without being used. Rows marked **[Jess to fill in]** need details only Jess has.
+**Summary:** 10 tools used across the project (7 in this handoff, plus ChatGPT, ElevenLabs and HyperFrames from Jess's earlier work), and 4 investigated in this session without being used. Rows marked **[Jess: …]** need details only Jess has.
 
 ## Used
 
@@ -78,14 +78,20 @@ The assignment asks for at least three tools investigated and at least two used.
 - **Tasks so far:** Jess edited her Dec 1 founder documentary (Parts 1 and 2) and the 81-second sizzle reel in Canva: auto-captions, date pills, title cards, Canva Audio for music, GIPHY GIFs, and Canva stock images. Her credits say so. Planned: the final showcase video for Part 3, rebuilt from `showcase-draft.mp4`.
 - **How Claude used it (Dec 2, 2026):** through the Canva connector, Claude searched Jess's designs and read the sizzle reel and both documentary parts (their text, captions, credits and first-frame thumbnails) to match their style. The connector can't play the video itself.
 - **Evidence:** the Drive folder "Dec 1 Canva Timeline Representations Screenshots"; the Canva view link for the showcase video **[add when made]**
-- **Human correction:** **[Jess]**
-- **Usefulness:** **[Jess]**
+- **Human correction** (from Jess's Dec 1 project journal and AI Plan update in Notion):
+  - She chose which of Claude's animations to keep and added more of her own footage, especially from participant testing, so the animations didn't "replace the evidence of what actually happened."
+  - She edited the documentary as two Canva projects and combined them, made the sizzle reel vertical (9:16) and kept the documentary landscape.
+  - She kept the Nov 22 results in both videos instead of presenting a final test she hadn't done yet, and checked that the results didn't make the app seem more reliable than it is.
+- **Usefulness:** high for the final edit. In her words, she was "more familiar with it and felt like I could make changes more easily," with "more control over how everything came together." Rough cuts: documentary about 7:13, sizzle reel about 1:21 (Dec 1).
 
 ### 8. Tools Jess used earlier in the project (from her Dec 1 credits)
-These are listed in the "Production & Sources" credits of her founder documentary and sizzle reel. **[Jess: add a line each on what you corrected by hand.]**
-- **ChatGPT:** brainstorming in October, illustrations, organizing observations from the Nov 22 self-tests, and summarizing the Dec 4 final-test results (the summary image on Jess's Notion page "December 4: Final App Testing"). The Dec 4 numbers in the infographic and overview were taken from Jess's workbook and Notion write-up, and they match that summary.
-- **ElevenLabs:** the AI voice-over (the Drive folder "ElevenLabs Narrations").
-- **HyperFrames:** Jess first built the documentary and sizzle reel with Claude in HyperFrames, using the scrapbook layers made for it (`BearWithMe_Canva_Scrapbook_Layers/README.txt`, Nov 29). Her correction, from her Dec 1 checkpoint: early versions "felt more like animated presentations than a documentary or sizzle reel," and she found Canva more familiar for a project this size, so she moved to Canva and used more of her own footage. Those projects aren't connected to this session; see tool 9.
+These are listed in the "Production & Sources" credits of her founder documentary and sizzle reel. Each human correction comes from Jess's Notion: her Dec 1 and Dec 4 AI Plan updates and her Dec 1 project journal.
+- **ChatGPT:** brainstorming in October, illustrations, organizing observations from the Nov 22 self-tests, and the documentary's beat sheet and narration, plus a review of both rough cuts against the assignment (Nov 23–Dec 1). On Dec 4 it helped organize the test prompts and expected outcomes, simplify the workbook, evaluate Jess's screenshots against her six criteria, and summarize the results (the summary image on her "December 4: Final App Testing" page). The Dec 4 numbers in the infographic and overview come from her workbook and write-up, and they match that summary.
+  - **Human correction:** Jess ran all ten trials herself on her phone and used criteria set before testing. She rewrote the narration several times "to sound like me," made sure results weren't shown as "more reliable or complete than [the app] actually is," and didn't keep adding evidence to the sizzle reel just because it was available.
+- **ElevenLabs:** the AI narration for the documentary and sizzle reel, from Jess's own scripts (the Drive folder "ElevenLabs Narrations").
+  - **Human correction:** Jess wrote and revised the scripts and decided how the story was told; she documented the tool so it's clear how the narration was made. Still to check: pacing and audio levels, and narration for the final test.
+- **HyperFrames:** Jess first built the documentary and sizzle reel with Claude in HyperFrames, using the scrapbook layers made for it (`BearWithMe_Canva_Scrapbook_Layers/README.txt`, Nov 29). Her correction, from her Dec 1 checkpoint: early versions "felt more like animated presentations than a documentary or sizzle reel," and she found Canva more familiar for a project this size, so she moved to Canva and used more of her own footage. She kept selected Claude animations from it. Those projects aren't connected to this session; see tool 9.
+  - **Human correction:** she chose which animations to keep and noticed that "just because AI could create an animation for something didn't necessarily mean an animation was the best way to communicate it."
 
 ## Investigated, not used
 
