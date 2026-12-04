@@ -37,7 +37,7 @@ The assignment says: *before generating a dashboard, have AI ask who will use it
 ## Still open (asked, not yet answered)
 
 - Which AI model the live app uses on Vercel (`BEAR_MODEL`), or whether it's the default `claude-sonnet-5-5`
-- Whether a final logo has been chosen
+- ~~Whether a final logo has been chosen~~ Dec 4: the speech-bubble bear (bear-sticker-shadow), first made for the documentary
 - Whether the Claude artifact version has been rebuilt
 - Whether to keep "designed mainly for women…" as the audience wording
 - ~~Any changes to the first-week checklist~~ Dec 4: Jess added four tasks from her Nov 12 meeting and Nov 22 journal (testing the manual upload with a full manual, other AI models, shorter prompts, better links to each car's info)
