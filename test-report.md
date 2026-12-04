@@ -20,7 +20,7 @@
 
 ## Workflow 1: First-time setup and the low tire pressure light (demo mode)
 
-This is the main user workflow, and the guide follows it step by step. The agent ran it with `source/guide-capture.cjs`, which also took the guide's screenshots. Jess then followed the same steps herself on her Mac on Nov 29, 2026 (see *Human check* below).
+This is the main user workflow, and the guide follows it step by step. The agent ran it with `source/guide-capture.cjs`, which also took the guide's screenshots. **Re-run Dec 4, 2026 on the live app** (`bear-with-me-xi.vercel.app`, main @ `821d649`, demo mode): every step gave the same result, and the screenshots below were replaced with that run's, which show the new bear logo. The Nov 29 originals are in this repo's Git history. Jess then followed the same steps herself on her Mac on Nov 29, 2026 (see *Human check* below).
 
 | # | Step | Expected | Actual | Result | Evidence |
 |---|---|---|---|---|---|
@@ -87,7 +87,7 @@ Found while writing the guide, then confirmed by Jess on her own Mac. **It's sti
 | Expected | A message saying the server isn't set up (the server replies `500 {"error":"server not set up"}`) |
 | Actual | "That didn't go through. Check your signal and try again." The signal is fine, so the message points the user the wrong way. |
 | Result | **Fail** (wording only; no safety rule is affected) |
-| Evidence | `screenshots/09-trouble-no-demo.png` (agent, Nov 29); Jess saw the same message on her Mac and ticked it on the guide's validation page |
+| Evidence | `screenshots/09-trouble-no-demo.png` (agent, Nov 29; retaken Dec 4 on main @ `821d649` run locally without a key, same message); Jess saw the same message on her Mac and ticked it on the guide's validation page |
 | Where to fix | `app/app.js`, in the error handling after sending a message: treat a 500 with `server not set up` separately from a lost signal |
 | Workaround | Add `?demo` to the address. This is in the guide's troubleshooting section and in `changelog.md` under Known issues. |
 

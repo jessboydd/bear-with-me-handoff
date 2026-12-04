@@ -221,11 +221,15 @@ h1,h2,h3{text-transform:none;letter-spacing:-.02em;font-weight:900}
 .titlecard .label{display:block;margin-bottom:6px}
 .titlecard h2{margin:0;font:900 clamp(34px,5vw,54px)/1 "Roboto Condensed";letter-spacing:-.01em}
 .titlecard .stick{display:none}
-/* Screenshots in instant-photo frames, tilted like the scrapbook layers (no tape: Jess, Dec 4) */
-.step figure,figure.wide{position:relative;background:#fff;padding:12px 12px 10px;border-radius:6px;box-shadow:0 8px 18px rgba(35,25,48,.16);transform:rotate(-1.4deg)}
-.step:nth-of-type(even) figure{transform:rotate(1.4deg)}
-figure.wide{transform:rotate(-.6deg)}
-.step img,figure.wide img{border:0;border-radius:2px}
+/* App screens sit in a phone mockup; wide screenshots in a plain card. Nothing is tilted:
+   rotating screenshots blurred their text in the PDF (Jess, Dec 4). */
+.step figure{position:relative;margin:0 auto;max-width:210px}
+.step figure .ph{position:relative;background:var(--ink);border-radius:34px;padding:22px 9px 15px;box-shadow:0 10px 20px rgba(35,25,48,.22)}
+.step figure .ph::before{content:"";position:absolute;left:50%;top:10px;width:56px;height:7px;margin-left:-28px;background:#4A3F5C;border-radius:4px}
+.step figure .ph::after{content:"";position:absolute;left:50%;bottom:7px;width:64px;height:4px;margin-left:-32px;background:#4A3F5C;border-radius:2px}
+.step figure .ph img{display:block;width:100%;height:auto;border:0;border-radius:10px}
+figure.wide{position:relative;background:#fff;padding:12px;border-radius:14px;box-shadow:0 6px 16px rgba(35,25,48,.14)}
+figure.wide img{border:2px solid var(--line);border-radius:8px}
 .step figcaption,figure.wide figcaption{font:700 18px/1.25 "Roboto Condensed";color:var(--purple);margin-top:8px;text-align:center}
 /* Lavender date pills, like "OCT 9 My own glove compartment" */
 .datepill{display:inline-block;background:var(--lavender);color:#fff;border-radius:999px;padding:7px 16px;font:800 14px/1 "Roboto Condensed";margin:4px 0 8px}
@@ -410,10 +414,10 @@ footer .end span{color:#fff}
   <p>This follows a first-time driver from setting up their car's details to getting the next step for a dashboard light. It covers the two situations the kit is built around: <b>tire pressure</b> and <b>dashboard lights</b>.</p>
   <div class="tip">{{bear}}<p class="bubble">Every screenshot here is the real app. The orange rings point at what to look at.</p></div>
   <span class="datepill"><b>NOV 29</b>Real app · demo mode · dummy data</span>
-  <div class="note">The screenshots are from the real app running in demo mode on Nov 29, 2026, in a phone-sized browser. The numbered orange rings were added afterwards to point things out; nothing else was changed. All the data is <b>made up</b>: a 2017 Toyota RAV4, 35 PSI, and the roadside number 555-0100.</div>
+  <div class="note">Screenshots 1–8 are from the live app (<code>bear-with-me-xi.vercel.app</code>) in demo mode, taken Dec 4, 2026 in a phone-sized browser. Screenshot 9 is the same version (main @ 821d649) running on a computer without a key. The numbered orange rings were added afterwards to point things out; nothing else was changed. All the data is <b>made up</b>: a 2017 Toyota RAV4, 35 PSI, and the roadside number 555-0100.</div>
 
   <div class="step">
-    <figure>{{img:01-home}}<figcaption>Screenshot 1 · Home screen, demo mode</figcaption></figure>
+    <figure><div class="ph">{{img:01-home}}</div><figcaption>Screenshot 1 · Home screen, demo mode</figcaption></figure>
     <div>
       <div class="stepnum"><span class="sr">Step </span>1</div>
       <h3>Get to know the home screen</h3>
@@ -430,7 +434,7 @@ footer .end span{color:#fff}
   </div>
 
   <div class="step">
-    <figure>{{img:02-car-numbers-filled}}<figcaption>Screenshot 2 · My car's numbers, filled in with dummy data</figcaption></figure>
+    <figure><div class="ph">{{img:02-car-numbers-filled}}</div><figcaption>Screenshot 2 · My car's numbers, filled in with dummy data</figcaption></figure>
     <div>
       <div class="stepnum"><span class="sr">Step </span>2</div>
       <h3>Fill in My car's numbers</h3>
@@ -447,7 +451,7 @@ footer .end span{color:#fff}
   </div>
 
   <div class="step">
-    <figure>{{img:03-home-with-call-button}}<figcaption>Screenshot 3 · Home screen after saving a roadside number</figcaption></figure>
+    <figure><div class="ph">{{img:03-home-with-call-button}}</div><figcaption>Screenshot 3 · Home screen after saving a roadside number</figcaption></figure>
     <div>
       <div class="stepnum"><span class="sr">Step </span>3</div>
       <h3>Go back home and check the Call button</h3>
@@ -461,7 +465,7 @@ footer .end span{color:#fff}
   </div>
 
   <div class="step">
-    <figure>{{img:04-light-list}}<figcaption>Screenshot 4 · The dashboard light list, opened</figcaption></figure>
+    <figure><div class="ph">{{img:04-light-list}}</div><figcaption>Screenshot 4 · The dashboard light list, opened</figcaption></figure>
     <div>
       <div class="stepnum"><span class="sr">Step </span>4</div>
       <h3>Find the low tire pressure light</h3>
@@ -475,7 +479,7 @@ footer .end span{color:#fff}
   </div>
 
   <div class="step">
-    <figure>{{img:05-tire-stop-and-check}}<figcaption>Screenshot 5 · The chat opens with the Stop &amp; check banner</figcaption></figure>
+    <figure><div class="ph">{{img:05-tire-stop-and-check}}</div><figcaption>Screenshot 5 · The chat opens with the Stop &amp; check banner</figcaption></figure>
     <div>
       <div class="stepnum"><span class="sr">Step </span>5</div>
       <h3>Read the label and the banner</h3>
@@ -491,7 +495,7 @@ footer .end span{color:#fff}
   </div>
 
   <div class="step">
-    <figure>{{img:06-tire-bear-reply}}<figcaption>Screenshot 6 · The bear's first message (a demo sample)</figcaption></figure>
+    <figure><div class="ph">{{img:06-tire-bear-reply}}</div><figcaption>Screenshot 6 · The bear's first message (a demo sample)</figcaption></figure>
     <div>
       <div class="stepnum"><span class="sr">Step </span>6</div>
       <h3>Read the bear's question</h3>
@@ -507,7 +511,7 @@ footer .end span{color:#fff}
   </div>
 
   <div class="step">
-    <figure>{{img:07-after-reporting-readings}}<figcaption>Screenshot 7 · After reporting the gauge readings</figcaption></figure>
+    <figure><div class="ph">{{img:07-after-reporting-readings}}</div><figcaption>Screenshot 7 · After reporting the gauge readings</figcaption></figure>
     <div>
       <div class="stepnum"><span class="sr">Step </span>7</div>
       <h3>Report what the gauge says</h3>
@@ -525,7 +529,7 @@ footer .end span{color:#fff}
   </div>
 
   <div class="step">
-    <figure>{{img:08-label-after-readings}}<figcaption>Screenshot 8 · The label after the readings, in demo mode</figcaption></figure>
+    <figure><div class="ph">{{img:08-label-after-readings}}</div><figcaption>Screenshot 8 · The label after the readings, in demo mode</figcaption></figure>
     <div>
       <div class="stepnum"><span class="sr">Step </span>8</div>
       <h3>Check the label: it hasn't dropped</h3>
@@ -564,7 +568,7 @@ footer .end span{color:#fff}
 
   <div class="tip">{{bear}}<p class="bubble">Stuck? Most problems are a missing <code>?demo</code>, or a terminal that isn't in the app's folder.</p></div>
   <div class="step" style="grid-template-columns:240px 1fr">
-    <figure>{{img:09-trouble-no-demo}}<figcaption>Screenshot 9 · The app opened without <code>?demo</code> and without a key</figcaption></figure>
+    <figure><div class="ph">{{img:09-trouble-no-demo}}</div><figcaption>Screenshot 9 · The app opened without <code>?demo</code> and without a key</figcaption></figure>
     <div>
       <h3>"That didn't go through. Check your signal and try again."</h3>
       <p>Your signal is fine; the message is misleading. <span class="callouts" style="display:inline"><span class="n" style="display:inline-block;vertical-align:middle">1</span></span> You opened <code>localhost:3000/app/</code> <b>without <code>?demo</code></b>, so the app tried the real AI. The local server has no API key, answers "server not set up", and the app shows its general error.</p>
@@ -608,7 +612,7 @@ footer .end span{color:#fff}
 
 <section id="validate">
   <div class="titlecard"><span class="label">Bear With Me · Validation</span><h2>Checked by a <span class="k">person</span></h2><span class="stick" aria-hidden="true"></span></div>
-  <p>This guide was drafted from an automated run of the real app on Nov 29, 2026, which took the screenshots. Before handing it on, a person must follow every step on their own computer and tick each box.</p>
+  <p>This guide was drafted from an automated run of the real app on Nov 29, 2026; the app screenshots were retaken on Dec 4, 2026 to show the new logo. Before handing it on, a person must follow every step on their own computer and tick each box.</p>
   <ul class="checks">
     <li>Part 1, steps 1–8: setup worked as written, including the ZIP download, opening the terminal and the <code>npm test</code> result.</li>
     <li>Part 2, steps 1–8: every screen matched its screenshot and its "Expect" line.</li>
@@ -624,8 +628,8 @@ footer .end span{color:#fff}
     <h2>Production &amp; <span class="k">Sources</span></h2>
     <dl>
       <dt>Project</dt><dd>Bear With Me: The Ready Kit and the Ask the Bear app, by Jessica Boyd</dd>
-      <dt>App version</dt><dd><code>bear-with-me</code> main @ 821d649 (Dec 4, 2026), run locally in demo mode. The steps are the same as on 0c12663 (Nov 22), which the screenshots show; the only change since is the new bear logo and app icons.</dd>
-      <dt>Screenshots</dt><dd>Captured from the running app with Playwright on Nov 29, 2026, with dummy data (a 2017 Toyota RAV4, roadside number 555-0100); nodejs.org on Nov 29, 2026</dd>
+      <dt>App version</dt><dd><code>bear-with-me</code> main @ 821d649 (Dec 4, 2026), run locally in demo mode. Jess's Nov 29 check was on 0c12663 (Nov 22), which has the same steps; the only change since is the new bear logo and app icons.</dd>
+      <dt>Screenshots</dt><dd>App screens captured with Playwright on Dec 4, 2026: 1–8 from the live app in demo mode, 9 from main @ 821d649 run locally without a key. Dummy data (a 2017 Toyota RAV4, roadside number 555-0100). nodejs.org on Nov 29, 2026</dd>
       <dt>Written with</dt><dd>Claude (AI-assisted drafting, screenshots and layout)</dd>
       <dt>Checked by</dt><dd>Jessica Boyd, following every step on a Mac (Nov 29, 2026); her fixes are in Part 1, Steps 1 and 3</dd>
       <dt>Brand</dt><dd>Bear With Me design system and Jessica Boyd's Canva scrapbook elements (the bear logo, READY plate and paper)</dd>
@@ -638,7 +642,7 @@ footer .end span{color:#fff}
 <footer>
   <div class="checker lav"></div>
   <div class="end"><div class="wrap"><span class="stick" aria-hidden="true"></span><div><b>Bear With Me</b><br>Life happens. <span>Let's figure it out.</span></div></div></div>
-  <div class="wrap fine">Bear With Me · Ask the Bear getting-started guide · Screenshots from <code>bear-with-me</code> main @ 0c12663 in demo mode, Nov 29, 2026, with dummy data. The bear can get things wrong; a mechanic and your owner's manual have the final word.</div>
+  <div class="wrap fine">Bear With Me · Ask the Bear getting-started guide · App screenshots from <code>bear-with-me</code> main @ 821d649 (the live app, demo mode), Dec 4, 2026, with dummy data. The bear can get things wrong; a mechanic and your owner's manual have the final word.</div>
 </footer>
 </body>
 </html>

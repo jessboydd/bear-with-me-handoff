@@ -60,8 +60,8 @@ The road, the app's real symbols and screenshots, and the QR code stay.
 | Stop 1: "A light comes on" (the low tire pressure symbol) | Symbol from `app/app.js` (`SYM.tpms`), color from `GLOW` | ✓ |
 | Stop 2: booklet cover "Bear With Me · The Ready Kit"; "Lights pp. 4–11 · works offline" | App `README.md` (pp. 4–11); booklet print proof v3 (cover); build record ("no-signal backup") | ✓ The drawing is a simplified cover, not the real artwork |
 | Stop 3: the QR code; "Booklet p. 18 and back"; "opens the live app" | `qr/qr-live-app.svg` (the real code); app `README.md` | ✓ |
-| Stop 4: "Snap, type or pick" with the home-screen screenshot | `screenshots/01-home.png`, Nov 29 | ✓ |
-| Stop 5: "Get the next safe step: label · steps · call help" with the Stop & check screenshot | `screenshots/05-tire-stop-and-check.png`, Nov 29 | ✓ |
+| Stop 4: "Snap, type or pick" with the home-screen screenshot | `screenshots/01-home.png`, the live app in demo mode, Dec 4 (retaken for the new logo) | ✓ |
+| Stop 5: "Get the next safe step: label · steps · call help" with the Stop & check screenshot | `screenshots/05-tire-stop-and-check.png`, the live app in demo mode, Dec 4 | ✓ |
 | Phone: "Safety rules run here", `app/safety.js` | App `README.md`; `app/safety.js` | ✓ |
 | Server: "Keeps the key secret", `api/chat.js` | App `README.md` | ✓ |
 | Claude: "Writes the bear's reply", `claude-sonnet-5-5`* (the app's default model) | `api/chat.js`: `MODEL` defaults to `claude-sonnet-5-5` | ⚠ If Vercel's `BEAR_MODEL` names another model, the live app uses that |

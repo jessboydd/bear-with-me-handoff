@@ -26,7 +26,7 @@ Everything here describes the app at `bear-with-me` main @ `821d649` (Dec 4, 202
 ## Folders
 
 ```
-screenshots/        Real app screenshots, demo mode: tire-light walkthrough (01–08), troubleshooting (09)
+screenshots/        Real app screenshots (Dec 4): tire-light walkthrough on the live app in demo mode (01–08), troubleshooting run locally without a key (09)
 guide/images/       The same screenshots with numbered callouts, as used in the guide
 evidence/
   app-flow/         Screenshots from bear-with-me's tests/app-flow.cjs (23/23 checks passed)
