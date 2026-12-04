@@ -40,7 +40,7 @@ The assignment says: *before generating a dashboard, have AI ask who will use it
 - Whether a final logo has been chosen
 - Whether the Claude artifact version has been rebuilt
 - Whether to keep "designed mainly for women…" as the audience wording
-- ~~Any changes to the first-week checklist~~ Dec 4: Jess added four tasks from her Nov 12 meeting and Nov 22 journal (the full-manual upload, other AI models, shorter prompts, better links to each car's info)
+- ~~Any changes to the first-week checklist~~ Dec 4: Jess added four tasks from her Nov 12 meeting and Nov 22 journal (testing the manual upload with a full manual, other AI models, shorter prompts, better links to each car's info)
 ## Version 4: the real app on the page, and the Nov 12 pivot (Dec 4, 2026)
 
 Jess asked: "Could we put the interactive demo mode screen on the html site for someone to click on, on a phone?" She chose to replace the 5-screenshot tap-through with the real app. `source/build-app-demo.mjs` joins the app's `lights.js`, `safety.js` and `app.js` (main @ 0c12663) into `source/app-demo.html`, always in demo mode, and the overview shows it in a phone frame. It works offline, and nothing typed is sent anywhere. Jess also asked to note that on Nov 12 her instructor recommended focusing on the app, which is why the booklet and app don't always match (from her Nov 22 project journal). That's now near the top, on the history road and in the changelog.
