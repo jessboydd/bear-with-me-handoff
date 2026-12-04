@@ -2,7 +2,7 @@
 
 *The same information as [`overview.html`](overview.html), written as plain text. It's kept so the two formats can be compared, as the assignment's "Compare the formats" box asks. Status as of Dec 4, 2026; app at `bear-with-me` main @ `821d649` (the Nov 29 checks ran on `0c12663`; the only change since is the new bear logo).*
 
-**Bear With Me: The Ready Kit** is a beginner-friendly car-care kit, designed for women ages 18–40 with limited automotive experience. It combines an organizer, practical tools, a pocket booklet, and a QR code that opens **Ask the Bear**, an AI helper on the phone. The semester focus is two situations: checking tire pressure and understanding dashboard warning lights. It doesn't diagnose cars, say a car is safe to drive, or replace a roadside emergency kit. This summary is for a teammate taking over the project.
+**Bear With Me: The Ready Kit** is a colorful, approachable car-care kit, designed for women ages 18–40 with limited automotive experience. It combines an organizer, practical tools, a pocket booklet, and a QR code that opens **Ask the Bear**, an AI helper on the phone. The semester focus is two situations: checking tire pressure and understanding dashboard warning lights. It doesn't diagnose cars, say a car is safe to drive, or replace a roadside emergency kit. This summary is for a teammate taking over the project.
 
 **Why the booklet and app don't always match:** on Nov 12, my instructor recommended leaving the kit and booklet as they were and focusing on the app. Where they differ, the app is current. (Source: Jess's Nov 22 project journal.)
 
