@@ -98,6 +98,8 @@ summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weig
 details p{margin:0 0 12px}
 .sign{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:12px}
 .sign div{border-bottom:2px solid var(--ink);padding:18px 0 4px;font-size:14px;color:var(--muted)}
+.sign .fill{display:block;margin-top:4px;color:var(--ink);font-size:15px;line-height:1.4}
+.sign .fill.sig{min-height:34px}
 .checks{list-style:none;padding:0;margin:8px 0}
 .checks li{padding-left:30px;position:relative;margin:6px 0}
 .checks li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border:2px solid var(--ink);border-radius:4px}
@@ -258,6 +260,17 @@ footer .end span{color:#fff}
   .cover .art .plate{width:3in}.cover .art .stick{width:1.8in}
   .titlecard{break-after:avoid;break-inside:avoid}
   .credits{break-inside:avoid}
+  /* Shadows print as solid gray boxes in some PDF viewers (e.g. Preview), so none in print */
+  *,*::before,*::after{box-shadow:none!important;filter:none!important;text-shadow:none!important}
+  .step figure .ph{outline:1px solid #4A3F5C}
+  figure.wide{border:1px solid var(--line)}
+  /* Keep blocks whole instead of splitting them across pages */
+  .need,.need>div,.roadmap,.note,.expect,.tip,.term,pre,figure,.finish,table.trouble thead,details,.sign,.checks li{break-inside:avoid}
+  .label,h2,h3,h4,summary{break-after:avoid}
+  /* Tighter FAQ so its last question doesn't land alone on a page */
+  details{margin-bottom:2px;padding:0 12px}
+  summary{min-height:30px}
+  details p{margin:0 0 6px}
 }
 </style>
 </head>
@@ -413,7 +426,7 @@ footer .end span{color:#fff}
   <div class="titlecard"><span class="label">Bear With Me · Part 2 · The main workflow</span><h2>A driver's <span class="k">low tire pressure</span> light comes on</h2><span class="stick" aria-hidden="true"></span></div>
   <p>This follows a first-time driver from setting up their car's details to getting the next step for a dashboard light. It covers the two situations the kit is built around: <b>tire pressure</b> and <b>dashboard lights</b>.</p>
   <div class="tip">{{bear}}<p class="bubble">Every screenshot here is the real app. The orange rings point at what to look at.</p></div>
-  <span class="datepill"><b>NOV 29</b>Real app · demo mode · dummy data</span>
+  <span class="datepill"><b>DEC 4</b>Live app · demo mode · dummy data</span>
   <div class="note">Screenshots 1–8 are from the live app (<code>bear-with-me-xi.vercel.app</code>) in demo mode, taken Dec 4, 2026 in a phone-sized browser. Screenshot 9 is the same version (main @ 821d649) running on a computer without a key. The numbered orange rings were added afterwards to point things out; nothing else was changed. All the data is <b>made up</b>: a 2017 Toyota RAV4, 35 PSI, and the roadside number 555-0100.</div>
 
   <div class="step">
@@ -556,7 +569,7 @@ footer .end span{color:#fff}
       <tr><td><span class="symcell">{{sym:oil_pressure}}<span>Pick <b>Oil pressure</b> from the light list</span></span></td><td><span class="chip stop">Stop safely now</span> and a red banner whose first step is to turn the engine off once you've stopped.</td></tr>
       <tr><td><span class="symcell"><span class="dash sos">{{shape:stop}}</span><span>Type <code>I smell gas</code></span></span></td><td>A red banner with a <b>911 line</b> straight away, before the bear even replies.</td></tr>
       <tr><td><span class="symcell">{{sym:check_engine}}<span>Type <code>I don't smell gas, but my check engine light is on and steady</code></span></span></td><td><b>No</b> emergency banner. The app ignores negated statements like "I don't smell gas".</td></tr>
-      <tr><td><span class="symcell">{{sym:high_beam}}<span>Pick <b>High beams on</b></span></span></td><td><span class="chip info">FYI</span>: nothing is wrong with the car.</td></tr>
+      <tr><td><span class="symcell">{{sym:high_beam}}<span>Pick <b>High beams on</b></span></span></td><td><span class="chip info">FYI</span>: informational, no action needed for this indicator.</td></tr>
       <tr><td><span class="symcell">{{sym:master_warning}}<span>Pick <b>Triangle ! (master warning)</b></span></span></td><td><span class="chip unsure">Not sure yet</span>. The bear asks what message is on the screen.</td></tr>
     </tbody>
   </table></div>
@@ -604,7 +617,7 @@ footer .end span{color:#fff}
     <details><summary>Why is the app stricter than the booklet sometimes?</summary>
       <p>Where cars differ, the app takes the stricter advice. For example, ABS and low tire pressure are amber in the booklet, but the app says <span class="chip stop">Stop safely now</span> and <span class="chip check">Stop &amp; check</span>. This was decided during the Oct 30 RAV4 manual review and the Nov 22 safety review. The printed booklet was left unchanged.</p></details>
     <details><summary>What does each urgency label mean?</summary>
-      <p><span class="chip stop">Stop safely now</span> stop driving and get help · <span class="chip check">Stop &amp; check</span> stop somewhere safe and look before deciding · <span class="chip soon">Check soon</span> get it looked at in the next few days · <span class="chip info">FYI</span> nothing's wrong · <span class="chip unsure">Not sure yet</span> not enough information, so the bear asks rather than guesses.</p></details>
+      <p><span class="chip stop">Stop safely now</span> stop driving and get help · <span class="chip check">Stop &amp; check</span> stop somewhere safe and look before deciding · <span class="chip soon">Check soon</span> get it looked at in the next few days · <span class="chip info">FYI</span> informational, no action needed · <span class="chip unsure">Not sure yet</span> not enough information, so the bear asks rather than guesses.</p></details>
     <details><summary>Where do I go next?</summary>
       <p>Read <code>overview.html</code> and <code>test-report.md</code> in this handoff, then the Nov 22 entry of the build record in the kit repo.</p></details>
   </div>
@@ -619,7 +632,12 @@ footer .end span{color:#fff}
     <li>Part 3: each situation showed what the table says.</li>
     <li>Troubleshooting, on purpose: with <code>npm run dev</code> running, go to <code>http://localhost:3000/app/</code> (no <code>?demo</code>), check that the dark Demo bar is gone, and send a message. The error in Screenshot 9 appears.</li>
   </ul>
-  <div class="sign"><div>Validated by</div><div>Date</div><div>Computer / browser</div><div>Changes made after validating</div></div>
+  <div class="sign">
+    <div>Validated by<span class="fill sig">&nbsp;</span></div>
+    <div>Date<span class="fill">Validated Nov 29, 2026 (followed every step on my Mac). Signed Dec 4, 2026, after the screenshots were retaken; the steps didn't change.</span></div>
+    <div>Computer / browser<span class="fill">MacBook (Apple silicon) / Chrome 158</span></div>
+    <div>Changes made after validating<span class="fill">Clarified the Node.js installation instructions and the steps for opening the terminal after following the guide myself. Dec 4: screenshots retaken from the live app with the new logo; layout and wording updates.</span></div>
+  </div>
 </section>
 
 <section id="credits">
@@ -631,7 +649,7 @@ footer .end span{color:#fff}
       <dt>App version</dt><dd><code>bear-with-me</code> main @ 821d649 (Dec 4, 2026), run locally in demo mode. Jess's Nov 29 check was on 0c12663 (Nov 22), which has the same steps; the only change since is the new bear logo and app icons.</dd>
       <dt>Screenshots</dt><dd>App screens captured with Playwright on Dec 4, 2026: 1–8 from the live app in demo mode, 9 from main @ 821d649 run locally without a key. Dummy data (a 2017 Toyota RAV4, roadside number 555-0100). nodejs.org on Nov 29, 2026</dd>
       <dt>Written with</dt><dd>Claude (AI-assisted drafting, screenshots and layout)</dd>
-      <dt>Checked by</dt><dd>Jessica Boyd, following every step on a Mac (Nov 29, 2026); her fixes are in Part 1, Steps 1 and 3</dd>
+      <dt>Checked by</dt><dd>Jessica Boyd, following every step on her MacBook with Chrome 158 (Nov 29, 2026); signed Dec 4, 2026. Her fixes are in Part 1, Steps 1 and 3</dd>
       <dt>Brand</dt><dd>Bear With Me design system and Jessica Boyd's Canva scrapbook elements (the bear logo, READY plate and paper)</dd>
       <dt>Safety</dt><dd>Ask the Bear gives guidance, not a diagnosis. A mechanic and your owner's manual have the final word.</dd>
     </dl>

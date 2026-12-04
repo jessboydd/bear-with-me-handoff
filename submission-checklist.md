@@ -7,7 +7,7 @@ The assignment's 12 final checks, with where each one is met. Tick them off befo
 | ☐ | Infographic exported; labels fact-checked | `infographic.png`, `infographic.svg`, `infographic-process.md` | Built (app fonts, Dec 4 results). **Jess:** confirm the 1 row marked ⚠ (the model name on Vercel) |
 | ☐ | Self-contained HTML overview opens locally; two interactions work | `overview.html` (5 interactions incl. the real app in demo mode, all tested Dec 4) | Built. **Jess:** open it from the unzipped folder and click through, on your phone too |
 | ☐ | Text and visual/interactive versions kept and compared | `overview-text.md` vs `overview.html`; the comparison goes in `reflection.md` | Text version done; **comparison to write** |
-| ☐ | Guide with one end-to-end workflow, troubleshooting, personally checked | `guide.pdf`; your signed copy | Done. Fonts changed Dec 4 (no wording or steps changed; still 19 pages, form on p. 18). **Jess:** sign the current page 18 for `guide-signed.pdf` |
+| ☐ | Guide with one end-to-end workflow, troubleshooting, personally checked | `guide.pdf`; your signed copy | Done. Dec 4: phone mockups, live-app screenshots, page breaks fixed, form filled in (18 pages, form on p. 17). **Jess:** sign "Validated by" on p. 17 and save as `guide-signed.pdf` |
 | ☐ | At least five real screenshots, explained or annotated | 9 app screenshots in `guide.pdf` | Done |
 | ☐ | 30–90 second MP4, three scenes, motion, real footage | `showcase.mp4`; see `video-plan.md` | **To make in Canva** |
 | ☐ | Two documented workflows with real visual evidence, AI-operated | `test-report.md`, `screenshots/`, `evidence/` | Done |
