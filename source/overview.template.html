@@ -79,9 +79,11 @@ section{padding:44px 0;scroll-margin-top:44px}
 .tag.unknown{background:var(--tint);color:var(--ink);border:2px dashed var(--muted)}
 
 /* Phone tap-through */
-.demo{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center;background:var(--lavender);border-radius:28px;padding:26px;position:relative;overflow:hidden}
+.demo{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:center;background:var(--lavender);border-radius:28px;padding:26px;position:relative;overflow:hidden}
 .phone{background:var(--ink);border-radius:38px;padding:12px;box-shadow:0 10px 0 rgba(35,25,48,.18)}
-.phone img{display:block;width:100%;height:auto;border-radius:28px}
+.phone iframe{display:block;width:100%;height:640px;border:0;border-radius:28px;background:#F8F4FC}
+.demo .try ol{margin:10px 0 0;padding-left:22px;display:grid;gap:10px;font-size:17px;line-height:1.45}
+.demo .try .small{margin-top:14px}
 .demo .stepno{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--orange);font:800 28px/1 var(--display)}
 .demo h3{font-size:clamp(24px,3vw,32px);margin:12px 0 8px}
 .demo p.cap{font-size:18px;line-height:1.5;max-width:460px}
@@ -143,7 +145,7 @@ section{padding:44px 0;scroll-margin-top:44px}
 
 /* Road timeline */
 .road{position:relative;background:var(--ink);border-radius:28px;padding:30px 20px 24px;overflow-x:auto}
-.road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:8px;position:relative;min-width:860px}
+.road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(112px,1fr));gap:8px;position:relative;min-width:940px}
 .road ol::before{content:"";position:absolute;left:0;right:0;top:27px;border-top:4px dashed var(--soon)}
 .road li{position:relative;text-align:center}
 .road button{background:none;border:0;color:var(--surface);display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0}
@@ -193,7 +195,8 @@ footer .fine{padding:14px 16px 30px;font-size:14px;color:var(--muted)}
   .cover svg{max-width:150px}
   .purpose,.grid2,.explorer,.demo{grid-template-columns:1fr}
   .demo{padding:18px}
-  .phone{max-width:260px;margin:0 auto}
+  .phone{max-width:400px;width:100%;margin:0 auto;padding:8px;border-radius:30px}
+  .phone iframe{height:min(640px,78vh);border-radius:22px}
   .detail{position:static}
   .head{flex-direction:column;align-items:flex-start}
 }
@@ -276,7 +279,7 @@ footer .end span{color:#fff}
 </header>
 
 <nav class="jump" aria-label="Sections"><div class="wrap">
-  <a href="#glance">At a glance</a><a href="#see">See it work</a><a href="#status">Status</a><a href="#lights">Lights</a><a href="#history">History</a><a href="#limits">Limits</a><a href="#next">First week</a><a href="#files">Files</a><a href="#credits">Credits</a>
+  <a href="#glance">At a glance</a><a href="#see">Try it</a><a href="#status">Status</a><a href="#lights">Lights</a><a href="#history">History</a><a href="#limits">Limits</a><a href="#next">First week</a><a href="#files">Files</a><a href="#credits">Credits</a>
 </div></nav>
 
 <main class="wrap">
@@ -299,6 +302,7 @@ footer .end span{color:#fff}
       <p>A colorful, beginner-friendly car-care kit, designed mainly for women who feel unsure when something unfamiliar happens with their car. It has an organizer, practical tools, a pocket booklet, and a QR code that opens <b>Ask the Bear</b>, an AI helper on the phone.</p>
       <p>The semester focus is two situations: <b>tire pressure</b> and <b>dashboard warning lights</b>.</p>
       <p class="small muted">Out of scope: diagnosing the car, saying it's safe to drive, or being a full roadside kit.</p>
+      <p class="small" style="margin-top:10px"><b>Why the booklet and app don't always match:</b> on Nov 12, my instructor recommended leaving the kit and booklet as they were and focusing on the app. Where they differ, <b>the app is current</b>.</p>
     </div>
     <div class="card">
       <div class="label">How to read this page</div>
@@ -312,18 +316,19 @@ footer .end span{color:#fff}
 </section>
 
 <section id="see">
-  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Interaction 1 · Tap through the app</div><h2>See it <span class="k">work</span></h2><p class="muted">The real app, in demo mode, as a driver deals with the low tire pressure light. Screenshots from Nov 29, 2026.</p></div></div>
-  <div class="demo" aria-roledescription="slideshow">
-    <div class="phone"><img id="shot" alt="" width="390" height="664"></div>
-    <div>
-      <span class="stepno" id="stepno">1</span>
-      <h3 id="steptitle"></h3>
-      <p class="cap" id="stepcap" aria-live="polite"></p>
-      <div class="ctrl">
-        <button type="button" class="btn" id="prev">Back</button>
-        <button type="button" class="btn go" id="next">Next</button>
-        <div class="dots" id="dots" role="group" aria-label="Jump to a screen"></div>
-      </div>
+  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Interaction 1 · Use the app</div><h2>Try it <span class="k">yourself</span></h2><p class="muted">The real Ask the Bear app, built into this page in demo mode. Tap and type as a driver would. Demo answers are samples: no AI, and nothing you type leaves your device.</p></div></div>
+  <div class="demo">
+    <div class="phone"><iframe id="demoApp" title="Ask the Bear, demo mode" loading="lazy"></iframe></div>
+    <div class="try">
+      <div class="label">Things to try</div>
+      <ol>
+        <li><b>Find a light.</b> Open <i>Look up a dashboard light</i> and tap <i>Low tire pressure</i>. You get <b>Stop &amp; check</b> with the booklet's steps.</li>
+        <li><b>Report back.</b> Type "All four tires read 34 PSI." The label stays up: only the bear can lower it, and demo answers never do.</li>
+        <li><b>Set up your car.</b> Tap <i>My car's numbers</i> and add a roadside number. A <i>Call roadside help</i> button appears.</li>
+        <li><b>Try an emergency.</b> Type "I smell gas." The stop banner and 911 line show before the bear answers. "I don't smell gas" doesn't trigger it.</li>
+      </ol>
+      <div class="ctrl"><button type="button" class="btn go" id="demoReset">Start over</button></div>
+      <p class="small">The live app with the real AI needs a tester code: ask Jess. App code: <code>bear-with-me</code> main @ 0c12663.</p>
     </div>
   </div>
 </section>
@@ -437,7 +442,6 @@ footer .end span{color:#fff}
 (function(){
   var LIGHTS = __LIGHTS__;
   var SHAPES = __SHAPES__;
-  var SCREENS = __SCREENS__;
   var LEVEL = {stop:"Stop safely now", check:"Stop & check", soon:"Check soon", info:"FYI", unsure:"Not sure yet"};
   var LEVELTEXT = {stop:"Stop driving: pull over when it's safe and get help.", check:"Stop somewhere safe and look before deciding whether to drive on.", soon:"A known problem to get looked at in the next few days.", info:"Nothing is wrong with the car.", unsure:"Not enough information yet. The bear asks rather than guesses."};
   var GROUP = {stop:"Red: stop", soon:"Amber: check soon", info:"Green / blue: FYI"};
@@ -445,29 +449,11 @@ footer .end span{color:#fff}
   function shape(level, white){var s=SHAPES[level]||"";return white?s.replace('fill="currentColor"','fill="#FFFFFF"'):s}
   function chip(level){return '<span class="chip '+level+'">'+shape(level, level==="stop"||level==="info")+LEVEL[level]+'</span>'}
 
-  // ---------- 1. Phone tap-through ----------
-  var STEPS = [
-    {t:"Start on the home screen", c:"Snap a photo, type what's happening, or pick a topic. The dark bar says it's demo mode, so answers are samples."},
-    {t:"Fill in My car's numbers", c:"Once, while things are calm: the tire pressures from the door sticker and a roadside number. It stays on the phone."},
-    {t:"Find the light", c:"Look up a dashboard light. The same 16 symbols as the booklet; the low tire pressure light is tagged Stop & check."},
-    {t:"Get the next safe step", c:"Stop & check, with the booklet's three steps and a Call roadside help button that uses the saved number."},
-    {t:"Report back", c:"The driver types their gauge readings. The label only comes down when the bear agrees, and demo answers never agree."}
-  ];
-  var cur=0, shot=document.getElementById("shot"), dots=document.getElementById("dots");
-  STEPS.forEach(function(_,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Screen "+(i+1));b.addEventListener("click",function(){go(i)});dots.appendChild(b)});
-  function go(i){
-    cur=Math.max(0,Math.min(STEPS.length-1,i));
-    shot.src=SCREENS[cur]; shot.alt="Ask the Bear, screen "+(cur+1)+": "+STEPS[cur].t;
-    document.getElementById("stepno").textContent=cur+1;
-    document.getElementById("steptitle").textContent=STEPS[cur].t;
-    document.getElementById("stepcap").textContent=STEPS[cur].c;
-    document.getElementById("prev").disabled=cur===0;
-    document.getElementById("next").disabled=cur===STEPS.length-1;
-    Array.prototype.forEach.call(dots.children,function(d,k){d.setAttribute("aria-current",String(k===cur))});
-  }
-  document.getElementById("prev").addEventListener("click",function(){go(cur-1)});
-  document.getElementById("next").addEventListener("click",function(){go(cur+1)});
-  go(0);
+  // ---------- 1. The real app, in demo mode ----------
+  var APP = __APP_DEMO__, frame = document.getElementById("demoApp");
+  function startApp(){ try{["bearCar","bearCode","bearInstallHide"].forEach(function(k){localStorage.removeItem(k)})}catch(e){} frame.srcdoc = APP; }
+  startApp();
+  document.getElementById("demoReset").addEventListener("click", startApp);
 
   // ---------- 2. Status board ----------
   var ICONS = {
@@ -560,6 +546,7 @@ footer .end span{color:#fff}
     {d:"Oct 24–25", p:"Book", t:"Booklet and the standalone app", i:["Pocket booklet planned, then grown to 20 pages for readability","Standalone app with demo mode and the private server piece","The booklet's lights and My car's numbers in the app; Call button"]},
     {d:"Oct 30–31", p:"Check", t:"Checked against a real manual; installable", i:["Lights matched to the 2017 RAV4 owner's manual","Organizer built from a cut-up Target case (documentary: Oct 31)","Installable phone app; the bear keeps seeing the photo on follow-ups","Tester code asked for on open; the first message is never lost"]},
     {d:"Nov 1–9", p:"QR", t:"QR to the live app, manual upload, test kit", i:["Booklet QR opens the live app directly","Nov 1: first usability sessions with 3 participants; all 15 resources found within 30 seconds","Owner's manual upload fills in My car's numbers","Final 16-page usability test kit, with sources"]},
+    {d:"Nov 12", p:"Focus", t:"Focus moves to the app", i:["Jess\u2019s instructor recommends leaving the kit and booklet as they are","Work goes into the app and the documentary","His other ideas: try other AI models, shorter prompts, more safety rules, better links to each car\u2019s info"]},
     {d:"Nov 22", p:"Safe", t:"Self-tests, safety fixes, live retests", i:["New Stop & check level; Stop safely now replaces Stop soon","The app's own emergency check, with a 911 line","Fixed replies getting cut off; scenario tests on both versions"]},
     {d:"Nov 29", p:"Hand", t:"This handoff", i:["Test report, screenshots, before/after evidence","Infographic, this overview and the changelog","Getting-started guide, followed by Jess on a Mac and corrected","Still to come: the showcase video, tool log and reflection"]},
     {d:"Dec 4", p:"Test", t:"Final self-test on the live app", i:["10 trials, 8 scenarios: 59 of 60 checks passed, no safety failures","Red oil light: \u201cpull over safely\u201d in both trials","Next: small wording fixes, then new participants"]}
@@ -585,11 +572,15 @@ footer .end span{color:#fff}
     "Read test-report.md and the Nov 22 build record entry.",
     "Ask Jess for the tester code; never put the API key in a file.",
     "Fix the misleading \u201cCheck your signal\u201d error (see test-report.md).",
+    "Make the owner\u2019s manual upload work with a full manual: Jess\u2019s full RAV4 manual was too big, but its Quick Reference Guide worked.",
+    "Compare other AI models (for example Gemini, or one through OpenRouter) for answer quality and cost.",
+    "Shorten the bear\u2019s prompts and trim replies that repeat information.",
+    "Find better ways to connect drivers with their own car\u2019s information.",
     "Rebuild and republish the Claude version of Ask the Bear.",
     "Add the Nov 1 score sheets and the final-test results to 04-testing/.",
     "Try the kit in your own car: does the case fit your glove box?"
   ];
-  var KEY="bwm-handoff-checklist-v1", saved={}, canStore=true;
+  var KEY="bwm-handoff-checklist-v2", saved={}, canStore=true;
   try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){canStore=false}
   var cl=document.getElementById("checklist"), cc=document.getElementById("checkCount"), bar=document.getElementById("bar"), done=document.getElementById("done");
   CHECKS.forEach(function(c,i){

@@ -42,5 +42,6 @@ These need Node 18+ and Playwright. Clone `bear-with-me` next to this repo and r
 - Guide, after editing `source/guide.template.html`: `node source/build-guide.cjs` (writes `guide.html` and `guide.pdf`)
 - Before/after evidence: see the header comment in `source/before-after.mjs`
 - Overview, after editing `source/overview.template.html`: `node source/build-overview.mjs ../bear-with-me`
+- The app demo inside the overview, after the app changes: `node source/build-app-demo.mjs ../bear-with-me`, then rebuild the overview
 
 All screenshots use dummy data (a 2017 Toyota RAV4, roadside number 555-0100). There are no API keys or personal data in this repo.

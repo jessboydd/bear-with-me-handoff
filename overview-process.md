@@ -40,11 +40,15 @@ The assignment says: *before generating a dashboard, have AI ask who will use it
 - Whether a final logo has been chosen
 - Whether the Claude artifact version has been rebuilt
 - Whether to keep "designed mainly for women…" as the audience wording
-- Any changes to the first-week checklist
+- ~~Any changes to the first-week checklist~~ Dec 4: Jess added four tasks from her Nov 12 meeting and Nov 22 journal (the full-manual upload, other AI models, shorter prompts, better links to each car's info)
+## Version 4: the real app on the page, and the Nov 12 pivot (Dec 4, 2026)
+
+Jess asked: "Could we put the interactive demo mode screen on the html site for someone to click on, on a phone?" She chose to replace the 5-screenshot tap-through with the real app. `source/build-app-demo.mjs` joins the app's `lights.js`, `safety.js` and `app.js` (main @ 0c12663) into `source/app-demo.html`, always in demo mode, and the overview shows it in a phone frame. It works offline, and nothing typed is sent anywhere. Jess also asked to note that on Nov 12 her instructor recommended focusing on the app, which is why the booklet and app don't always match (from her Nov 22 project journal). That's now near the top, on the history road and in the changelog.
+
 - ~~The results of the final self-test~~ Added Dec 4 from Jess's Notion page "December 4: Final App Testing" (the test ran on Dec 4, not Dec 2 as first labeled)
 
 ## Checks
 
-- All 5 interactions were tested in a browser at desktop and phone width after each version: the phone tap-through, the status filter and expanding cards, the light lookup, the history road, and the checklist with its saved ticks and "You did it!".
+- All 5 interactions were tested in a browser at desktop and phone width after each version: the phone demo (now the real app: tested Dec 4 on a phone and a desktop, with the tire light, "I smell gas" and Start over; the page doesn't jump when the app scrolls), the status filter and expanding cards, the light lookup, the history road, and the checklist with its saved ticks and "You did it!".
 - The file opens on its own, offline. Only the Google fonts need a connection, and it falls back to system fonts without one.
 - No API keys, tester codes or personal data. The Nov 1 testers aren't named.

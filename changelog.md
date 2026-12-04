@@ -71,6 +71,16 @@ App PRs app#12, app#13, app#14, app#15. All merged Nov 22.
 
 ---
 
+## Nov 12, 2026: Focus moves to the app
+
+*A project decision, not a commit. Source: Jess's Nov 22 project journal.*
+
+- Jess's instructor recommended leaving the physical kit and booklet as they were and focusing on the app and the documentary. Jess also chose not to do another round of booklet printing.
+- **The kit and booklet weren't updated after this.** Where the booklet and app differ, the app is current.
+- His other suggestions, still open: try other AI models, shorten the system prompts, add more safety rules, and find better ways to connect drivers with their own car's information.
+
+---
+
 ## Nov 8–9, 2026: Owner's manual upload
 
 App PRs app#9 and app#11 (merged Nov 8). Kit PRs kit#6, kit#8 and kit#9 (merged Nov 8), and kit#10 and kit#11 (merged Nov 9).

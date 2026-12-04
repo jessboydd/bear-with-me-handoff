@@ -17,7 +17,7 @@ Compare `overview-text.md` with `overview.html`. Try finding these three things 
 - the status of the owner's manual upload;
 - what the ABS light means in the app;
 - what's still unknown.
-- *Likely points:* the text is quicker to skim top to bottom and prints well. The interactive one is faster for one specific question (filters, tapping a light) and shows things text can't (real symbols, the phone walkthrough). But it hides detail behind taps.
+- *Likely points:* the text is quicker to skim top to bottom and prints well. The interactive one is faster for one specific question (filters, tapping a light) and shows things text can't (real symbols, the real app to tap through in demo mode). But it hides detail behind taps.
 - **Omissions:** the text has no light-by-light facts; the interactive one only shows sources after you tap.
 - **Best context:** text for an email or a printout; interactive for a first working session.
 - *Also worth a line:* your feedback that v1 was "just a bunch of words" led to v2.
