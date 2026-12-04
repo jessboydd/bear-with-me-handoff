@@ -365,7 +365,7 @@ footer .end span{color:#fff}
       <li><span>Light facts come from <b>one car's manual</b> (2017 RAV4), kept generic.</span></li>
       <li><span>The live AI was checked only in <b>Jess's own simulated trials</b> (Nov 22 and Dec 4), not real emergencies or new users.</span></li>
       <li><span>20 of 70 live replies ran a little long (Nov 22).</span></li>
-      <li><span>The Claude version is <b>behind</b> the live app.</span></li>
+      <li><span>The Claude version is an <b>early prototype</b> (Oct 30), kept on purpose. It's not for real advice; the live app is current.</span></li>
       <li><span>With no API key, the error wrongly says "Check your signal".</span></li>
     </ul></div>
     <div class="card"><h3>About the kit and testing</h3><ul class="limits">
@@ -481,7 +481,7 @@ footer .end span{color:#fff}
     {area:"App", s:"built", i:"cloud", t:"Live app on Vercel with a tester code", d:"bear-with-me-xi.vercel.app/app/. The build record reports 0 of 70 replies cut off in the Nov 22 live runs.", src:"README + build record, Nov 22 (not re-run here)"},
     {area:"App", s:"built", i:"doc", t:"Owner's manual upload", d:"The phone reads the PDF and sends only the useful pages' text. The driver confirms each fact before it's saved.", src:"Added Nov 9 (fd81450)"},
     {area:"App", s:"built", i:"phone", t:"Installable phone app, works offline", d:"Add it to the home screen. The light lookup works without AI.", src:"Added Oct 31 (c233e38)"},
-    {area:"App", s:"next", i:"bear", t:"Rebuild the Claude artifact version", d:"It's behind the live app. Rebuild it with tools/build-claude-version.py.", src:"Build record, Nov 22"},
+    {area:"App", s:"built", i:"bear", t:"Claude version: an early prototype", d:"From Oct 30, kept on purpose to show where the app started. It doesn\u2019t have the Nov 22 safety fixes (for example, a low tire light says Check soon instead of Stop & check), so don\u2019t use it for real advice. The live app is current.", src:"Jess, Dec 4; kit repo website/ask-the-bear.html"},
     {area:"App", s:"next", i:"chat", t:"Trim over-long replies", d:"20 of 70 live replies ran a little over the word limit.", src:"Build record, Nov 22"},
     {area:"App", s:"next", i:"wrench", t:"Fix a misleading error message", d:"With no API key set, sending a message says “Check your signal”. The real cause is that the server isn't set up.", src:"Found Nov 29 while writing the guide; Jess saw it on her Mac"},
     {area:"Kit", s:"verified", i:"qr", t:"QR code opens the live app", d:"On p. 18 and the back cover. Scanned from the print file at 300 dpi.", src:"Build record, Nov 1"},
@@ -576,11 +576,10 @@ footer .end span{color:#fff}
     "Compare other AI models (for example Gemini, or one through OpenRouter) for answer quality and cost.",
     "Shorten the bear\u2019s prompts and trim replies that repeat information.",
     "Find better ways to connect drivers with their own car\u2019s information.",
-    "Rebuild and republish the Claude version of Ask the Bear.",
     "Add the Nov 1 score sheets and the final-test results to 04-testing/.",
     "Try the kit in your own car: does the case fit your glove box?"
   ];
-  var KEY="bwm-handoff-checklist-v2", saved={}, canStore=true;
+  var KEY="bwm-handoff-checklist-v3", saved={}, canStore=true;
   try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){canStore=false}
   var cl=document.getElementById("checklist"), cc=document.getElementById("checkCount"), bar=document.getElementById("bar"), done=document.getElementById("done");
   CHECKS.forEach(function(c,i){

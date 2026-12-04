@@ -68,7 +68,7 @@ App PRs app#12, app#13, app#14, app#15. All merged Nov 22.
 
 ### Known issues
 - 20 of 70 live replies ran a little over the word limit. *Source: kit build record, Nov 22.*
-- The Claude artifact version of Ask the Bear is behind the live app. *Source: kit build record, Nov 22.*
+- The Claude artifact version of Ask the Bear is behind the live app. *Source: kit build record, Nov 22.* **Dec 4:** Jess is keeping it behind on purpose as an early prototype (Oct 30); it isn't for real advice.
 - The four self-tests haven't been redone by hand on the live app yet. *Source: kit build record, Nov 22.*
 - The verification record doesn't say which manual page supports which light, which edition of the manual was used, or who checked what (`4bb0e1b`).
 
