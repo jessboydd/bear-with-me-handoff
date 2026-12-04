@@ -60,7 +60,7 @@ The assignment asks for at least three tools investigated and at least two used.
 - **Tasks:** found the documentary footage, B-roll, title cards and Canva assets for planning the showcase video ([`video-plan.md`](video-plan.md)), without downloading the large files.
 - **Usefulness:** high for planning. It turned "the footage is in the Drive folder" into a shot list with real file names.
 
-### 6. ffmpeg, with Playwright, for the draft showcase video
+### 6. ffmpeg, with Playwright, for the showcase video's animations
 - **Source and version:** ffmpeg 6.1.1, already installed in the cloud session; Playwright 1.63.0 captured the frames.
 - **Tasks:** built a 64-second vertical **reference draft** of the showcase video in the style of Jess's Dec 1 sizzle reel and documentary, plus 9 animation clips for Canva. (A first 16:9 version was replaced after Jess asked for her Canva style.) To make it, Claude:
   - cut 6 of Jess's real B-roll clips from Drive (iPhone HEVC, rotated to vertical);
@@ -72,6 +72,9 @@ The assignment asks for at least three tools investigated and at least two used.
   - the orange step circles first rendered without their numbers;
   - two Drive clips were over the connector's 10 MB limit, so the app scene uses Claude's own app recording instead.
 - **Usefulness:** good for a timed, on-brand reference. Canva is easier for the final edit, music and fine-tuning.
+
+- **Dec 4, 2026: the 16:9 showcase clips.** For Jess's product-workflow showcase, Claude made 9 full-frame scenes and 5 transparent overlays (WebM and QuickTime Animation MOV) in `video-clips-16x9/`, from `source/video/showcase-16x9.html` and `render-showcase.cjs`. They reuse real assets only: the booklet's v3 print-proof pages, the real QR code, the app's own symbols and icons, Jess's logo and READY plate, and a new Playwright recording of the **live app** in demo mode. No narration, music or sound effects are in them; Jess adds those in Canva.
+  - **Claude's own fixes:** highlight rings first circled the wrong lines on the booklet pages; the Snap/Type/Pick tiles overlapped and ran past the safe margin; the STOP & CHECK chip inherited the wrong font inside cards; the ProRes overlays were 27–74 MB each, so they were re-encoded as QuickTime Animation (5–14 MB).
 
 ### 7. Canva, with Canva Audio and the GIPHY app
 - **Source and version:** Canva Pro (web).

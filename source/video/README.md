@@ -1,4 +1,24 @@
-# Showcase draft video: how it's made
+# Showcase video: how the clips are made
+
+## Dec 4, 2026: the 16:9 product-workflow clips (current)
+
+`video-clips-16x9/` holds the animation clips for the final showcase, built in Canva. The scene list, timeline and accuracy notes are in [`../../video-plan.md`](../../video-plan.md).
+
+- `showcase-16x9.html`: every scene, 1920 × 1080. Each scene is a short list of timed elements (what appears, when, and how it moves), so wording and timing are easy to change.
+- `render-showcase.cjs`: renders each scene frame by frame with Playwright, then ffmpeg encodes full-frame scenes to MP4 and overlays to transparent WebM and QuickTime Animation MOV, plus a preview MP4.
+- `showcase-assets/`: the real assets the scenes use (booklet pages cropped from the v3 print proof, the QR code, the app's icons, the logo and READY plate, the live app's home screenshot).
+- `record-app.cjs`: records the live app (demo mode): light list → Low tire pressure → STOP & CHECK → steps.
+
+To rebuild:
+```bash
+node source/video/record-app.cjs rec
+ffmpeg -ss 3.2 -i rec/app-tire-light.webm -vf fps=30 -q:v 2 rec/frames/%04d.jpg
+node source/video/render-showcase.cjs rec/frames video-clips-16x9
+```
+Add scene names at the end to render only those. No audio is added to any clip.
+
+## Dec 2, 2026: the earlier 9:16 draft
+
 
 `showcase-draft.mp4` is a **reference draft** for building the real showcase video in Canva. It's watermarked "Draft · reference for Canva" and has no audio. The pieces in `video-clips/` are separate animations to drop into Canva.
 

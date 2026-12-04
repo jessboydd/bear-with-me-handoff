@@ -1,0 +1,196 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Bear With Me · Showcase (Part 3) scene animations, 1920 x 1080.
+     Rendered frame by frame by render-showcase.cjs: ?clip=<id> picks a scene, window.setTime(t) draws time t.
+     Everything shown is real: the app's own symbols, urgency shapes and icons (app/app.js, app/lights.js),
+     Jess's bear logo and READY plate, pages from the booklet's v3 print proof, the booklet's real QR code,
+     and a recording of the live app in demo mode. Nothing is drawn to look like an app screen. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700;800;900&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--lav:#B997F8;--orange:#FF7044;--ink:#231930;--purple:#7A5BC4;--surf:#F8F4FC;--tint:#F0EAF8;--cream:#F4F1EA;--stop:#C42B3C;--soon:#F2B705;--info:#2E7D4F;--muted:#665D70;
+  --d:"Roboto Condensed","Arial Narrow",sans-serif;--b:Figtree,Arial,sans-serif}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:var(--b);color:var(--ink)}
+.bg-lav{background:var(--lav)} .bg-ink{background:#140E1C} .bg-surf{background:var(--surf)}
+.el{position:absolute;will-change:transform,opacity}
+.checker{position:absolute;left:0;right:0;height:28px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surf) 0 50%) 0 0/28px 28px}
+.checker.lav{background:repeating-conic-gradient(var(--lav) 0 25%,var(--surf) 0 50%) 0 0/28px 28px}
+.strip{width:150px;height:18px;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/18px 18px}
+.kicker{font:800 26px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--purple)}
+.h1{font:900 112px/.95 var(--d);letter-spacing:-.01em;margin:0}
+.h2{font:900 76px/1 var(--d);letter-spacing:-.005em;margin:0}
+.k{color:var(--purple)} .w{color:#fff}
+.sub{font:600 34px/1.3 var(--b)}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:999px;padding:14px 28px;font:800 28px/1 var(--d);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.pill.lav{background:var(--lav);color:var(--ink)} .pill svg{width:30px;height:30px}
+.card{background:#fff;border-radius:28px;box-shadow:0 16px 40px rgba(35,25,48,.22)}
+.chip{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:12px 26px 12px 16px;font:800 34px/1 var(--d);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.chip svg{width:38px;height:38px}
+/* Chips inside cards and callouts keep the app's own label style (those blocks style their <span> text) */
+.stop .chip,.callout .chip{display:inline-flex!important;font-family:var(--d)!important;font-weight:800!important;line-height:1!important;color:var(--ink)!important;margin:0!important}
+.stop .chip svg,.callout .chip svg{flex:none}
+.phone{background:var(--ink);border-radius:56px;padding:34px 16px 26px;box-shadow:0 20px 50px rgba(35,25,48,.3)}
+.phone::before{content:"";position:absolute;left:50%;top:13px;width:90px;height:9px;margin-left:-45px;background:#4A3F5C;border-radius:5px}
+.phone .scr{width:100%;height:100%;border-radius:16px;overflow:hidden;background:var(--surf)}
+.phone .scr img{display:block;width:100%}
+.callout{display:flex;gap:20px;align-items:flex-start;background:#fff;border-radius:24px;padding:24px 30px;box-shadow:0 10px 26px rgba(35,25,48,.18);width:620px}
+.callout .n{flex:none;width:58px;height:58px;border-radius:50%;background:var(--orange);font:900 34px/58px var(--d);text-align:center}
+.callout b{display:block;font:800 36px/1.1 var(--d);margin-bottom:6px}
+.callout span{font:500 27px/1.35 var(--b);color:#3B3348}
+.ring{position:absolute;border:7px solid var(--orange);border-radius:22px;box-shadow:0 0 0 7px rgba(255,112,68,.25)}
+.dis{background:var(--ink);color:#fff;border-radius:18px;padding:18px 30px;font:600 28px/1.2 var(--b)}
+.dis b{color:var(--lav)}
+.tile{width:270px;background:#fff;border-radius:30px;padding:30px;box-shadow:0 12px 30px rgba(35,25,48,.18);text-align:left}
+.tile .ic{width:84px;height:84px;border-radius:22px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.tile .ic svg{width:48px;height:48px}
+.tile b{display:block;font:900 48px/1 var(--d);text-transform:uppercase;letter-spacing:.02em}
+.tile span{display:block;font:500 27px/1.3 var(--b);margin-top:10px;color:#3B3348}
+.stop{width:300px;text-align:center}
+.stop .card{padding:20px;height:230px;display:flex;align-items:center;justify-content:center}
+.stop b{display:block;font:800 34px/1.1 var(--d);margin-top:16px}
+.stop span{display:block;font:500 24px/1.3 var(--b);color:#3B3348;margin-top:6px}
+.disc{width:64px;height:64px;border-radius:50%;background:var(--orange);border:6px solid var(--ink);font:900 34px/52px var(--d);text-align:center;box-sizing:border-box}
+</style></head>
+<body><div id="stage"></div>
+<script>
+const A = __ASSETS__, I = __ICONS__, AS = "__A__", REC = __REC__;
+const P = new URLSearchParams(location.search), CLIP = P.get("clip");
+const stage = document.getElementById("stage");
+const ease = k => 1 - Math.pow(1 - k, 3), back = k => { const c = 1.70158; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const L = id => A.lights.find(l => l.id === id);
+const sym = (id, size, glow) => { const l = L(id); return `<div style="width:${size}px;height:${size}px;color:${glow || l.glow}">${l.symbol.replace("<svg ", `<svg width="${size}" height="${size}" `)}</div>`; };
+const shape = (lv, color) => A.shapes[lv].replace(/currentColor/g, color);
+const ico = (name, color) => I[name].replace('stroke="currentColor"', `stroke="${color || "currentColor"}"`);
+// Elements: [html, css, tIn, tOut, anim, dur]
+let ELS = [], CUSTOM = null, BG = "", DUR = 0;
+function add(html, css, tIn, tOut = 1e9, anim = "up", dur = .55) { ELS.push({ html, css, tIn, tOut, anim, dur }); }
+function build() {
+  stage.className = BG; stage.innerHTML = "";
+  ELS.forEach(e => { const d = document.createElement("div"); d.className = "el"; d.style.cssText = e.css; d.innerHTML = e.html; e.node = d; stage.appendChild(d); });
+}
+function animate(e, t) {
+  const pin = e.anim === "none" ? 1 : cl((t - e.tIn) / e.dur), pout = cl((e.tOut - t) / .4);
+  const k = Math.min(pin, pout), q = ease(k);
+  let tf = "";
+  if (t < e.tIn || t > e.tOut) { e.node.style.opacity = 0; return; }
+  switch (e.anim) {
+    case "up": tf = `translateY(${(1 - q) * 40}px)`; break;
+    case "left": tf = `translateX(${(1 - q) * -60}px)`; break;
+    case "right": tf = `translateX(${(1 - q) * 60}px)`; break;
+    case "pop": tf = `scale(${0.6 + 0.4 * (pin < 1 ? back(pin) : 1)})`; break;
+    case "drop": tf = `translateY(${(1 - (pin < 1 ? back(pin) : 1)) * -120}px) rotate(${(1 - q) * -6}deg)`; break;
+    case "wipe": e.node.style.clipPath = `inset(0 ${(1 - q) * 100}% 0 0)`; break;
+  }
+  e.node.style.opacity = e.anim === "wipe" ? (k > 0 ? 1 : 0) : q;
+  if (e.anim !== "wipe") e.node.style.transform = tf + (e.node.dataset.base || "");
+}
+window.setTime = async t => { ELS.forEach(e => animate(e, t)); if (CUSTOM) await CUSTOM(t); };
+const strips = () => { add('<div class="checker" style="top:0"></div>', "left:0;top:0;width:1920px;height:28px", 0, 1e9, "none"); add('<div class="checker" style="top:0"></div>', "left:0;top:1052px;width:1920px;height:28px", 0, 1e9, "none"); };
+const kickerH = (kick, h, css, t, cls = "h2") => { add(`<div class="strip"></div><div class="kicker" style="margin:16px 0 12px">${kick}</div><div class="${cls}">${h}</div>`, css, t, 1e9, "up", .6); };
+
+const SCENES = {
+// 1 · A light comes on (9 s): the app's real tire-pressure symbol lights up on a dark dash.
+"SC01-light-comes-on": () => { BG = "bg-ink"; DUR = 9;
+  add(`<div id="glowbox" style="width:340px;height:340px;border-radius:70px;background:#1F1729;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px #2E2440">${sym("tpms", 210, "#3A3048")}</div>`, "left:790px;top:220px", 0, 1e9, "none");
+  add(`<div id="lit" style="width:340px;height:340px;display:flex;align-items:center;justify-content:center">${sym("tpms", 210)}</div>`, "left:790px;top:220px", 0, 1e9, "none");
+  add('<div class="h2 w" style="text-align:center;width:1920px">A light comes on.</div>', "left:0;top:640px", 2.2, 1e9, "up", .6);
+  add('<div class="h1" style="text-align:center;width:1920px;color:var(--lav)">Now what?</div>', "left:0;top:740px", 4.6, 1e9, "pop", .55);
+  CUSTOM = t => { const lit = document.getElementById("lit").parentNode; let o = 0;
+    if (t > .9) o = t < 1.5 ? [1, 0, 1, .2, 1][Math.floor((t - .9) * 8) % 5] : 1;   // a quick flicker, then steady
+    lit.style.opacity = o; lit.style.filter = o ? `drop-shadow(0 0 ${28 + 8 * Math.sin(t * 3)}px rgba(242,183,5,.8))` : "none"; };
+},
+// 1 overlay: the same two lines, transparent, for Jess's own dashboard footage.
+"SC01-overlay-text": () => { DUR = 7;
+  add('<div class="h2 w" style="text-shadow:0 4px 18px rgba(0,0,0,.55)">A light comes on.</div>', "left:140px;top:690px", .4, 1e9, "up", .6);
+  add('<div class="h1" style="color:var(--lav);text-shadow:0 4px 18px rgba(0,0,0,.55)">Now what?</div>', "left:140px;top:790px", 2.8, 1e9, "pop", .55);
+},
+// 2 · Title card (3 s): the bear logo and "Meet Bear With Me".
+"SC02-title-meet-bear-with-me": () => { BG = "bg-lav"; DUR = 3; strips();
+  add(`<img src="${AS}/bear-sticker.png" style="width:330px">`, "left:270px;top:330px", .1, 1e9, "pop", .55);
+  kickerH("Bear With Me · The Ready Kit", 'Meet <span class="w">Bear With Me</span>', "left:690px;top:390px", .45, "h1");
+  add('<div class="sub" style="max-width:900px">For drivers who aren\'t quite sure where to start.</div>', "left:690px;top:640px", 1.1, 1e9, "up", .6);
+},
+// 2 overlay: the three parts, labelled in turn along a dashed road, for Jess's kit footage (9.5 s).
+"SC02-overlay-three-parts": () => { DUR = 9.5;
+  add('<svg width="1560" height="20"><line x1="0" y1="10" x2="1560" y2="10" stroke="#F2B705" stroke-width="8" stroke-dasharray="34 22" stroke-linecap="round"/></svg>', "left:180px;top:905px", .3, 1e9, "wipe", 1.6);
+  const parts = [["The Ready Kit", "Practical tools for the glove box", .6], ["Illustrated guidebook", "Works without signal", 2.6], ["Ask the Bear", "A little extra help on your phone", 5.0]];
+  parts.forEach(([b, s, t], i) => add(`<div style="display:flex;gap:18px;align-items:center;background:#fff;border-radius:26px;padding:20px 28px 20px 20px;box-shadow:0 10px 26px rgba(35,25,48,.28)"><div class="disc">${i + 1}</div><div><div style="font:900 40px/1 var(--d);text-transform:uppercase">${b}</div><div style="font:600 25px/1.2 var(--b);color:#3B3348;margin-top:6px">${s}</div></div></div>`, `left:${150 + i * 560}px;top:${830}px`, t, 1e9, "pop", .5));
+},
+// 2b · The three parts on lavender (9.5 s): real booklet cover and the real app home screen.
+"SC02b-three-parts-board": () => { BG = "bg-lav"; DUR = 9.5; strips();
+  kickerH("The Ready Kit", "Three parts that <span class='w'>work together</span>", "left:140px;top:90px", .2);
+  add(`<div class="card" style="width:420px;height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px"><div style="width:180px;height:180px;border-radius:44px;background:var(--tint);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="#231930" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><div style="font:900 46px/1 var(--d);text-transform:uppercase">The Ready Kit</div><div class="sub" style="font-size:27px;text-align:center;max-width:330px">An organizer with practical tools, including a tire gauge</div></div>`, "left:150px;top:330px", .6, 1e9, "pop", .55);
+  add(`<div style="text-align:center"><img src="${AS}/booklet-cover.png" style="height:470px;border-radius:10px;box-shadow:0 14px 34px rgba(35,25,48,.3)"><div style="font:900 40px/1 var(--d);text-transform:uppercase;margin-top:26px">Illustrated guidebook</div></div>`, "left:700px;top:330px", 2.6, 1e9, "pop", .55);
+  add(`<div style="text-align:center"><div class="phone" style="position:relative;width:250px;height:440px"><div class="scr"><img src="${AS}/app-01-home.png"></div></div><div style="font:900 40px/1 var(--d);text-transform:uppercase;margin-top:26px">Ask the Bear</div></div>`, "left:1350px;top:300px", 5.0, 1e9, "pop", .55);
+},
+// 3 overlay: "Safely parked" and "Guidance, even offline." for Jess's booklet footage (9.5 s).
+"SC03-overlay-guidance-offline": () => { DUR = 9.5;
+  add(`<div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#B997F8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3.5a3 3 0 0 1 0 6H10"/></svg>Once you're safely parked</div>`, "left:120px;top:90px", 1.6, 1e9, "left", .5);
+  add('<div style="background:var(--lav);border-radius:30px;padding:28px 40px 30px"><div class="strip"></div><div class="kicker" style="color:var(--ink);margin:14px 0 10px">The booklet · no signal needed</div><div class="h2">Guidance, <span class="w">even offline.</span></div></div>', "left:120px;top:770px", 4.2, 1e9, "up", .6);
+},
+// 3b · The real booklet page for the low tire pressure light (6 s).
+"SC03b-booklet-page-low-tire": () => { BG = "bg-lav"; DUR = 6; strips();
+  add(`<img src="${AS}/booklet-p08-low-tire.png" style="height:880px;border-radius:12px;box-shadow:0 16px 40px rgba(35,25,48,.3)">`, "left:180px;top:100px", .1, 1e9, "up", .6);
+  add('<div class="ring" style="width:600px;height:246px"></div>', "left:222px;top:222px", 1.4, 1e9, "pop", .45);
+  kickerH("Booklet p. 8 · Lights", 'Look it up, <span class="w">even offline.</span>', "left:1010px;top:330px", .9);
+  add('<div class="sub" style="max-width:780px">The low tire pressure light, with what to do once you\'ve stopped.</div>', "left:1010px;top:560px", 2.0, 1e9, "up", .6);
+},
+// 4 · From the booklet's QR code to Ask the Bear, then Snap · Type · Pick (8 s).
+"SC04-qr-to-ask-the-bear": () => { BG = "bg-lav"; DUR = 8; strips();
+  add(`<div class="card" id="qrc" style="width:420px;padding:36px;text-align:center"><img src="${AS}/qr-live-app.svg" style="width:340px;display:block;margin:0 auto"><div style="font:900 40px/1 var(--d);text-transform:uppercase;margin-top:22px">Ask the Bear</div><div class="sub" style="font-size:26px">Scan for help any time you have signal.</div><div id="scan" style="position:absolute;left:30px;right:30px;height:8px;border-radius:4px;background:var(--orange);box-shadow:0 0 18px var(--orange)"></div></div>`, "left:180px;top:210px", 0, 2.3, "pop", .5);
+  add(`<div class="phone" style="position:relative;width:330px;height:600px"><div class="scr"><img src="${AS}/app-01-home.png"></div></div>`, "left:220px;top:200px", 2.1, 1e9, "pop", .55);
+  kickerH("Ask the Bear", 'Three ways <span class="w">to ask</span>', "left:720px;top:160px", 2.4);
+  const tiles = [["cam", "Snap", "a photo of the light"], ["send", "Type", "what's happening"], ["pick", "Pick", "a dashboard light"]];
+  tiles.forEach(([ic, b, s], i) => { const svg = ic === "pick" ? sym("tpms", 56) : ico(ic === "cam" ? "cam" : "send");
+    add(`<div class="tile"><div class="ic" style="background:${i === 0 ? "var(--lav)" : i === 1 ? "var(--orange)" : "var(--ink)"};color:${i === 2 ? "#fff" : "var(--ink)"}">${svg}</div><b>${b}</b><span>${s}</span></div>`, `left:${720 + i * 365}px;top:430px`, 3.6 + i * 1.1, 1e9, "pop", .5); });
+  add('<div class="sub" style="font-size:28px">The app\'s own buttons: <b>Snap it</b>, <b>Tell me what\'s happening</b>, <b>Look up a dashboard light</b>.</div>', "left:720px;top:880px", 6.6, 1e9, "up", .5);
+  CUSTOM = t => { const s = document.getElementById("scan"); if (s) { const k = cl((t - .5) / 1.5); s.style.top = (40 + 330 * (k < .5 ? k * 2 : 2 - k * 2)) + "px"; s.style.opacity = t > .5 && t < 2.1 ? 1 : 0; } };
+},
+// 5 · The real workflow (13 s): a recording of the live app (demo mode) with callouts beside it, never on it.
+"SC05-the-workflow-real-app": () => { BG = "bg-lav"; DUR = 13; strips();
+  add(`<div class="phone" style="position:relative;width:500px;height:854px"><div class="scr" style="height:852px"><img id="rec" style="width:100%"></div></div>`, "left:260px;top:96px", 0, 1e9, "none");
+  add(`<div class="pill">REAL APP · DEMO MODE · SAMPLE ANSWERS</div>`, "left:940px;top:96px", .3, 1e9, "left", .5);
+  const c = (n, b, s, t) => add(`<div class="callout"><div class="n">${n}</div><div><b>${b}</b><span>${s}</span></div></div>`, `left:940px;top:${190 + (n - 1) * 200}px`, t, 1e9, "right", .5);
+  c(1, "Pick the light", "Low tire pressure, from the dashboard light list.", 1.0);
+  c(2, `<span class="chip" style="background:var(--orange);font-size:30px;padding:8px 20px 8px 12px">${shape("check", "#231930").replace("<svg ", '<svg width="32" height="32" ')}Stop &amp; check</span>`, "Stop somewhere safe, then check before driving on.", 3.6);
+  c(3, "Check all four tires", "With the gauge in your kit, against the sticker inside the driver's door.", 5.6);
+  add('<div class="dis"><b>Use only when safely parked.</b> Guidance, not a diagnosis.</div>', "left:940px;top:860px", 7.4, 1e9, "up", .5);
+  CUSTOM = async t => { const img = document.getElementById("rec"); const n = Math.min(REC.n, Math.max(1, Math.floor(t * 30) + 1));
+    const src = REC.dir + "/" + String(n).padStart(4, "0") + ".jpg"; if (img.getAttribute("src") !== src) { img.src = src; await img.decode(); } };
+},
+// 5 overlays, for Jess's own screen recording.
+"SC05-overlay-disclaimer": () => { DUR = 13; add('<div class="dis" style="font-size:30px"><b>Use only when safely parked.</b> Guidance, not a diagnosis.</div>', "left:120px;top:940px", .3, 1e9, "up", .5); },
+"SC05-overlay-demo-pill": () => { DUR = 13; add('<div class="pill">REAL APP · DEMO MODE · SAMPLE ANSWERS</div>', "left:120px;top:80px", .3, 1e9, "left", .5); },
+// 6 · The driver's road (8 s): the infographic's five stops, one by one.
+"SC06-the-drivers-road": () => { BG = "bg-lav"; DUR = 8; strips();
+  kickerH("Bringing it together", "The driver's <span class='w'>road</span>", "left:140px;top:80px", .1);
+  add('<div style="width:1640px;height:70px;background:var(--ink);border-radius:35px"></div>', "left:140px;top:770px", .3, 1e9, "wipe", 1.2);
+  add('<svg width="1560" height="12"><line x1="0" y1="6" x2="1560" y2="6" stroke="#F2B705" stroke-width="7" stroke-dasharray="34 22" stroke-linecap="round"/></svg>', "left:180px;top:799px", .6, 1e9, "wipe", 1.4);
+  const stops = [
+    [`<div style="width:170px;height:170px;border-radius:40px;background:var(--ink);display:flex;align-items:center;justify-content:center">${sym("tpms", 120)}</div>`, "A light comes on", "Something new on the dash"],
+    [`<img src="${AS}/booklet-cover.png" style="height:190px;border-radius:6px">`, "Check the booklet", "Lights pp. 4–11, works offline"],
+    [`<img src="${AS}/qr-live-app.svg" style="width:170px">`, "Scan the QR code", "Opens the live app"],
+    [`<div class="phone" style="position:relative;width:104px;height:180px;padding:14px 6px 10px;border-radius:24px"><div class="scr" style="border-radius:8px"><img src="${AS}/app-01-home.png"></div></div>`, "Snap, type or pick", "Photo · words · light list"],
+    [`<span class="chip" style="background:var(--orange);font-size:23px;padding:9px 18px 9px 16px;gap:8px">${shape("check", "#231930").replace("<svg ", '<svg width="26" height="26" ')}Stop &amp; check</span>`, "The next safe step", "Label · steps · call help"]];
+  stops.forEach(([art, b, s], i) => { const x = 140 + i * 335;
+    add(`<div class="stop"><div class="card">${art}</div><b>${b}</b><span>${s}</span></div>`, `left:${x + 10}px;top:${300}px`, 1.2 + i * .55, 1e9, "pop", .5);
+    add(`<div class="disc">${i + 1}</div>`, `left:${x + 128}px;top:773px`, 1.3 + i * .55, 1e9, "pop", .4); });
+  add('<div class="sub" style="font-weight:700;font-size:38px">Know what to do next, <span class="w">and when to ask for help.</span></div>', "left:140px;top:900px", 4.6, 1e9, "up", .6);
+},
+// 6b · The booklet's real "Check it" page: the gauge steps that go with the kit's gauge (5 s).
+"SC06b-booklet-check-it-gauge": () => { BG = "bg-lav"; DUR = 5; strips();
+  add(`<img src="${AS}/booklet-p14-check-it.png" style="height:880px;border-radius:12px;box-shadow:0 16px 40px rgba(35,25,48,.3)">`, "left:180px;top:100px", .1, 1e9, "up", .6);
+  add('<div class="ring" style="width:640px;height:140px"></div>', "left:214px;top:586px", 1.3, 1e9, "pop", .45);
+  kickerH("Booklet p. 14 · Check it", 'The gauge is <span class="w">in your kit.</span>', "left:1010px;top:360px", .8);
+  add('<div class="sub" style="max-width:780px">Press it onto the valve, read the number, compare with the door sticker.</div>', "left:1010px;top:590px", 1.8, 1e9, "up", .6);
+},
+// 7 · Closing (6.5 s): logo, READY plate and the tagline.
+"SC07-closing": () => { BG = "bg-lav"; DUR = 6.5; strips();
+  add(`<img src="${AS}/bear-sticker.png" style="width:360px">`, "left:300px;top:300px", .2, 1e9, "pop", .6);
+  add(`<img src="${AS}/ready-plate.png" style="width:520px">`, "left:1180px;top:250px", 1.0, 1e9, "drop", .7);
+  add('<div class="h1" style="text-align:left">Bear With Me.</div>', "left:740px;top:560px", 1.8, 1e9, "up", .6);
+  add('<div class="h2 w">A little more ready for the road ahead.</div>', "left:740px;top:690px", 2.6, 1e9, "up", .6);
+}};
+SCENES[CLIP](); build(); window.DUR = DUR; window.setTime(0);
+</script></body></html>

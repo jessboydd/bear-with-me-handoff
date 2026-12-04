@@ -9,7 +9,7 @@ The assignment's 12 final checks, with where each one is met. Tick them off befo
 | ☐ | Text and visual/interactive versions kept and compared | `overview-text.md` vs `overview.html`; the comparison goes in `reflection.md` | Text version done; **comparison to write** |
 | ☐ | Guide with one end-to-end workflow, troubleshooting, personally checked | `guide.pdf`; your signed copy | Done. Dec 4: phone mockups, live-app screenshots, page breaks fixed, form filled in (18 pages, form on p. 17). **Jess:** sign "Validated by" on p. 17 and save as `guide-signed.pdf` |
 | ☐ | At least five real screenshots, explained or annotated | 9 app screenshots in `guide.pdf` | Done |
-| ☐ | 30–90 second MP4, three scenes, motion, real footage | `showcase.mp4`; see `video-plan.md` | **To make in Canva** |
+| ☐ | 30–90 second MP4, three scenes, motion, real footage | `showcase.mp4`; see `video-plan.md` and `video-clips-16x9/` | **Assemble in Canva**: 14 animation clips and overlays are ready, plus a 75 s reference timeline |
 | ☐ | Two documented workflows with real visual evidence, AI-operated | `test-report.md`, `screenshots/`, `evidence/` | Done |
 | ☐ | Before/after pair clearly documented | `test-report.md`, `evidence/before-after/` | Done (labeled as recreated afterwards) |
 | ☐ | Changelog from real history, plus a repeatable update prompt | `changelog.md`, `changelog-update-prompt.md` | Done |

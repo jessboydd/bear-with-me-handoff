@@ -1,6 +1,7 @@
 // Records real footage of the Ask the Bear app (demo mode) at phone size, for the
 // showcase video: home -> light list -> Low tire pressure -> Stop & check -> the bear's question.
-//   (in bear-with-me) npm run dev      then:   node source/video/record-app.cjs <out dir>
+//   node source/video/record-app.cjs <out dir>                       (the live app, demo mode)
+//   BEAR_URL=http://localhost:3000/app/ node source/video/record-app.cjs <out dir>   (a local copy)
 const { chromium, devices } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -20,7 +21,7 @@ fs.mkdirSync(OUT, { recursive: true });
     const s = window.scrollY, t0 = performance.now();
     const f = now => { const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       window.scrollTo(0, s + (y - s) * e); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }), [y, ms]); };
-  await p.goto("http://localhost:3000/app/?demo");
+  await p.goto((process.env.BEAR_URL || "https://bear-with-me-xi.vercel.app/app/") + "?demo");
   await wait(2200);                                   // home screen
   await p.click("summary");                           // open the light list
   await wait(500);
