@@ -187,10 +187,10 @@ o.append(text(68, PY + 406, "*the app's default model", 13, 400, "#D9CCEF"))
 o.append(checker(588, PY - 34, 96, 12, INK, SURF, 6))
 o.append(text(588, PY, "3 · THE FIVE URGENCY LABELS", 17, 800, PURPLE, cls="d", ls="2.6"))
 o.append(f'<rect x="580" y="{PY + 16}" width="520" height="400" rx="28" fill="{WHITE}"/>')
-labels = [("stop", "Stop safely now", "oil_pressure", "Stop driving", STOP, WHITE),
+labels = [("stop", "Stop safely now", "oil_pressure", "Pull over safely|and get help", STOP, WHITE),
           ("check", "Stop & check", "tpms", "Stop, look, decide", ORANGE, INK),
           ("soon", "Check soon", "check_engine", "Get it checked", SOON, INK),
-          ("info", "FYI", "high_beam", "Nothing's wrong", INFO, WHITE),
+          ("info", "FYI", "high_beam", "Informational,|no action needed", INFO, WHITE),
           ("unsure", "Not sure yet", "master_warning", "Bear asks more", TINT, INK)]
 for k, (lv, name, lid, mean, bg, fg) in enumerate(labels):
     yy = PY + 36 + k * 74
@@ -199,22 +199,38 @@ for k, (lv, name, lid, mean, bg, fg) in enumerate(labels):
     shp = A["shapes"][lv].replace('fill="currentColor"', f'fill="{fg}"').replace('stroke="currentColor"', f'stroke="{fg}"')
     o.append(place(shp, 692, yy + 17, 24, 24))
     o.append(text(724, yy + 37, name.upper(), 18, 800, fg, cls="d", ls="0.8"))
-    o.append(text(1080, yy + 36, mean, 18, 600, INK, "end"))
+    if "|" in mean:  # two short lines, so the longer wording fits beside the pill
+        a, b = mean.split("|")
+        o.append(text(1080, yy + 27, a, 16, 600, INK, "end"))
+        o.append(text(1080, yy + 47, b, 16, 600, INK, "end"))
+    else:
+        o.append(text(1080, yy + 36, mean, 18, 600, INK, "end"))
 o.append(text(604, PY + 404, "A label only drops when the bear agrees.", 15, 600, MUTED))
 
 # C: checked / not yet
 o.append(checker(1128, PY - 34, 96, 12, INK, SURF, 6))
 o.append(text(1128, PY, "4 · WHAT'S BEEN TESTED", 17, 800, PURPLE, cls="d", ls="2.6"))
 o.append(f'<rect x="1120" y="{PY + 16}" width="440" height="400" rx="28" fill="{LAV}"/>')
-ok = ["Nov 1: 3 testers, 15/15 resources", "Dec 4: 59/60 live-app checks", "18/18 unit tests pass", "23/23 safety checks pass", "Cut-off reply fix proven", "Guide followed on a Mac"]
-for k, s in enumerate(ok):
-    yy = PY + 54 + k * 36
-    o.append(f'<circle cx="1158" cy="{yy - 6}" r="15" fill="{INFO}"/><path d="M1151 {yy - 6}l5 5l9 -10" fill="none" stroke="{WHITE}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
-    o.append(text(1184, yy, s, 19, 700))
-o.append(text(1144, PY + 272, "NOT VERIFIED YET", 16, 800, INK, cls="d", ls="1.5"))
+# (main line, optional second line). Wording from Jess's Dec 4 review: say what was
+# checked without overstating it.
+ok = [("Nov 1: 3 testers, 15/15 resource finds", None),
+      ("Dec 4: 59/60 criteria checks passed", "10 trials across 8 scenarios"),
+      ("18/18 unit tests pass", None),
+      ("23/23 safety checks pass", None),
+      ("Cut-off reply fix verified", "in controlled testing"),
+      ("Guide followed on a Mac", None)]
+yy = PY + 50
+for s, sub in ok:
+    o.append(f'<circle cx="1158" cy="{yy - 6}" r="14" fill="{INFO}"/><path d="M1151 {yy - 6}l5 5l9 -10" fill="none" stroke="{WHITE}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
+    o.append(text(1184, yy, s, 18, 700))
+    if sub:
+        yy += 21
+        o.append(text(1184, yy, sub, 15, 600, MUTED))
+    yy += 32
+o.append(text(1144, PY + 292, "NOT VERIFIED YET", 16, 800, INK, cls="d", ls="1.5"))
 no = ["Revised app with new testers", "Owner's manual upload", "Real driving situations"]
 for k, s in enumerate(no):
-    yy = PY + 306 + k * 34
+    yy = PY + 324 + k * 31
     o.append(f'<circle cx="1158" cy="{yy - 6}" r="13" fill="none" stroke="{INK}" stroke-width="3" stroke-dasharray="4 4"/>')
     o.append(text(1184, yy, s, 18, 600))
 o.append(brand_img("bear-sticker", 1468, PY - 56, 84, 84, rot=-8))

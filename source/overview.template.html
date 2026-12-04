@@ -288,12 +288,12 @@ footer .end span{color:#fff}
   <div class="tiles" role="list">
     <div class="tile ok" role="listitem"><b>18/18</b><span>unit tests pass</span></div>
     <div class="tile ok" role="listitem"><b>23/23</b><span>browser safety checks pass</span></div>
-    <div class="tile" role="listitem"><b>16</b><span>dashboard lights, same as the booklet</span></div>
+    <div class="tile" role="listitem"><b>16</b><span>dashboard lights in the app, including the booklet's original 15</span></div>
     <div class="tile" role="listitem"><b>5</b><span>urgency labels</span></div>
     <div class="tile orange" role="listitem"><b>1</b><span>guide, followed on a real Mac</span></div>
     <div class="tile orange" role="listitem"><b>2</b><span>repos: the app and the kit</span></div>
   </div>
-  <p class="small muted" style="margin-top:8px">Tests run Nov 29, 2026: see <a href="test-report.md">test-report.md</a>.</p>
+  <p class="small muted" style="margin-top:8px">Automated tests run Nov 29, 2026 in a simulated phone-sized browser; the final live-app test ran Dec 4 on Jess's iPhone. See <a href="test-report.md">test-report.md</a>.</p>
 
   <div class="purpose" style="margin-top:22px">
     <div class="card">
@@ -374,7 +374,7 @@ footer .end span{color:#fff}
       <li><span>The booklet is a <b>home-printed proof</b> with the sides glued together.</span></li>
       <li><span>The organizer is a <b>hand-built prototype</b> (a cut-up store-bought case), not a production design.</span></li>
       <li><span>Usability testing so far: <b>3 people on Nov 1</b>, before the Nov 22 app changes. The revised app hasn't been tested with new participants yet.</span></li>
-      <li><span>Not tested here: real phones, manual upload, the installed app, offline use.</span></li>
+      <li><span>The Nov 29 automated checks used a <b>simulated phone-sized browser</b>; Jess's Dec 4 live test was on her <b>real iPhone</b>. Not tested yet: the manual upload with a full manual, the installed app, offline use.</span></li>
     </ul></div>
   </div>
 </section>
@@ -443,7 +443,7 @@ footer .end span{color:#fff}
   var LIGHTS = __LIGHTS__;
   var SHAPES = __SHAPES__;
   var LEVEL = {stop:"Stop safely now", check:"Stop & check", soon:"Check soon", info:"FYI", unsure:"Not sure yet"};
-  var LEVELTEXT = {stop:"Stop driving: pull over when it's safe and get help.", check:"Stop somewhere safe and look before deciding whether to drive on.", soon:"A known problem to get looked at in the next few days.", info:"Nothing is wrong with the car.", unsure:"Not enough information yet. The bear asks rather than guesses."};
+  var LEVELTEXT = {stop:"Stop driving: pull over when it's safe and get help.", check:"Stop somewhere safe and look before deciding whether to drive on.", soon:"A known problem to get looked at in the next few days.", info:"Informational, no action needed.", unsure:"Not enough information yet. The bear asks rather than guesses."};
   var GROUP = {stop:"Red: stop", soon:"Amber: check soon", info:"Green / blue: FYI"};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function shape(level, white){var s=SHAPES[level]||"";return white?s.replace('fill="currentColor"','fill="#FFFFFF"'):s}

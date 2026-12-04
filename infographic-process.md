@@ -46,6 +46,18 @@ The road, the app's real symbols and screenshots, and the QR code stay.
 
 **Version 3.2 (Dec 4):** Jess asked to match the app's fonts everywhere. Titles and labels changed from Inter to the app's **Roboto Condensed**, and body text stays in the app's **Figtree**. The overview and guide changed the same way.
 
+**Version 3.3 (Dec 4): wording from Jess's review.** Five labels were reworded so they don't overstate what the tests showed, or imply the app can tell that nothing is wrong with a car:
+
+| Before | After |
+|---|---|
+| Cut-off reply fix proven | Cut-off reply fix verified in controlled testing |
+| Nov 1: 3 testers, 15/15 resources | Nov 1: 3 testers, 15/15 resource finds |
+| Dec 4: 59/60 live-app checks | Dec 4: 59/60 criteria checks passed, plus "10 trials across 8 scenarios" |
+| FYI: Nothing's wrong | FYI: Informational, no action needed |
+| Stop safely now: Stop driving | Stop safely now: Pull over safely and get help |
+
+The original source and prompts are in this file: the reusable prompt is under Version 2, every label's source is in the table below, and the script that draws it is `source/build-infographic.py`.
+
 **Version 1, after the first draft:** the lavender bear disappeared into the lavender header (swapped for the app's dark bear); the "scan" label was cut off (moved); a booklet line ran to the edge (shortened).
 
 **Version 2, after the first draft:** the peeking bear collided with a "FINISH" label (the label was removed; the checker flag already marks the finish); the booklet card said "16 lights", which is the app's count, while the booklet's own count is 15 plus the triangle (changed to "Lights pp. 4–11").
@@ -66,14 +78,14 @@ The road, the app's real symbols and screenshots, and the QR code stay.
 | Server: "Keeps the key secret", `api/chat.js` | App `README.md` | ✓ |
 | Claude: "Writes the bear's reply", `claude-sonnet-5-5`* (the app's default model) | `api/chat.js`: `MODEL` defaults to `claude-sonnet-5-5` | ⚠ If Vercel's `BEAR_MODEL` names another model, the live app uses that |
 | "Demo mode: no server, no AI, sample answers." | `app/app.js` line 8 | ✓ |
-| Stop safely now + oil symbol: "Stop driving" | `app/lights.js` (`oil_pressure`: level stop) | ✓ |
+| Stop safely now + oil symbol: "Pull over safely and get help" | `app/lights.js` (`oil_pressure`: level stop) | ✓ |
 | Stop & check + tire symbol: "Stop, look, decide" | `app/lights.js` (`tpms`: level check) | ✓ |
 | Check soon + check engine symbol: "Get it checked" | `app/lights.js` (`check_engine`: level soon) | ✓ |
-| FYI + high beams symbol: "Nothing's wrong" | `app/lights.js` (`high_beam`: level info) | ✓ |
+| FYI + high beams symbol: "Informational, no action needed" | `app/lights.js` (`high_beam`: level info) | ✓ |
 | Not sure yet + triangle symbol: "Bear asks more" | `app/lights.js` (`master_warning`: level unsure) | ✓ |
 | "A label only drops when the bear agrees." | App `README.md`; `tests/safety.test.mjs` | ✓ |
-| "What's been tested": 18/18 unit tests; 23/23 safety checks; cut-off reply fix proven | `test-report.md`, Nov 29 | ✓ |
+| "What's been tested": 18/18 unit tests; 23/23 safety checks; cut-off reply fix "verified in controlled testing" (a stubbed AI, not the live model) | `test-report.md`, Nov 29 | ✓ |
 | Guide followed on a Mac | Jess's validation, Nov 29 | ✓ |
-| "Nov 1: 3 testers, 15/15 resources" | Jess's founder documentary (Dec 1): "All 15 requested resources were located within my 30-second target"; test kit in `04-testing/test-kit/` | ✓ Confirmed by Jess, Dec 2 |
-| "Dec 4: 59/60 live-app checks" | Jess's Notion page "December 4: Final App Testing" and her workbook: 59 of 60 criteria passed (98.3%) across 10 trials. Jess also summarized the results with ChatGPT (`tool-log.md`) | ✓ |
+| "Nov 1: 3 testers, 15/15 resource finds" | Jess's founder documentary (Dec 1): "All 15 requested resources were located within my 30-second target"; test kit in `04-testing/test-kit/` | ✓ Confirmed by Jess, Dec 2 |
+| "Dec 4: 59/60 criteria checks passed" and "10 trials across 8 scenarios" | Jess's Notion page "December 4: Final App Testing" and her workbook: 59 of 60 criteria passed (98.3%) across 10 trials. Jess also summarized the results with ChatGPT (`tool-log.md`) | ✓ |
 | Not verified yet: revised app with new testers, owner's manual upload, real driving situations | `test-report.md` → Limitations; documentary ("the revised app hadn't been tested with additional participants") | ✓ Updated Dec 4 from Jess's final self-test page; "live AI answer quality" was removed because her Dec 4 trials covered it. (The organizer was removed from this list on Dec 2: Jess confirmed it's built, a cut-up Target up & up case re-covered in lavender fabric with black elastic mesh, and the Nov 29 B-roll shows it in use.) |
