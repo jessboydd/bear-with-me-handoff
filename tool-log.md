@@ -74,7 +74,7 @@ The assignment asks for at least three tools investigated and at least two used.
 - **Usefulness:** good for a timed, on-brand reference. Canva is easier for the final edit, music and fine-tuning.
 
 ### 7. Canva, with Canva Audio and the GIPHY app
-- **Source and version:** Canva (web). **[Jess: free or Pro plan?]**
+- **Source and version:** Canva Pro (web).
 - **Tasks so far:** Jess edited her Dec 1 founder documentary (Parts 1 and 2) and the 81-second sizzle reel in Canva: auto-captions, date pills, title cards, Canva Audio for music, GIPHY GIFs, and Canva stock images. Her credits say so. Planned: the final showcase video for Part 3, rebuilt from `showcase-draft.mp4`.
 - **How Claude used it (Dec 2, 2026):** through the Canva connector, Claude searched Jess's designs and read the sizzle reel and both documentary parts (their text, captions, credits and first-frame thumbnails) to match their style. The connector can't play the video itself.
 - **Evidence:** the Drive folder "Dec 1 Canva Timeline Representations Screenshots"; the Canva view link for the showcase video **[add when made]**

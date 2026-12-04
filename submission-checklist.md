@@ -13,7 +13,7 @@ The assignment's 12 final checks, with where each one is met. Tick them off befo
 | ☐ | Two documented workflows with real visual evidence, AI-operated | `test-report.md`, `screenshots/`, `evidence/` | Done |
 | ☐ | Before/after pair clearly documented | `test-report.md`, `evidence/before-after/` | Done (labeled as recreated afterwards) |
 | ☐ | Changelog from real history, plus a repeatable update prompt | `changelog.md`, `changelog-update-prompt.md` | Done |
-| ☐ | Tool log: at least 3 investigated, at least 2 used | `tool-log.md` | Filled in from Jess's Notion (Dec 4). **Jess:** 3 small gaps left: your Canva plan (free or Pro), what you changed rebuilding the showcase in Canva, and the showcase's Canva link |
+| ☐ | Tool log: at least 3 investigated, at least 2 used | `tool-log.md` | Filled in from Jess's Notion (Dec 4). **Jess:** 2 gaps left, both for after the showcase is made: what you changed rebuilding it in Canva, and its Canva link |
 | ☐ | 200–300 word reflection | `reflection.md`; notes in `reflection-notes.md` | **To write** |
 | ☐ | One link, an index, working relative paths, no secrets | `index.html`, `README.md`, GitHub repo | Ready. Build the zip below |
 
