@@ -73,5 +73,5 @@ The road, the app's real symbols and screenshots, and the QR code stay.
 | "What's been tested": 18/18 unit tests; 23/23 safety checks; cut-off reply fix proven | `test-report.md`, Nov 29 | ✓ |
 | Guide followed on a Mac | Jess's validation, Nov 29 | ✓ |
 | "Nov 1: 3 testers, 15/15 resources" | Jess's founder documentary (Dec 1): "All 15 requested resources were located within my 30-second target"; test kit in `04-testing/test-kit/` | ✓ Confirmed by Jess, Dec 2 |
-| "Dec 4: 59/60 live-app checks" | Jess's Notion page "December 4: Final App Testing": 59 of 60 criteria passed (98.3%) across 10 trials | ✓ |
+| "Dec 4: 59/60 live-app checks" | Jess's Notion page "December 4: Final App Testing" and her workbook: 59 of 60 criteria passed (98.3%) across 10 trials. Jess also summarized the results with ChatGPT (`tool-log.md`) | ✓ |
 | Not verified yet: revised app with new testers, owner's manual upload, real driving situations | `test-report.md` → Limitations; documentary ("the revised app hadn't been tested with additional participants") | ✓ Updated Dec 4 from Jess's final self-test page; "live AI answer quality" was removed because her Dec 4 trials covered it. (The organizer was removed from this list on Dec 2: Jess confirmed it's built, a cut-up Target up & up case re-covered in lavender fabric with black elastic mesh, and the Nov 29 B-roll shows it in use.) |

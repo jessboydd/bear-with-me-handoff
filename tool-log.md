@@ -83,7 +83,7 @@ The assignment asks for at least three tools investigated and at least two used.
 
 ### 8. Tools Jess used earlier in the project (from her Dec 1 credits)
 These are listed in the "Production & Sources" credits of her founder documentary and sizzle reel. **[Jess: add a line each on what you corrected by hand.]**
-- **ChatGPT:** brainstorming in October, illustrations, and organizing observations from the Nov 22 self-tests.
+- **ChatGPT:** brainstorming in October, illustrations, organizing observations from the Nov 22 self-tests, and summarizing the Dec 4 final-test results (the summary image on Jess's Notion page "December 4: Final App Testing"). The Dec 4 numbers in the infographic and overview were taken from Jess's workbook and Notion write-up, and they match that summary.
 - **ElevenLabs:** the AI voice-over (the Drive folder "ElevenLabs Narrations").
 - **HyperFrames:** Jess first built the documentary and sizzle reel with Claude in HyperFrames, using the scrapbook layers made for it (`BearWithMe_Canva_Scrapbook_Layers/README.txt`, Nov 29). Her correction, from her Dec 1 checkpoint: early versions "felt more like animated presentations than a documentary or sizzle reel," and she found Canva more familiar for a project this size, so she moved to Canva and used more of her own footage. Those projects aren't connected to this session; see tool 9.
 
