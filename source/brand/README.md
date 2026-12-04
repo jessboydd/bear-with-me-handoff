@@ -5,5 +5,5 @@ Jess Boyd's own Bear With Me elements, from the Drive folder `BearWithMe_Canva_S
 - `bear-sticker.png`: the bear speech-bubble sticker (Jess's file `bear-sticker-shadow`, made for her documentary). **The final logo, chosen Dec 4, 2026.** Updated to her 1200 px original, resized to 600 px.
 - `ready-plate.png`: the "BEAR WITH ME · READY · the ready kit" plate badge
 - `scrap-white.png`: a torn white paper strip, used behind titles
-- `tape-lavender.png`: masking tape (removed from the guide on Dec 4; still on the overview's phone frame)
+- `tape-lavender.png`: masking tape (removed from the guide and the overview on Dec 4; no longer used)
 - `paper-light.jpg`: the paper background

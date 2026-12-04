@@ -233,10 +233,8 @@ nav.jump a{font-family:"Roboto Condensed";letter-spacing:.1em}
 .head .stick{display:none}
 .tile b,.demo h3,.col>header b,.detail .top h3,.done b,.road .d,.pin,.btn,.demo .stepno,.checklist .num{font-family:"Roboto Condensed"}
 .tile b{font-weight:900;letter-spacing:-.03em}
-/* Phone demo framed like a taped photo */
+/* Phone demo frame (no tape: Jess, Dec 4) */
 .phone{position:relative}
-.phone::before{content:"";position:absolute;left:50%;top:-16px;width:130px;height:32px;margin-left:-65px;transform:rotate(-4deg);
-  background:var(--b-tape) center/100% 100% no-repeat;z-index:1}
 /* Dates as lavender pills, like the documentary's "OCT 9" labels */
 .road .d{background:var(--lavender);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800}
 .milestone .label{display:inline-block;background:var(--lavender);color:#fff;border-radius:999px;padding:6px 12px;letter-spacing:.08em}
@@ -346,7 +344,7 @@ footer .end span{color:#fff}
 </section>
 
 <section id="lights">
-  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Interaction 3 · Explore the dashboard lights</div><h2>What the app does for each <span class="k">light</span></h2><p class="muted">The same 16 symbols as the booklet and the app (<code>app/app.js</code>, <code>app/lights.js</code>). The small shape on each one is the urgency label the app shows. Facts checked against a 2017 Toyota RAV4 manual on Oct 30, 2026.</p></div></div>
+  <div class="head"><span class="stick" aria-hidden="true"></span><div><div class="label">Interaction 3 · Explore the dashboard lights</div><h2>What the app does for each <span class="k">light</span></h2><p class="muted">The app's 16 dashboard symbols, including the booklet's original 15 (<code>app/app.js</code>, <code>app/lights.js</code>). The small shape on each one is the urgency label the app shows. Facts checked against a 2017 Toyota RAV4 manual on Oct 30, 2026.</p></div></div>
   <div class="explorer">
     <div class="lightgrid" id="lightList" role="group" aria-label="Dashboard lights"></div>
     <div class="detail" id="lightDetail" aria-live="polite"></div>
@@ -425,7 +423,7 @@ footer .end span{color:#fff}
       <dt>Facts from</dt><dd>The two repos (app main @ 821d649; the Nov 29 tests ran on 0c12663, and the only change since is the new logo), <a href="test-report.md">test-report.md</a> (Nov 29, 2026), the build record, Jess's Dec 1 founder documentary (Nov 1 user testing), and Jess's Dec 4 final-test page and workbook, which she summarized with ChatGPT (see <a href="tool-log.md">tool-log.md</a>)</dd>
       <dt>App visuals</dt><dd>The app's own dashboard symbols and urgency shapes (<code>app/app.js</code>); and the real app itself in demo mode (main @ 821d649), built into the page</dd>
       <dt>Built with</dt><dd>Claude (AI-assisted), from Jess's answers about audience, focus and style: see <a href="overview-process.md">overview-process.md</a></dd>
-      <dt>Brand</dt><dd>Bear With Me design system and Jessica Boyd's Canva scrapbook elements (the final bear logo (bear-sticker-shadow), READY plate and tape)</dd>
+      <dt>Brand</dt><dd>Bear With Me design system and Jessica Boyd's Canva scrapbook elements (the final bear logo (bear-sticker-shadow) and READY plate)</dd>
       <dt>Safety</dt><dd>Ask the Bear gives guidance, not a diagnosis.</dd>
     </dl>
   </div>
