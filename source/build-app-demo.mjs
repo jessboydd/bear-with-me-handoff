@@ -1,6 +1,7 @@
 // Bundles Ask the Bear's demo mode into one HTML file (source/app-demo.html), which
 // build-overview.mjs embeds in the overview as a clickable phone.
 //   node source/build-app-demo.mjs ../jessboydd/bear-with-me   (only when the app changes)
+// Dec 4, 2026: built from bd0b39e (branch claude/new-bear-icon), which adds the final logo.
 // Demo mode gives sample answers: no server, no AI, nothing sent anywhere.
 // What changes from the real app, and why:
 //  - lights.js, safety.js and app.js are joined into one script (no imports), so it runs inside the page.

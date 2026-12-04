@@ -41,6 +41,10 @@ The assignment says: *before generating a dashboard, have AI ask who will use it
 - Whether the Claude artifact version has been rebuilt
 - Whether to keep "designed mainly for women…" as the audience wording
 - ~~Any changes to the first-week checklist~~ Dec 4: Jess added four tasks from her Nov 12 meeting and Nov 22 journal (testing the manual upload with a full manual, other AI models, shorter prompts, better links to each car's info)
+## Version 4.2: the app's new logo in the demo (Dec 4, 2026)
+
+Jess updated the app to the speech-bubble bear (`bear-with-me` @ bd0b39e, branch `claude/new-bear-icon`, not merged into main yet). The overview's demo was rebuilt from that commit. The rest of the handoff still describes main @ 0c12663: the change only swaps the bear and the app icons. The Nov 29 screenshots in the guide and infographic show the old bear, because that's how the app looked when they were taken.
+
 ## Version 4.1: the app's fonts (Dec 4, 2026)
 
 Jess: "Can you match the font that was used for the app to the infographic, guide, html site and whatever else." Headings, labels and numbers changed from Inter to the app's Roboto Condensed (from `app/index.html`); body text was already the app's Figtree. The guide's handwritten Caveat captions also became Roboto Condensed. `index.html` already used both app fonts. The guide is still 19 pages, with the validation form on page 18.
