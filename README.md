@@ -31,6 +31,7 @@ guide/images/       The same screenshots with numbered callouts, as used in the 
 evidence/
   app-flow/         Screenshots from bear-with-me's tests/app-flow.cjs (23/23 checks passed)
   before-after/     Reply cut-off fix: before vs. after, plus the raw server replies
+  dec4-final-test/  Two of Jess's screenshots from her Dec 4 live-app test (oil light, blurry photo)
 source/             Scripts and source files that made the screenshots, evidence and overview
 ```
 
