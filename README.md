@@ -20,7 +20,7 @@ Everything here describes the app at `bear-with-me` main @ `821d649` (Dec 4, 202
 | 4 · Prove | Test report | [`test-report.md`](test-report.md) | Draft |
 | 4 · Prove | Changelog + update prompt | [`changelog.md`](changelog.md) · [`changelog-update-prompt.md`](changelog-update-prompt.md) | Draft. Every entry cites a commit or PR |
 | All | Tool log | [`tool-log.md`](tool-log.md) | Drafted: 6 used, 4 investigated. Jess to fill in the Canva details |
-| All | Reflection | `reflection.md` · notes: [`reflection-notes.md`](reflection-notes.md) | Jess to write |
+| All | Reflection | [`reflection.md`](reflection.md) (299 words) · notes: [`reflection-notes.md`](reflection-notes.md) | Done (Dec 5) |
 | All | Offline index and zip | [`index.html`](index.html) · [`submission-checklist.md`](submission-checklist.md) | Ready |
 
 ## Folders

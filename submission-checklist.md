@@ -6,7 +6,7 @@ The assignment's 12 final checks, with where each one is met. Tick them off befo
 |---|---|---|---|
 | ☐ | Infographic exported; labels fact-checked | `infographic.png`, `infographic.svg`, `infographic-process.md` | Built (app fonts, Dec 4 results). **Jess:** confirm the 1 row marked ⚠ (the model name on Vercel) |
 | ☐ | Self-contained HTML overview opens locally; two interactions work | `overview.html` (5 interactions incl. the real app in demo mode, all tested Dec 4) | Built. **Jess:** open it from the unzipped folder and click through, on your phone too |
-| ☐ | Text and visual/interactive versions kept and compared | `overview-text.md` vs `overview.html`; the comparison goes in `reflection.md` | Text version done; **comparison to write** |
+| ☐ | Text and visual/interactive versions kept and compared | `overview-text.md` vs `overview.html`; compared in `reflection.md` | Done |
 | ☐ | Guide with one end-to-end workflow, troubleshooting, personally checked | `guide.pdf`; your signed copy | Done. Dec 4: phone mockups, live-app screenshots, page breaks fixed, form filled in (18 pages, form on p. 17). **Jess:** sign "Validated by" on p. 17 and save as `guide-signed.pdf` |
 | ☐ | At least five real screenshots, explained or annotated | 9 app screenshots in `guide.pdf` | Done |
 | ☐ | 30–90 second MP4, three scenes, motion, real footage | `showcase.mp4` (zip only); Canva link in `tool-log.md` and README | Done: 70.6 s, made in Canva |
@@ -14,7 +14,7 @@ The assignment's 12 final checks, with where each one is met. Tick them off befo
 | ☐ | Before/after pair clearly documented | `test-report.md`, `evidence/before-after/` | Done (labeled as recreated afterwards) |
 | ☐ | Changelog from real history, plus a repeatable update prompt | `changelog.md`, `changelog-update-prompt.md` | Done |
 | ☐ | Tool log: at least 3 investigated, at least 2 used | `tool-log.md` | Done: 10 used, 4 investigated; all gaps filled |
-| ☐ | 200–300 word reflection | `reflection.md`; notes in `reflection-notes.md` | **To write** |
+| ☐ | 200–300 word reflection | `reflection.md` (299 words) | Done (Dec 5) |
 | ☐ | One link, an index, working relative paths, no secrets | `index.html`, `README.md`, GitHub repo | Ready. Build the zip below |
 
 ## Building the zip (on your Mac)
@@ -23,7 +23,6 @@ The assignment's 12 final checks, with where each one is met. Tick them off befo
 2. Into that folder, add these files. They're kept off GitHub, or don't exist yet:
    - `guide-signed.pdf`: your signed guide, renamed to exactly this name so `index.html`'s link works;
    - `showcase.mp4`: your exported video;
-   - `reflection.md`, if you wrote it outside the repo.
 3. Open `index.html` by double-clicking it, and click **every** link to check that it opens.
 4. Right-click the folder and choose **Compress**, then upload the `.zip` to Blackboard. You can also paste the GitHub link in the submission comments.
 
