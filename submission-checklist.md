@@ -9,11 +9,11 @@ The assignment's 12 final checks, with where each one is met. Tick them off befo
 | ☐ | Text and visual/interactive versions kept and compared | `overview-text.md` vs `overview.html`; the comparison goes in `reflection.md` | Text version done; **comparison to write** |
 | ☐ | Guide with one end-to-end workflow, troubleshooting, personally checked | `guide.pdf`; your signed copy | Done. Dec 4: phone mockups, live-app screenshots, page breaks fixed, form filled in (18 pages, form on p. 17). **Jess:** sign "Validated by" on p. 17 and save as `guide-signed.pdf` |
 | ☐ | At least five real screenshots, explained or annotated | 9 app screenshots in `guide.pdf` | Done |
-| ☐ | 30–90 second MP4, three scenes, motion, real footage | `showcase.mp4`; see `video-plan.md` and `video-clips-16x9/` | **Assemble in Canva**: 14 animation clips and overlays are ready, plus a 75 s reference timeline |
+| ☐ | 30–90 second MP4, three scenes, motion, real footage | `showcase.mp4` (zip only); Canva link in `tool-log.md` and README | Done: 70.6 s, made in Canva |
 | ☐ | Two documented workflows with real visual evidence, AI-operated | `test-report.md`, `screenshots/`, `evidence/` | Done |
 | ☐ | Before/after pair clearly documented | `test-report.md`, `evidence/before-after/` | Done (labeled as recreated afterwards) |
 | ☐ | Changelog from real history, plus a repeatable update prompt | `changelog.md`, `changelog-update-prompt.md` | Done |
-| ☐ | Tool log: at least 3 investigated, at least 2 used | `tool-log.md` | Filled in from Jess's Notion (Dec 4). **Jess:** 2 gaps left, both for after the showcase is made: what you changed rebuilding it in Canva, and its Canva link |
+| ☐ | Tool log: at least 3 investigated, at least 2 used | `tool-log.md` | Done: 10 used, 4 investigated; all gaps filled |
 | ☐ | 200–300 word reflection | `reflection.md`; notes in `reflection-notes.md` | **To write** |
 | ☐ | One link, an index, working relative paths, no secrets | `index.html`, `README.md`, GitHub repo | Ready. Build the zip below |
 

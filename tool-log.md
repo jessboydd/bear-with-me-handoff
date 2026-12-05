@@ -2,7 +2,7 @@
 
 The assignment asks for at least three tools investigated and at least two used. For each tool: its source and version, what was installed or turned on, what it was used for, the evidence, the human correction, and how useful it was.
 
-**Summary:** 10 tools used across the project (7 in this handoff, plus ChatGPT, ElevenLabs and HyperFrames from Jess's earlier work), and 4 investigated in this session without being used. Rows marked **[Jess: …]** need details only Jess has.
+**Summary:** 10 tools used across the project (7 in this handoff, plus ChatGPT, ElevenLabs and HyperFrames from Jess's earlier work), and 4 investigated in this session without being used.
 
 ## Used
 
@@ -67,7 +67,7 @@ The assignment asks for at least three tools investigated and at least two used.
   - recorded the real app with Playwright;
   - drew the titles and animations as a web page, captured frame by frame, and encoded them to MP4, plus transparent WebM and ProRes for the overlays.
 - **Evidence:** `showcase-draft.mp4`, `video-clips/`, `source/video/` (`compose.html`, `render.cjs`, `record-app.cjs`, README)
-- **Human correction:** **[Jess: what you changed when rebuilding it in Canva]**. Claude's own fixes:
+- **Human correction:** Jess built the final video in Canva herself. In her words, she "cut in my own footage, added the ElevenLabs narration, captions and music, and adjusted clip timing," and "clipped some of the videos that Claude provided" for the animations and transitions. Claude's own fixes:
   - the first app recording filled only a quarter of the frame, so it was re-recorded at 2× zoom;
   - the orange step circles first rendered without their numbers;
   - two Drive clips were over the connector's 10 MB limit, so the app scene uses Claude's own app recording instead.
@@ -78,9 +78,9 @@ The assignment asks for at least three tools investigated and at least two used.
 
 ### 7. Canva, with Canva Audio and the GIPHY app
 - **Source and version:** Canva Pro (web).
-- **Tasks so far:** Jess edited her Dec 1 founder documentary (Parts 1 and 2) and the 81-second sizzle reel in Canva: auto-captions, date pills, title cards, Canva Audio for music, GIPHY GIFs, and Canva stock images. Her credits say so. Planned: the final showcase video for Part 3, rebuilt from `showcase-draft.mp4`.
+- **Tasks so far:** Jess edited her Dec 1 founder documentary (Parts 1 and 2) and the 81-second sizzle reel in Canva: auto-captions, date pills, title cards, Canva Audio for music, GIPHY GIFs, and Canva stock images. Her credits say so. **Dec 4–5, 2026: the Part 3 showcase.** Jess assembled the final 70.6-second showcase in Canva from her own footage, her ElevenLabs narration, captions, music and the 16:9 clips in `video-clips-16x9/`, trimming those clips to fit. Exported as `showcase.mp4` (1280 × 720, in the submitted zip).
 - **How Claude used it (Dec 2, 2026):** through the Canva connector, Claude searched Jess's designs and read the sizzle reel and both documentary parts (their text, captions, credits and first-frame thumbnails) to match their style. The connector can't play the video itself.
-- **Evidence:** the Drive folder "Dec 1 Canva Timeline Representations Screenshots"; the Canva view link for the showcase video **[add when made]**
+- **Evidence:** the Drive folder "Dec 1 Canva Timeline Representations Screenshots"; the showcase video in Canva: [https://canva.link/m48ngqxcfse41om](https://canva.link/m48ngqxcfse41om)
 - **Human correction** (from Jess's Dec 1 project journal and AI Plan update in Notion):
   - She chose which of Claude's animations to keep and added more of her own footage, especially from participant testing, so the animations didn't "replace the evidence of what actually happened."
   - She edited the documentary as two Canva projects and combined them, made the sizzle reel vertical (9:16) and kept the documentary landscape.
